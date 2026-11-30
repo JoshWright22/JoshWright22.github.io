@@ -1134,13 +1134,30 @@ body.light .project-panel--data {
 }
 .plot-key--paused::before { border-top-color: var(--plot-gold); }
 
-.project-panel--data.is-on .plot-draw {
-    animation: plot-draw 1s var(--ease) both;
+/* Same loop as the nanoTSFM plot. Longhands only, so the panel can still pause these off screen. */
+.project-panel--data svg {
+    animation-name: fc-loop;
+    animation-duration: 10s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-@keyframes plot-draw {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0); }
+.plot-anim {
+    animation-duration: 10s;
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+    animation-iteration-count: infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.plot-grow { transform-origin: bottom; }
+.plot-tick { font-size: 14px; }
+
+.plot-playhead {
+    stroke: var(--plot-gold);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    vector-effect: non-scaling-stroke;
 }
 
 @media (prefers-reduced-motion: reduce) {

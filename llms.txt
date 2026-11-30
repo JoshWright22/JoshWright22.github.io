@@ -13,16 +13,16 @@ Contact: joshwright0322@gmail.com
 ## Projects
 
 - [UNOMi](https://joshwright22.github.io/projects/unomi/): 2.8x faster motion capture, same accuracy
-- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/): Holds the nanoTSFM world record
 - [Trust No One](https://joshwright22.github.io/projects/trust-no-one/): Placed #9 of 2,253 games
 - [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/): Highest scored pitch at the AZ Game Cup
-- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/): Created a club across 104 universities
+- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/): Holds the nanoTSFM world record
 - [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/): Mined 110,000 ladder matches, trained on 6M turns
-- [Solving Open Math Problems with AI](https://joshwright22.github.io/projects/tcs-conjectures/): Optimizing compute for scientific breakthroughs
-- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/): TV quality animation
-- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/): Placed #12 of 150 games
 - [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/): Lets AI agents share one PC without crashing it
+- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/): Placed #12 of 150 games
 - [Gob Spin](https://joshwright22.github.io/projects/gob-spin/): Placed #140 of 3,498 games
+- [Automated Math Research](https://joshwright22.github.io/projects/tcs-conjectures/): Optimizing compute for scientific breakthroughs
+- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/): Created a club across 104 universities
+- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/): TV quality animation
 
 ## Elsewhere
 

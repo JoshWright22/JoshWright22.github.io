@@ -35,16 +35,6 @@ Skills: Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Op
 Page: https://joshwright22.github.io/projects/unomi/
 Link: https://getunomi.com/3d-lip-sync/
 
-### nanoTSFM Forecasting
-
-Holds the nanoTSFM world record. Time-Series Forecasting, November 2026.
-
-I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.
-
-Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
-Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
-Link: https://abel-ai-lab.github.io/nanoTSFM/
-
 ### Trust No One
 
 Placed #9 of 2,253 games. Game Development, August 2026.
@@ -65,15 +55,15 @@ Skills: Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Pro
 Page: https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/
 Link: https://joshwright.itch.io/theres-no-place-like-127001
 
-### Game Dev Club Club
+### nanoTSFM Forecasting
 
-Created a club across 104 universities. Web Development, 2026.
+Holds the nanoTSFM world record. Time-Series Forecasting, November 2026.
 
-I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.
+I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.
 
-Skills: React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leadership, UI/UX Design
-Page: https://joshwright22.github.io/projects/game-dev-club-club/
-Link: https://gamedevclubclub.com/
+Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
+Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
+Link: https://abel-ai-lab.github.io/nanoTSFM/
 
 ### Cambridge Battlecode 2026
 
@@ -85,36 +75,6 @@ Skills: CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulatio
 Page: https://joshwright22.github.io/projects/cambridge-battlecode-2026/
 Link: https://2026a.battlecode.co.uk/
 
-### Solving Open Math Problems with AI
-
-Optimizing compute for scientific breakthroughs. Theoretical Computer Science, November 2026.
-
-I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.
-
-Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
-Page: https://joshwright22.github.io/projects/tcs-conjectures/
-Link: https://github.com/JoshWright22/tcs-conjectures
-
-### 3D Animation Reel
-
-TV quality animation. 3D Animation, September 2025.
-
-Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.
-
-Skills: 3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
-Page: https://joshwright22.github.io/projects/3d-animation-reel/
-Link: https://vimeo.com/1035906176
-
-### AtOMoC SHeLiS
-
-Placed #12 of 150 games. Game Development, August 2026.
-
-I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.
-
-Skills: Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration
-Page: https://joshwright22.github.io/projects/atomoc-shelis/
-Link: https://joshwright.itch.io/atomoc-shelis
-
 ### FIREFIGHTER
 
 Lets AI agents share one PC without crashing it. AI Developer Tools, November 2026.
@@ -125,6 +85,16 @@ Skills: Go, MCP, Job Scheduling, GPU Resource Management
 Page: https://joshwright22.github.io/projects/firefighter/
 Link: https://github.com/JoshWright22/FIREFIGHTER
 
+### AtOMoC SHeLiS
+
+Placed #12 of 150 games. Game Development, August 2026.
+
+I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.
+
+Skills: Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration
+Page: https://joshwright22.github.io/projects/atomoc-shelis/
+Link: https://joshwright.itch.io/atomoc-shelis
+
 ### Gob Spin
 
 Placed #140 of 3,498 games. Game Development, June 2026.
@@ -134,3 +104,33 @@ I led a small team through this one week build, a physics based action game wher
 Skills: Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game Design
 Page: https://joshwright22.github.io/projects/gob-spin/
 Link: https://hozer347.itch.io/gobspin
+
+### Automated Math Research
+
+Optimizing compute for scientific breakthroughs. Theoretical Computer Science, November 2026.
+
+I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.
+
+Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
+Page: https://joshwright22.github.io/projects/tcs-conjectures/
+Link: https://github.com/JoshWright22/tcs-conjectures
+
+### Game Dev Club Club
+
+Created a club across 104 universities. Web Development, 2026.
+
+I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.
+
+Skills: React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leadership, UI/UX Design
+Page: https://joshwright22.github.io/projects/game-dev-club-club/
+Link: https://gamedevclubclub.com/
+
+### 3D Animation Reel
+
+TV quality animation. 3D Animation, September 2025.
+
+Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.
+
+Skills: 3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
+Page: https://joshwright22.github.io/projects/3d-animation-reel/
+Link: https://vimeo.com/1035906176

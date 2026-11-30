@@ -43,6 +43,25 @@ const content = {
             link: 'https://getunomi.com/3d-lip-sync/'
         },
         {
+            title: 'Trust No One', short: 'TNO', result: 'Placed #9 of 2,253 games',
+            category: 'Game Development',
+            date: 'August 2026',
+            desc: 'I recruited a team of six for the Brackeys Game Jam 2026.2 and we shipped this Unity game in one week. I led design and decided what made the cut. I also designed the core combat, programmed the party members and their upgrade systems in C#, drew some of the items and built the game\'s promo website. It placed #9 out of 2,253 entries and was the 14th most popular, and Brackeys mentioned it in their jam video.',
+            expertise: ['Team Leadership', 'Project Planning', 'C#', 'Unity', 'Gameplay Programming', 'Systems Design'],
+            img: './assets/trust-no-one.webm',
+            link: 'https://hozer347.itch.io/trust-no-one'
+        },
+        {
+            title: 'There\'s No Place Like 127.0.0.1', short: '127', result: 'Highest scored pitch at the AZ Game Cup',
+            category: 'Game Development',
+            date: 'September 2026',
+            desc: 'I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.',
+            expertise: ['Team Leadership', 'Project Planning', 'Pitching & Presenting', 'C#', 'Unity', 'Procedural Generation'],
+            img: './assets/codee.webm',
+            fit: 'contain',
+            link: 'https://joshwright.itch.io/theres-no-place-like-127001'
+        },
+        {
             title: 'nanoTSFM Forecasting', short: 'nanoTSFM', result: 'Holds the nanoTSFM world record',
             category: 'Time-Series Forecasting',
             date: 'November 2026',
@@ -63,34 +82,6 @@ const content = {
             }
         },
         {
-            title: 'Trust No One', short: 'TNO', result: 'Placed #9 of 2,253 games',
-            category: 'Game Development',
-            date: 'August 2026',
-            desc: 'I recruited a team of six for the Brackeys Game Jam 2026.2 and we shipped this Unity game in one week. I led design and decided what made the cut. I also designed the core combat, programmed the party members and their upgrade systems in C#, drew some of the items and built the game\'s promo website. It placed #9 out of 2,253 entries and was the 14th most popular, and Brackeys mentioned it in their jam video.',
-            expertise: ['Team Leadership', 'Project Planning', 'C#', 'Unity', 'Gameplay Programming', 'Systems Design'],
-            img: './assets/trust-no-one.webm',
-            link: 'https://hozer347.itch.io/trust-no-one'
-        },
-        {
-            title: 'There\'s No Place Like 127.0.0.1', short: '127', result: 'Highest scored pitch at the AZ Game Cup',
-            category: 'Game Development',
-            date: 'September 2026',
-            desc: 'I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.',
-            expertise: ['Team Leadership', 'Project Planning', 'Pitching & Presenting', 'C#', 'Unity', 'Procedural Generation'],
-            img: './assets/codee.webm',
-            fit: 'contain',
-            link: 'https://joshwright.itch.io/theres-no-place-like-127001'
-        },
-        {
-            title: 'Game Dev Club Club', short: 'GDCC', result: 'Created a club across 104 universities',
-            category: 'Web Development',
-            date: '2026',
-            desc: 'I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.',
-            expertise: ['React', 'JavaScript', 'HTML/CSS', 'Cross-Functional Collaboration', 'Team Leadership', 'UI/UX Design'],
-            img: './assets/gdcc-map.webm',
-            link: 'https://gamedevclubclub.com/'
-        },
-        {
             title: 'Cambridge Battlecode 2026', short: 'Battlecode', result: 'Mined 110,000 ladder matches, trained on 6M turns',
             category: 'Reinforcement Learning',
             date: 'October 2026',
@@ -98,38 +89,6 @@ const content = {
             expertise: ['CUDA', 'C++', 'Python', 'Reinforcement Learning', 'PPO', 'Self-Play', 'GPU Simulation', 'Data Pipelines', 'Decision Trees'],
             link: 'https://2026a.battlecode.co.uk/', linkText: 'View competition',
             img: './assets/battlecode.webm'
-        },
-        {
-            title: 'Solving Open Math Problems with AI', short: 'Open Math', result: 'Optimizing compute for scientific breakthroughs',
-            slug: 'tcs-conjectures',
-            category: 'Theoretical Computer Science',
-            date: 'November 2026',
-            desc: 'I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.',
-            expertise: ['Lean 4', 'Formal Verification', 'Comparison Algorithms', 'AI Research'],
-            plurality: {
-                sizes: [2, 3, 4, 5, 6, 7, 8, 9],
-                exact: { 2: 1, 3: 3, 4: 4, 5: 6, 6: 8, 7: 9 }
-            },
-            link: 'https://github.com/JoshWright22/tcs-conjectures',
-            linkText: 'View repository'
-        },
-        {
-            title: '3D Animation Reel', short: 'Reel', result: 'TV quality animation',
-            category: '3D Animation',
-            date: 'September 2025',
-            desc: 'Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.',
-            expertise: ['3D Animation', 'Keyframe Animation', 'Character Animation', 'Maya', 'Acting', '12 Principles of Animation'],
-            img: './assets/animation.webm',
-            link: 'https://vimeo.com/1035906176'
-        },
-        {
-            title: 'AtOMoC SHeLiS', short: 'AtOMoC', result: 'Placed #12 of 150 games',
-            category: 'Game Development',
-            date: 'August 2026',
-            desc: 'I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.',
-            expertise: ['Godot', 'GDScript', 'Systems Design', 'Procedural Generation', 'Roadmapping', 'Playtesting & Iteration'],
-            img: './assets/atomoc-shelis.webm',
-            link: 'https://joshwright.itch.io/atomoc-shelis'
         },
         {
             title: 'FIREFIGHTER', short: 'FIREFIGHTER', result: 'Lets AI agents share one PC without crashing it',
@@ -152,6 +111,15 @@ const content = {
             linkText: 'View repository'
         },
         {
+            title: 'AtOMoC SHeLiS', short: 'AtOMoC', result: 'Placed #12 of 150 games',
+            category: 'Game Development',
+            date: 'August 2026',
+            desc: 'I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.',
+            expertise: ['Godot', 'GDScript', 'Systems Design', 'Procedural Generation', 'Roadmapping', 'Playtesting & Iteration'],
+            img: './assets/atomoc-shelis.webm',
+            link: 'https://joshwright.itch.io/atomoc-shelis'
+        },
+        {
             title: 'Gob Spin', short: 'Gob', result: 'Placed #140 of 3,498 games',
             category: 'Game Development',
             date: 'June 2026',
@@ -159,6 +127,38 @@ const content = {
             expertise: ['Team Leadership', 'C#', 'Unity', 'Physics Systems', 'Gameplay Programming', 'Game Design'],
             img: './assets/gobspin.webm',
             link: 'https://hozer347.itch.io/gobspin'
+        },
+        {
+            title: 'Automated Math Research', short: 'Math', result: 'Optimizing compute for scientific breakthroughs',
+            slug: 'tcs-conjectures',
+            category: 'Theoretical Computer Science',
+            date: 'November 2026',
+            desc: 'I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.',
+            expertise: ['Lean 4', 'Formal Verification', 'Comparison Algorithms', 'AI Research'],
+            plurality: {
+                sizes: [2, 3, 4, 5, 6, 7, 8, 9],
+                exact: { 2: 1, 3: 3, 4: 4, 5: 6, 6: 8, 7: 9 }
+            },
+            link: 'https://github.com/JoshWright22/tcs-conjectures',
+            linkText: 'View repository'
+        },
+        {
+            title: 'Game Dev Club Club', short: 'GDCC', result: 'Created a club across 104 universities',
+            category: 'Web Development',
+            date: '2026',
+            desc: 'I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.',
+            expertise: ['React', 'JavaScript', 'HTML/CSS', 'Cross-Functional Collaboration', 'Team Leadership', 'UI/UX Design'],
+            img: './assets/gdcc-map.webm',
+            link: 'https://gamedevclubclub.com/'
+        },
+        {
+            title: '3D Animation Reel', short: 'Reel', result: 'TV quality animation',
+            category: '3D Animation',
+            date: 'September 2025',
+            desc: 'Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.',
+            expertise: ['3D Animation', 'Keyframe Animation', 'Character Animation', 'Maya', 'Acting', '12 Principles of Animation'],
+            img: './assets/animation.webm',
+            link: 'https://vimeo.com/1035906176'
         }
     ]
 };
@@ -280,6 +280,26 @@ function forecastPanel(f) {
         </div>`;
 }
 
+// The data plots run on the same 10 second loop as the nanoTSFM forecast (fc-loop): each
+// part has its own keyframes that keep it hidden until its cue, then it stays until the
+// loop fades out and starts over. Cues are percentages of the loop.
+function plotCues(prefix) {
+    const rules = [];
+    const cue = (start, end, hidden, shown, ease = '') => {
+        const name = `${prefix}-${rules.length}`;
+        rules.push(`@keyframes ${name}{0%,${start}%{${hidden}${ease}}${end}%,100%{${shown}}}`);
+        return `style="animation-name:${name}"`;
+    };
+    return {
+        fade: (at, len = 4) => cue(at, at + len, 'opacity:0;', 'opacity:1'),
+        pop: at => cue(at, at + 4, 'opacity:0;transform:scale(0);', 'opacity:1;transform:none'),
+        grow: at => cue(at, at + 4, 'transform:scaleY(0);', 'transform:none'),
+        sweep: (from, to, ease) => cue(from, to, 'clip-path:inset(0 100% 0 0);', 'clip-path:inset(0)', `animation-timing-function:${ease};`),
+        raw: (name, frames) => { rules.push(`@keyframes ${prefix}-${name}{${frames}}`); return `style="animation-name:${prefix}-${name}"`; },
+        css: () => `<style>${rules.join('')}</style>`
+    };
+}
+
 function dataPanel(label, description, art, legend, height = 184) {
     return `
         <div class="project-panel project-panel--data" role="img" aria-label="${label}. ${description}">
@@ -302,19 +322,24 @@ function pluralityPanel({ sizes, exact }) {
     const ticks = [0, 3, 6, 9, 12, 15].map(count => `
         <line class="plot-guide" x1="${left}" y1="${y(count)}" x2="${right}" y2="${y(count)}"/>
         <text class="plot-label" x="${left - 9}" y="${y(count)}" text-anchor="end" dominant-baseline="central">${count}</text>`).join('');
-    const points = Object.entries(exact).map(([n, count]) =>
-        `<circle class="plot-exact" cx="${x(n)}" cy="${y(count)}" r="4"/>`).join('');
+    // Axes first, then the band between the bounds sweeps in, then each Lean result pops in.
+    const cues = plotCues('plur');
+    const points = Object.entries(exact).map(([n, count], i) =>
+        `<circle class="plot-exact plot-anim" cx="${x(n)}" cy="${y(count)}" r="4" ${cues.pop(44 + i * 5)}/>`).join('');
     const art = `
-        ${ticks}
-        <line class="plot-guide" x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>
-        ${sizes.map(n => `<text class="plot-label" x="${x(n)}" y="160" text-anchor="middle">${n}</text>`).join('')}
-        <text class="plot-label" x="${(left + right) / 2}" y="180" text-anchor="middle">Balls</text>
-        <g class="plot-draw">
+        <g class="plot-anim" ${cues.fade(0, 6)}>
+            ${ticks}
+            <line class="plot-guide" x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>
+            ${sizes.map(n => `<text class="plot-label plot-tick" x="${x(n)}" y="162" text-anchor="middle">${n}</text>`).join('')}
+            <text class="plot-label" x="${(left + right) / 2}" y="181" text-anchor="middle">Balls</text>
+        </g>
+        <g class="plot-anim" ${cues.sweep(8, 40, 'cubic-bezier(.45,0,.25,1)')}>
             <polygon class="plot-band" points="${lowEdge} ${edge(sizes.slice().reverse(), upper)}"/>
             <polyline class="plot-bound" points="${lowEdge}"/>
             <polyline class="plot-bound plot-bound--upper" points="${highEdge}"/>
-            ${points}
-        </g>`;
+        </g>
+        ${points}
+        ${cues.css()}`;
     return dataPanel('Comparisons needed, three colors',
         `Published lower and upper bounds for ${sizes[0]} to ${sizes.at(-1)} balls. Lean-proved exact counts are ${Object.entries(exact).map(([n, count]) => `${count} for ${n} balls`).join(', ')}.`, art, `
         <span class="fc-key fc-key--history">Lower bound</span>
@@ -329,6 +354,11 @@ function schedulePanel({ stages, human, reserve, jobs }) {
     const rowY = j => 148 + j * 20;
     const [humanStart, humanEnd] = human;
     const humanAt = t => t >= humanStart && t < humanEnd;
+    // A playhead sweeps the timeline from 4% to 80% of the loop. Every block grows into its
+    // lane, and every checkpoint pops in, when the playhead reaches it.
+    const cues = plotCues('ff');
+    const sweepFrom = 4, sweepTo = 80;
+    const at = t => +(sweepFrom + t / stages * (sweepTo - sweepFrom)).toFixed(1);
     const stateAt = (job, t) => (job.states.find(([, from, to]) => t >= from && t < to) || ['done'])[0];
     // Each lane stacks the human's share first, then every running job, one stage at a time.
     // Stages with the same height in a row merge into one block.
@@ -348,29 +378,42 @@ function schedulePanel({ stages, human, reserve, jobs }) {
                 else blocks.push({ k, cls: s.cls, from: t, to: t + 1, y, h });
             });
         }
-        return `
+        return {
+            axes: `
         <text class="plot-label" x="4" y="${laneTop(i) + laneH / 2}" dominant-baseline="central">${name}</text>
         <line class="plot-guide" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"/>
-        <line class="plot-guide plot-guide--dash" x1="${left}" y1="${laneTop(i)}" x2="${right}" y2="${laneTop(i)}"/>` +
-            blocks.map(b => `<rect class="${b.cls}" x="${x(b.from) + 0.6}" y="${(b.y + 0.6).toFixed(1)}" width="${(x(b.to) - x(b.from) - 1.2).toFixed(1)}" height="${(b.h - 1.2).toFixed(1)}" rx="1.5"/>`).join('');
+        <line class="plot-guide plot-guide--dash" x1="${left}" y1="${laneTop(i)}" x2="${right}" y2="${laneTop(i)}"/>`,
+            blocks: blocks.map(b => `<rect class="${b.cls} plot-anim plot-grow" x="${x(b.from) + 0.6}" y="${(b.y + 0.6).toFixed(1)}" width="${(x(b.to) - x(b.from) - 1.2).toFixed(1)}" height="${(b.h - 1.2).toFixed(1)}" rx="1.5" ${cues.grow(at(b.from))}/>`).join('')
+        };
     };
-    const rows = jobs.map((job, j) => `
+    const lanes = ['GPU', 'CPU', 'RAM'].map((name, i) => lane(i, name));
+    const rowAxes = jobs.map((job, j) => `
         <text class="plot-label plot-label--small" x="4" y="${rowY(j)}" dominant-baseline="central">${job.label}</text>
-        <line class="plot-guide" x1="${left}" y1="${rowY(j)}" x2="${right}" y2="${rowY(j)}"/>` +
-        job.states.map(([state, from, to]) => {
+        <line class="plot-guide" x1="${left}" y1="${rowY(j)}" x2="${right}" y2="${rowY(j)}"/>`).join('');
+    const rows = jobs.map((job, j) => job.states.map(([state, from, to]) => {
             const line = `<line class="plot-${state === 'running' ? `run plot-run--${j}` : state}" x1="${x(from) + (state === 'running' ? 3 : 0)}" y1="${rowY(j)}" x2="${x(to) - (state === 'running' ? 3 : 0)}" y2="${rowY(j)}"/>`;
             // A saved job leaves a checkpoint where it stopped and waits in line again.
-            return state === 'saved' ? line + `<rect class="plot-checkpoint" x="${x(from) - 3.5}" y="${rowY(j) - 3.5}" width="7" height="7" transform="rotate(45 ${x(from)} ${rowY(j)})"/>` : line;
+            return state === 'saved' ? line + `<rect class="plot-checkpoint plot-anim" ${cues.pop(at(from))} x="${x(from) - 3.5}" y="${rowY(j) - 3.5}" width="7" height="7" transform="rotate(45 ${x(from)} ${rowY(j)})"/>` : line;
         }).join('')).join('');
+    const bandBottom = rowY(jobs.length - 1) + 10;
+    const travel = right - left;
     const art = `
-        <rect class="plot-priority-band" x="${x(humanStart)}" y="18" width="${x(humanEnd) - x(humanStart)}" height="${rowY(jobs.length - 1) + 10 - 18}"/>
-        <text class="plot-label plot-annotation" x="${(x(humanStart) + x(humanEnd)) / 2}" y="11" text-anchor="middle">You use the PC</text>
+        <g class="plot-anim" ${cues.fade(at(humanStart))}>
+            <rect class="plot-priority-band" x="${x(humanStart)}" y="18" width="${x(humanEnd) - x(humanStart)}" height="${bandBottom - 18}"/>
+            <text class="plot-label plot-annotation" x="${(x(humanStart) + x(humanEnd)) / 2}" y="11" text-anchor="middle">You use the PC</text>
+        </g>
+        ${lanes.map(l => l.axes).join('')}
+        ${rowAxes}
         <text class="plot-label" x="${right}" y="226" text-anchor="end">Time</text>
         <path class="plot-guide" d="M${left} 208H${right}m-5 -4 5 4 -5 4"/>
-        <g class="plot-draw">
-            ${['GPU', 'CPU', 'RAM'].map((name, i) => lane(i, name)).join('')}
+        <g class="plot-anim" ${cues.sweep(sweepFrom, sweepTo, 'linear')}>
+            <rect x="${left - 4}" y="18" width="${travel + 8}" height="${bandBottom - 18}" fill="none"/>
+            ${lanes.map(l => l.blocks).join('')}
             ${rows}
-        </g>`;
+        </g>
+        <line class="plot-playhead plot-anim" x1="${left}" y1="18" x2="${left}" y2="${bandBottom}" ${cues.raw('head',
+            `0%,${sweepFrom}%{transform:translateX(0);opacity:0;animation-timing-function:linear}${sweepFrom + 1}%{opacity:1}${sweepTo}%{transform:translateX(${travel}px);opacity:1}${sweepTo + 5}%,100%{transform:translateX(${travel}px);opacity:0}`)}/>
+        ${cues.css()}`;
     return dataPanel('Agents sharing one GPU, CPU and RAM',
         `Illustration of the FIREFIGHTER README. Claude Code, Codex and Gemini CLI jobs wait in line and pack onto the GPU as each one fits. When the human uses the PC, the share kept for them grows on the GPU, CPU and RAM. Claude Code and Gemini CLI pause and Codex saves its progress and goes back in line. When the human is done, all three continue.`, art, `
         <span class="fc-key plot-key--share">Your share</span>
