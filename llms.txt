@@ -14,8 +14,8 @@ Contact: joshwright0322@gmail.com
 
 - [UNOMi](https://joshwright22.github.io/projects/unomi/): 2.8x faster motion capture, same accuracy
 - [Trust No One](https://joshwright22.github.io/projects/trust-no-one/): Placed #9 of 2,253 games
-- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/): Highest scored pitch at the AZ Game Cup
 - [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/): Holds the nanoTSFM world record
+- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/): Highest scored pitch at the AZ Game Cup
 - [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/): Mined 110,000 ladder matches, trained on 6M turns
 - [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/): Lets AI agents share one PC without crashing it
 - [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/): Placed #12 of 150 games

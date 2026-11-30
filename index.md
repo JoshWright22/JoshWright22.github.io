@@ -45,16 +45,6 @@ Skills: Team Leadership, Project Planning, C#, Unity, Gameplay Programming, Syst
 Page: https://joshwright22.github.io/projects/trust-no-one/
 Link: https://hozer347.itch.io/trust-no-one
 
-### There's No Place Like 127.0.0.1
-
-Highest scored pitch at the AZ Game Cup. Game Development, September 2026.
-
-I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.
-
-Skills: Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Procedural Generation
-Page: https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/
-Link: https://joshwright.itch.io/theres-no-place-like-127001
-
 ### nanoTSFM Forecasting
 
 Holds the nanoTSFM world record. Time-Series Forecasting, November 2026.
@@ -64,6 +54,16 @@ I worked on a team to train two models for the open nanoTSFM leaderboard. The fi
 Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
 Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
 Link: https://abel-ai-lab.github.io/nanoTSFM/
+
+### There's No Place Like 127.0.0.1
+
+Highest scored pitch at the AZ Game Cup. Game Development, September 2026.
+
+I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.
+
+Skills: Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Procedural Generation
+Page: https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/
+Link: https://joshwright.itch.io/theres-no-place-like-127001
 
 ### Cambridge Battlecode 2026
 
