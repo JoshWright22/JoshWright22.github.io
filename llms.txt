@@ -20,7 +20,7 @@ Contact: joshwright0322@gmail.com
 - [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/): Lets AI agents share one PC without crashing it
 - [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/): Placed #12 of 150 games
 - [Gob Spin](https://joshwright22.github.io/projects/gob-spin/): Placed #140 of 3,498 games
-- [Automated Math Research](https://joshwright22.github.io/projects/tcs-conjectures/): Optimizing compute for scientific breakthroughs
+- [Automated TCS Research](https://joshwright22.github.io/projects/tcs-conjectures/): Optimizing compute for scientific breakthroughs
 - [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/): Created a club across 104 universities
 - [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/): TV quality animation
 

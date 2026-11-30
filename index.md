@@ -105,7 +105,7 @@ Skills: Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game 
 Page: https://joshwright22.github.io/projects/gob-spin/
 Link: https://hozer347.itch.io/gobspin
 
-### Automated Math Research
+### Automated TCS Research
 
 Optimizing compute for scientific breakthroughs. Theoretical Computer Science, November 2026.
 

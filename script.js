@@ -129,7 +129,7 @@ const content = {
             link: 'https://hozer347.itch.io/gobspin'
         },
         {
-            title: 'Automated Math Research', short: 'Math', result: 'Optimizing compute for scientific breakthroughs',
+            title: 'Automated TCS Research', short: 'Math', result: 'Optimizing compute for scientific breakthroughs',
             slug: 'tcs-conjectures',
             category: 'Theoretical Computer Science',
             date: 'November 2026',
