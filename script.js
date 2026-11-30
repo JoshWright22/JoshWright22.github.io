@@ -31,8 +31,7 @@ const content = {
     // top bar and scroll all follow this list. A new group starts a new heading. short is
     // the top bar label and result is the one line pitch shown while the clip is in view.
     // img goes in assets/, and a .webm also needs a matching -poster.jpg. fit: 'contain' is
-    // optional. A project with no clip needs a forecast instead, drawn as a plot of the real
-    // forecast.
+    // optional. For an inline plot, use forecast, plurality or schedule instead of img.
     projects: [
         {
             title: 'UNOMi', short: 'UNOMi', result: '2.8x faster motion capture, same accuracy',
@@ -64,26 +63,6 @@ const content = {
             }
         },
         {
-            title: 'tcs-conjectures', short: 'TCS', result: 'Exact comparison counts for 2 to 7 balls',
-            category: 'Theoretical Computer Science',
-            date: 'November 2026',
-            desc: 'I built a research loop to work on open problems in theoretical computer science and learning theory. Claude Fable leads each problem and Gemini checks the approach. Lean 4 checks the proof, and two independent reviews compare the statement with the source. The first result gives the exact worst-case count to find a plurality ball or show there is none. With n balls in three colors and n from 2 to 7, it takes ⌊5n/3⌋ − 2 same-or-different comparisons. Aigner, De Marco and Montangero left the gap between their bounds open. The literature search found no published exact counts for 5, 6 or 7 balls. The repo includes the Lean files and code to rerun the checks.',
-            expertise: ['Lean 4', 'Formal Verification', 'Comparison Algorithms', 'AI Research'],
-            img: './assets/tcs-conjectures.webm',
-            link: 'https://github.com/JoshWright22/tcs-conjectures',
-            linkText: 'View repository'
-        },
-        {
-            title: 'FIREFIGHTER', short: 'FIREFIGHTER', result: 'Queues heavy AI jobs on one computer',
-            category: 'AI Developer Tools',
-            date: 'November 2026',
-            desc: 'I built FIREFIGHTER so Claude Code, Codex, Gemini CLI and Cursor can share one computer. It queues heavy GPU and CPU jobs and runs them when there is room. If you start a game or need the machine, it makes room for you and the jobs continue when they can. It runs as an MCP server on Windows, macOS and Linux and is listed on Glama.',
-            expertise: ['Go', 'MCP', 'Job Scheduling', 'GPU Resource Management'],
-            img: './assets/firefighter.webm',
-            link: 'https://github.com/JoshWright22/FIREFIGHTER',
-            linkText: 'View repository'
-        },
-        {
             title: 'Trust No One', short: 'TNO', result: 'Placed #9 of 2,253 games',
             category: 'Game Development',
             date: 'August 2026',
@@ -91,15 +70,6 @@ const content = {
             expertise: ['Team Leadership', 'Project Planning', 'C#', 'Unity', 'Gameplay Programming', 'Systems Design'],
             img: './assets/trust-no-one.webm',
             link: 'https://hozer347.itch.io/trust-no-one'
-        },
-        {
-            title: 'Cambridge Battlecode 2026', short: 'Battlecode', result: 'Mined 110,000 ladder matches, trained on 6M turns',
-            category: 'Reinforcement Learning',
-            date: 'October 2026',
-            desc: 'I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot\'s choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.',
-            expertise: ['CUDA', 'C++', 'Python', 'Reinforcement Learning', 'PPO', 'Self-Play', 'GPU Simulation', 'Data Pipelines', 'Decision Trees'],
-            link: 'https://2026a.battlecode.co.uk/', linkText: 'View competition',
-            img: './assets/battlecode.webm'
         },
         {
             title: 'There\'s No Place Like 127.0.0.1', short: '127', result: 'Highest scored pitch at the AZ Game Cup',
@@ -112,15 +82,6 @@ const content = {
             link: 'https://joshwright.itch.io/theres-no-place-like-127001'
         },
         {
-            title: '3D Animation Reel', short: 'Reel', result: 'TV quality animation',
-            category: '3D Animation',
-            date: 'September 2025',
-            desc: 'Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.',
-            expertise: ['3D Animation', 'Keyframe Animation', 'Character Animation', 'Maya', 'Acting', '12 Principles of Animation'],
-            img: './assets/animation.webm',
-            link: 'https://vimeo.com/1035906176'
-        },
-        {
             title: 'Game Dev Club Club', short: 'GDCC', result: 'Created a club across 104 universities',
             category: 'Web Development',
             date: '2026',
@@ -130,6 +91,38 @@ const content = {
             link: 'https://gamedevclubclub.com/'
         },
         {
+            title: 'Cambridge Battlecode 2026', short: 'Battlecode', result: 'Mined 110,000 ladder matches, trained on 6M turns',
+            category: 'Reinforcement Learning',
+            date: 'October 2026',
+            desc: 'I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot\'s choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.',
+            expertise: ['CUDA', 'C++', 'Python', 'Reinforcement Learning', 'PPO', 'Self-Play', 'GPU Simulation', 'Data Pipelines', 'Decision Trees'],
+            link: 'https://2026a.battlecode.co.uk/', linkText: 'View competition',
+            img: './assets/battlecode.webm'
+        },
+        {
+            title: 'Solving Open Math Problems with AI', short: 'Open Math', result: 'Optimizing compute for scientific breakthroughs',
+            slug: 'tcs-conjectures',
+            category: 'Theoretical Computer Science',
+            date: 'November 2026',
+            desc: 'I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.',
+            expertise: ['Lean 4', 'Formal Verification', 'Comparison Algorithms', 'AI Research'],
+            plurality: {
+                sizes: [2, 3, 4, 5, 6, 7, 8, 9],
+                exact: { 2: 1, 3: 3, 4: 4, 5: 6, 6: 8, 7: 9 }
+            },
+            link: 'https://github.com/JoshWright22/tcs-conjectures',
+            linkText: 'View repository'
+        },
+        {
+            title: '3D Animation Reel', short: 'Reel', result: 'TV quality animation',
+            category: '3D Animation',
+            date: 'September 2025',
+            desc: 'Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.',
+            expertise: ['3D Animation', 'Keyframe Animation', 'Character Animation', 'Maya', 'Acting', '12 Principles of Animation'],
+            img: './assets/animation.webm',
+            link: 'https://vimeo.com/1035906176'
+        },
+        {
             title: 'AtOMoC SHeLiS', short: 'AtOMoC', result: 'Placed #12 of 150 games',
             category: 'Game Development',
             date: 'August 2026',
@@ -137,6 +130,26 @@ const content = {
             expertise: ['Godot', 'GDScript', 'Systems Design', 'Procedural Generation', 'Roadmapping', 'Playtesting & Iteration'],
             img: './assets/atomoc-shelis.webm',
             link: 'https://joshwright.itch.io/atomoc-shelis'
+        },
+        {
+            title: 'FIREFIGHTER', short: 'FIREFIGHTER', result: 'Lets AI agents share one PC without crashing it',
+            category: 'AI Developer Tools',
+            date: 'November 2026',
+            desc: 'I built FIREFIGHTER so several AI agents can share the GPU, CPU and RAM of one computer without crashing each other, and the person using the PC always comes first. Agents hand it their heavy jobs, which wait in one line and start when they fit, judged by what the agent asked for and what the same command used before. Part of the machine is always kept free for you, and when you start typing, open a game or join a call, that share grows and the jobs pause or save their progress, then continue when you are done. Claude Code, Codex, Gemini CLI, Cursor and other agents queue jobs through its MCP server on Windows, macOS and Linux.',
+            expertise: ['Go', 'MCP', 'Job Scheduling', 'GPU Resource Management'],
+            // An illustration of the behavior in the FIREFIGHTER README. Shares are drawn to scale
+            // for the picture only, they are not measured. use is [GPU, CPU, RAM].
+            schedule: {
+                stages: 12, human: [5, 8],
+                reserve: { idle: [0.1, 0.15, 0.15], human: [0.7, 0.5, 0.45] },
+                jobs: [
+                    { label: 'Claude Code', use: [0.35, 0.2, 0.2], states: [['running', 0, 5], ['paused', 5, 8], ['running', 8, 11]] },
+                    { label: 'Codex', use: [0.25, 0.25, 0.15], states: [['queued', 0, 1], ['running', 1, 5], ['saved', 5, 8], ['running', 8, 12]] },
+                    { label: 'Gemini CLI', use: [0.25, 0.15, 0.25], states: [['queued', 0, 2], ['running', 2, 5], ['paused', 5, 8], ['running', 8, 10]] }
+                ]
+            },
+            link: 'https://github.com/JoshWright22/FIREFIGHTER',
+            linkText: 'View repository'
         },
         {
             title: 'Gob Spin', short: 'Gob', result: 'Placed #140 of 3,498 games',
@@ -267,6 +280,106 @@ function forecastPanel(f) {
         </div>`;
 }
 
+function dataPanel(label, description, art, legend, height = 184) {
+    return `
+        <div class="project-panel project-panel--data" role="img" aria-label="${label}. ${description}">
+            <div class="plot-heading">${label}</div>
+            <div class="pa-art">
+                <svg viewBox="0 0 400 ${height}" aria-hidden="true">${art}</svg>
+            </div>
+            <div class="fc-legend">${legend}</div>
+        </div>`;
+}
+
+function pluralityPanel({ sizes, exact }) {
+    const left = 34, right = 388, top = 12, bottom = 142;
+    const x = n => left + (n - sizes[0]) * (right - left) / (sizes.at(-1) - sizes[0]);
+    const y = comparisons => bottom - comparisons * (bottom - top) / 15;
+    const lower = n => 3 * Math.floor(n / 2) - 2;
+    const upper = n => Math.floor(5 * n / 3) - 2;
+    const edge = (ns, bound) => ns.map(n => `${x(n).toFixed(1)},${y(bound(n)).toFixed(1)}`).join(' ');
+    const lowEdge = edge(sizes, lower), highEdge = edge(sizes, upper);
+    const ticks = [0, 3, 6, 9, 12, 15].map(count => `
+        <line class="plot-guide" x1="${left}" y1="${y(count)}" x2="${right}" y2="${y(count)}"/>
+        <text class="plot-label" x="${left - 9}" y="${y(count)}" text-anchor="end" dominant-baseline="central">${count}</text>`).join('');
+    const points = Object.entries(exact).map(([n, count]) =>
+        `<circle class="plot-exact" cx="${x(n)}" cy="${y(count)}" r="4"/>`).join('');
+    const art = `
+        ${ticks}
+        <line class="plot-guide" x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>
+        ${sizes.map(n => `<text class="plot-label" x="${x(n)}" y="160" text-anchor="middle">${n}</text>`).join('')}
+        <text class="plot-label" x="${(left + right) / 2}" y="180" text-anchor="middle">Balls</text>
+        <g class="plot-draw">
+            <polygon class="plot-band" points="${lowEdge} ${edge(sizes.slice().reverse(), upper)}"/>
+            <polyline class="plot-bound" points="${lowEdge}"/>
+            <polyline class="plot-bound plot-bound--upper" points="${highEdge}"/>
+            ${points}
+        </g>`;
+    return dataPanel('Comparisons needed, three colors',
+        `Published lower and upper bounds for ${sizes[0]} to ${sizes.at(-1)} balls. Lean-proved exact counts are ${Object.entries(exact).map(([n, count]) => `${count} for ${n} balls`).join(', ')}.`, art, `
+        <span class="fc-key fc-key--history">Lower bound</span>
+        <span class="fc-key plot-key--upper">Upper bound</span>
+        <span class="fc-key plot-key--exact">Lean result</span>`);
+}
+
+function schedulePanel({ stages, human, reserve, jobs }) {
+    const left = 100, right = 392, laneH = 28;
+    const x = t => +(left + t * (right - left) / stages).toFixed(1);
+    const laneTop = i => 24 + i * 36;
+    const rowY = j => 148 + j * 20;
+    const [humanStart, humanEnd] = human;
+    const humanAt = t => t >= humanStart && t < humanEnd;
+    const stateAt = (job, t) => (job.states.find(([, from, to]) => t >= from && t < to) || ['done'])[0];
+    // Each lane stacks the human's share first, then every running job, one stage at a time.
+    // Stages with the same height in a row merge into one block.
+    const lane = (i, name) => {
+        const bottom = laneTop(i) + laneH;
+        const series = [{ cls: 'plot-share', share: t => (humanAt(t) ? reserve.human : reserve.idle)[i] },
+            ...jobs.map((job, j) => ({ cls: `plot-job plot-job--${j}`, share: t => stateAt(job, t) === 'running' ? job.use[i] : 0 }))];
+        const blocks = [];
+        for (let t = 0; t < stages; t++) {
+            let base = 0;
+            series.forEach((s, k) => {
+                const h = s.share(t) * laneH, y = bottom - base - h;
+                base += h;
+                if (!h) return;
+                const prev = blocks.find(b => b.k === k && b.to === t && b.y === y && b.h === h);
+                if (prev) prev.to = t + 1;
+                else blocks.push({ k, cls: s.cls, from: t, to: t + 1, y, h });
+            });
+        }
+        return `
+        <text class="plot-label" x="4" y="${laneTop(i) + laneH / 2}" dominant-baseline="central">${name}</text>
+        <line class="plot-guide" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"/>
+        <line class="plot-guide plot-guide--dash" x1="${left}" y1="${laneTop(i)}" x2="${right}" y2="${laneTop(i)}"/>` +
+            blocks.map(b => `<rect class="${b.cls}" x="${x(b.from) + 0.6}" y="${(b.y + 0.6).toFixed(1)}" width="${(x(b.to) - x(b.from) - 1.2).toFixed(1)}" height="${(b.h - 1.2).toFixed(1)}" rx="1.5"/>`).join('');
+    };
+    const rows = jobs.map((job, j) => `
+        <text class="plot-label plot-label--small" x="4" y="${rowY(j)}" dominant-baseline="central">${job.label}</text>
+        <line class="plot-guide" x1="${left}" y1="${rowY(j)}" x2="${right}" y2="${rowY(j)}"/>` +
+        job.states.map(([state, from, to]) => {
+            const line = `<line class="plot-${state === 'running' ? `run plot-run--${j}` : state}" x1="${x(from) + (state === 'running' ? 3 : 0)}" y1="${rowY(j)}" x2="${x(to) - (state === 'running' ? 3 : 0)}" y2="${rowY(j)}"/>`;
+            // A saved job leaves a checkpoint where it stopped and waits in line again.
+            return state === 'saved' ? line + `<rect class="plot-checkpoint" x="${x(from) - 3.5}" y="${rowY(j) - 3.5}" width="7" height="7" transform="rotate(45 ${x(from)} ${rowY(j)})"/>` : line;
+        }).join('')).join('');
+    const art = `
+        <rect class="plot-priority-band" x="${x(humanStart)}" y="18" width="${x(humanEnd) - x(humanStart)}" height="${rowY(jobs.length - 1) + 10 - 18}"/>
+        <text class="plot-label plot-annotation" x="${(x(humanStart) + x(humanEnd)) / 2}" y="11" text-anchor="middle">You use the PC</text>
+        <text class="plot-label" x="${right}" y="226" text-anchor="end">Time</text>
+        <path class="plot-guide" d="M${left} 208H${right}m-5 -4 5 4 -5 4"/>
+        <g class="plot-draw">
+            ${['GPU', 'CPU', 'RAM'].map((name, i) => lane(i, name)).join('')}
+            ${rows}
+        </g>`;
+    return dataPanel('Agents sharing one GPU, CPU and RAM',
+        `Illustration of the FIREFIGHTER README. Claude Code, Codex and Gemini CLI jobs wait in line and pack onto the GPU as each one fits. When the human uses the PC, the share kept for them grows on the GPU, CPU and RAM. Claude Code and Gemini CLI pause and Codex saves its progress and goes back in line. When the human is done, all three continue.`, art, `
+        <span class="fc-key plot-key--share">Your share</span>
+        <span class="fc-key plot-key--upper">Agent jobs</span>
+        <span class="fc-key plot-key--queued">Waiting</span>
+        <span class="fc-key plot-key--paused">Paused</span>
+        <span class="fc-key plot-key--saved">Saved and requeued</span>`, 232);
+}
+
 /* Panels only move while they are on screen. */
 function initPanels() {
     const panels = document.querySelectorAll('.project-panel');
@@ -303,7 +416,9 @@ function renderProjects(projects) {
         // instead of the sides being cropped to 16:9.
         const fit = proj.fit === 'contain' ? ' is-contained' : '';
 
-        const media = !proj.img ? forecastPanel(proj.forecast)
+        const media = proj.forecast ? forecastPanel(proj.forecast)
+            : proj.plurality ? pluralityPanel(proj.plurality)
+            : proj.schedule ? schedulePanel(proj.schedule)
             : isVideo
             ? `<video muted loop playsinline preload="none" data-poster="${poster}" class="project-video${fit}">
                    <source src="${proj.img}" type="video/${proj.img.endsWith('.mp4') ? 'mp4' : 'webm'}">

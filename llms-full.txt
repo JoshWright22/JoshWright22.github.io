@@ -45,26 +45,6 @@ Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
 Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
 Link: https://abel-ai-lab.github.io/nanoTSFM/
 
-### tcs-conjectures
-
-Exact comparison counts for 2 to 7 balls. Theoretical Computer Science, November 2026.
-
-I built a research loop to work on open problems in theoretical computer science and learning theory. Claude Fable leads each problem and Gemini checks the approach. Lean 4 checks the proof, and two independent reviews compare the statement with the source. The first result gives the exact worst-case count to find a plurality ball or show there is none. With n balls in three colors and n from 2 to 7, it takes ⌊5n/3⌋ − 2 same-or-different comparisons. Aigner, De Marco and Montangero left the gap between their bounds open. The literature search found no published exact counts for 5, 6 or 7 balls. The repo includes the Lean files and code to rerun the checks.
-
-Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
-Page: https://joshwright22.github.io/projects/tcs-conjectures/
-Link: https://github.com/JoshWright22/tcs-conjectures
-
-### FIREFIGHTER
-
-Queues heavy AI jobs on one computer. AI Developer Tools, November 2026.
-
-I built FIREFIGHTER so Claude Code, Codex, Gemini CLI and Cursor can share one computer. It queues heavy GPU and CPU jobs and runs them when there is room. If you start a game or need the machine, it makes room for you and the jobs continue when they can. It runs as an MCP server on Windows, macOS and Linux and is listed on Glama.
-
-Skills: Go, MCP, Job Scheduling, GPU Resource Management
-Page: https://joshwright22.github.io/projects/firefighter/
-Link: https://github.com/JoshWright22/FIREFIGHTER
-
 ### Trust No One
 
 Placed #9 of 2,253 games. Game Development, August 2026.
@@ -74,16 +54,6 @@ I recruited a team of six for the Brackeys Game Jam 2026.2 and we shipped this U
 Skills: Team Leadership, Project Planning, C#, Unity, Gameplay Programming, Systems Design
 Page: https://joshwright22.github.io/projects/trust-no-one/
 Link: https://hozer347.itch.io/trust-no-one
-
-### Cambridge Battlecode 2026
-
-Mined 110,000 ladder matches, trained on 6M turns. Reinforcement Learning, October 2026.
-
-I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot's choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.
-
-Skills: CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulation, Data Pipelines, Decision Trees
-Page: https://joshwright22.github.io/projects/cambridge-battlecode-2026/
-Link: https://2026a.battlecode.co.uk/
 
 ### There's No Place Like 127.0.0.1
 
@@ -95,16 +65,6 @@ Skills: Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Pro
 Page: https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/
 Link: https://joshwright.itch.io/theres-no-place-like-127001
 
-### 3D Animation Reel
-
-TV quality animation. 3D Animation, September 2025.
-
-Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.
-
-Skills: 3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
-Page: https://joshwright22.github.io/projects/3d-animation-reel/
-Link: https://vimeo.com/1035906176
-
 ### Game Dev Club Club
 
 Created a club across 104 universities. Web Development, 2026.
@@ -115,6 +75,36 @@ Skills: React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leader
 Page: https://joshwright22.github.io/projects/game-dev-club-club/
 Link: https://gamedevclubclub.com/
 
+### Cambridge Battlecode 2026
+
+Mined 110,000 ladder matches, trained on 6M turns. Reinforcement Learning, October 2026.
+
+I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot's choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.
+
+Skills: CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulation, Data Pipelines, Decision Trees
+Page: https://joshwright22.github.io/projects/cambridge-battlecode-2026/
+Link: https://2026a.battlecode.co.uk/
+
+### Solving Open Math Problems with AI
+
+Optimizing compute for scientific breakthroughs. Theoretical Computer Science, November 2026.
+
+I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.
+
+Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
+Page: https://joshwright22.github.io/projects/tcs-conjectures/
+Link: https://github.com/JoshWright22/tcs-conjectures
+
+### 3D Animation Reel
+
+TV quality animation. 3D Animation, September 2025.
+
+Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.
+
+Skills: 3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
+Page: https://joshwright22.github.io/projects/3d-animation-reel/
+Link: https://vimeo.com/1035906176
+
 ### AtOMoC SHeLiS
 
 Placed #12 of 150 games. Game Development, August 2026.
@@ -124,6 +114,16 @@ I designed and built this chemistry themed roguelike auto battler solo, where yo
 Skills: Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration
 Page: https://joshwright22.github.io/projects/atomoc-shelis/
 Link: https://joshwright.itch.io/atomoc-shelis
+
+### FIREFIGHTER
+
+Lets AI agents share one PC without crashing it. AI Developer Tools, November 2026.
+
+I built FIREFIGHTER so several AI agents can share the GPU, CPU and RAM of one computer without crashing each other, and the person using the PC always comes first. Agents hand it their heavy jobs, which wait in one line and start when they fit, judged by what the agent asked for and what the same command used before. Part of the machine is always kept free for you, and when you start typing, open a game or join a call, that share grows and the jobs pause or save their progress, then continue when you are done. Claude Code, Codex, Gemini CLI, Cursor and other agents queue jobs through its MCP server on Windows, macOS and Linux.
+
+Skills: Go, MCP, Job Scheduling, GPU Resource Management
+Page: https://joshwright22.github.io/projects/firefighter/
+Link: https://github.com/JoshWright22/FIREFIGHTER
 
 ### Gob Spin
 

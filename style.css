@@ -1030,6 +1030,119 @@ a {
 .fc-key--band::before { background: color-mix(in srgb, var(--sky) 30%, transparent); height: 10px; }
 .fc-key--actual::before { background: var(--yellow); }
 
+.project-panel--data {
+    --plot-blue: var(--accent-bright);
+    --plot-gold: var(--yellow);
+    --plot-ink: color-mix(in srgb, var(--fg) 72%, var(--bg));
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 1.5cqi;
+    min-height: 215px;
+    background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+}
+
+body.light .project-panel--data {
+    --plot-gold: #8a5b00;
+}
+
+.plot-heading,
+.plot-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.plot-heading {
+    color: var(--plot-ink);
+    font-size: max(0.62rem, 2cqi);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.plot-label {
+    fill: var(--plot-ink);
+    font-size: 15px;
+}
+
+.plot-guide {
+    fill: none;
+    stroke: var(--line);
+    vector-effect: non-scaling-stroke;
+}
+
+.plot-band { fill: color-mix(in srgb, var(--plot-blue) 23%, transparent); }
+.plot-priority-band { fill: color-mix(in srgb, var(--plot-gold) 10%, transparent); }
+
+.plot-bound {
+    fill: none;
+    stroke: color-mix(in srgb, var(--fg) 55%, transparent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.plot-bound--upper { stroke: var(--plot-blue); }
+.plot-exact { fill: var(--plot-gold); }
+
+.plot-label--small { font-size: 13px; }
+.plot-guide--dash { stroke-dasharray: 2 4; opacity: 0.6; }
+
+/* FIREFIGHTER lanes: the human's share, then each job in its own shade of blue */
+.plot-share { fill: color-mix(in srgb, var(--plot-gold) 78%, transparent); }
+.plot-job--0, .plot-run--0 { --job: var(--plot-blue); }
+.plot-job--1, .plot-run--1 { --job: color-mix(in srgb, var(--plot-blue) 62%, var(--bg)); }
+.plot-job--2, .plot-run--2 { --job: color-mix(in srgb, var(--plot-blue) 36%, var(--bg)); }
+.plot-job { fill: var(--job); }
+
+.plot-run {
+    stroke: var(--job);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.plot-queued,
+.plot-saved,
+.plot-paused {
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+}
+
+.plot-queued,
+.plot-saved { stroke: var(--plot-ink); }
+.plot-paused { stroke: var(--plot-gold); }
+.plot-checkpoint { fill: var(--plot-gold); }
+
+.plot-annotation {
+    fill: var(--plot-gold);
+    font-size: 13px;
+}
+
+.project-panel--data .fc-legend {
+    color: var(--plot-ink);
+    gap: 1cqi 3cqi;
+    font-size: max(0.58rem, 1.9cqi);
+}
+
+.plot-key--upper::before { background: var(--plot-blue); }
+.plot-key--share::before { background: color-mix(in srgb, var(--plot-gold) 78%, transparent); height: 8px; }
+.plot-key--saved::before { width: 6px; height: 6px; background: var(--plot-gold); transform: rotate(45deg); }
+.plot-key--exact::before { width: 6px; height: 6px; border-radius: 50%; background: var(--plot-gold); }
+.plot-key--queued::before,
+.plot-key--paused::before {
+    height: 0;
+    border-top: 2px dashed var(--plot-ink);
+    background: none;
+}
+.plot-key--paused::before { border-top-color: var(--plot-gold); }
+
+.project-panel--data.is-on .plot-draw {
+    animation: plot-draw 1s var(--ease) both;
+}
+
+@keyframes plot-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .project-panel * {
         animation: none !important;

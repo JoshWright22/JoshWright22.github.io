@@ -25,7 +25,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const slug = s => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ldJson = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-const projects = content.projects.map(p => ({ ...p, slug: slug(p.title), url: `${SITE}/projects/${slug(p.title)}/` }));
+const projects = content.projects.map(p => {
+    const projectSlug = p.slug || slug(p.title);
+    return { ...p, slug: projectSlug, url: `${SITE}/projects/${projectSlug}/` };
+});
 // Only real placements count as awards: "Two-time Emmy-nominated studio" is the studio's, and agents mark that down
 const won = p => /\bplaced\b|\bplace\b|highest scored/i.test(p.result);
 const skills = [...new Set(content.stack.flatMap(s => s.tools))];  // adding every project tag read as keyword stuffing
