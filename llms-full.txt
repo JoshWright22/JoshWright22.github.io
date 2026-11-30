@@ -45,6 +45,26 @@ Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
 Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
 Link: https://abel-ai-lab.github.io/nanoTSFM/
 
+### tcs-conjectures
+
+Exact comparison counts for 2 to 7 balls. Theoretical Computer Science, November 2026.
+
+I built a research loop to work on open problems in theoretical computer science and learning theory. Claude Fable leads each problem and Gemini checks the approach. Lean 4 checks the proof, and two independent reviews compare the statement with the source. The first result gives the exact worst-case count to find a plurality ball or show there is none. With n balls in three colors and n from 2 to 7, it takes ⌊5n/3⌋ − 2 same-or-different comparisons. Aigner, De Marco and Montangero left the gap between their bounds open. The literature search found no published exact counts for 5, 6 or 7 balls. The repo includes the Lean files and code to rerun the checks.
+
+Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
+Page: https://joshwright22.github.io/projects/tcs-conjectures/
+Link: https://github.com/JoshWright22/tcs-conjectures
+
+### FIREFIGHTER
+
+Queues heavy AI jobs on one computer. AI Developer Tools, November 2026.
+
+I built FIREFIGHTER so Claude Code, Codex, Gemini CLI and Cursor can share one computer. It queues heavy GPU and CPU jobs and runs them when there is room. If you start a game or need the machine, it makes room for you and the jobs continue when they can. It runs as an MCP server on Windows, macOS and Linux and is listed on Glama.
+
+Skills: Go, MCP, Job Scheduling, GPU Resource Management
+Page: https://joshwright22.github.io/projects/firefighter/
+Link: https://github.com/JoshWright22/FIREFIGHTER
+
 ### Trust No One
 
 Placed #9 of 2,253 games. Game Development, August 2026.
@@ -114,13 +134,3 @@ I led a small team through this one week build, a physics based action game wher
 Skills: Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game Design
 Page: https://joshwright22.github.io/projects/gob-spin/
 Link: https://hozer347.itch.io/gobspin
-
-### Slush Rush
-
-Placed #69 of 434 games. Game Development, June 2026.
-
-I designed and implemented the core mechanics while directing a small team through a one week build. I set the scope, decided early what to leave out, and shipped polished systems under a tight deadline. We placed #69 out of 434 entries in Comfy Jam: Summer.
-
-Skills: Team Leadership, Project Planning, Python, Godot, Gameplay Programming, Systems Design
-Page: https://joshwright22.github.io/projects/slush-rush/
-Link: https://joshwright.itch.io/slush-rush
