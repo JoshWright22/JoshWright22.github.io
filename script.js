@@ -129,20 +129,6 @@ const content = {
             link: 'https://hozer347.itch.io/gobspin'
         },
         {
-            title: 'Automated TCS Research', short: 'Math', result: 'Optimizing compute for scientific breakthroughs',
-            slug: 'tcs-conjectures',
-            category: 'Theoretical Computer Science',
-            date: 'November 2026',
-            desc: 'I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.',
-            expertise: ['Lean 4', 'Formal Verification', 'Comparison Algorithms', 'AI Research'],
-            plurality: {
-                sizes: [2, 3, 4, 5, 6, 7, 8, 9],
-                exact: { 2: 1, 3: 3, 4: 4, 5: 6, 6: 8, 7: 9 }
-            },
-            link: 'https://github.com/JoshWright22/tcs-conjectures',
-            linkText: 'View repository'
-        },
-        {
             title: 'Game Dev Club Club', short: 'GDCC', result: 'Created a club across 104 universities',
             category: 'Web Development',
             date: '2026',
@@ -150,6 +136,15 @@ const content = {
             expertise: ['React', 'JavaScript', 'HTML/CSS', 'Cross-Functional Collaboration', 'Team Leadership', 'UI/UX Design'],
             img: './assets/gdcc-map.webm',
             link: 'https://gamedevclubclub.com/'
+        },
+        {
+            title: 'Slush Rush', short: 'Slush', result: 'Placed #69 of 434 games',
+            category: 'Game Development',
+            date: 'June 2026',
+            desc: 'I designed and implemented the core mechanics while directing a small team through a one week build. I set the scope, decided early what to leave out, and shipped polished systems under a tight deadline. We placed #69 out of 434 entries in Comfy Jam: Summer.',
+            expertise: ['Team Leadership', 'Project Planning', 'Python', 'Godot', 'Gameplay Programming', 'Systems Design'],
+            img: './assets/slush-rush.webm',
+            link: 'https://joshwright.itch.io/slush-rush'
         },
         {
             title: '3D Animation Reel', short: 'Reel', result: 'TV quality animation',

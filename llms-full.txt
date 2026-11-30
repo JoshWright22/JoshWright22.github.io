@@ -105,16 +105,6 @@ Skills: Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game 
 Page: https://joshwright22.github.io/projects/gob-spin/
 Link: https://hozer347.itch.io/gobspin
 
-### Automated TCS Research
-
-Optimizing compute for scientific breakthroughs. Theoretical Computer Science, November 2026.
-
-I built a research loop that uses AI to work on open problems in theoretical computer science and learning theory. Every result is cross-referenced by multiple AI agents, and every proof is checked in Lean 4. The first result is about finding a plurality ball, or showing there is none, by asking whether two balls are the same color. For 2 to 7 balls in three colors, the exact worst-case number of comparisons is ⌊5n/3⌋ − 2, which closes the gap Aigner, De Marco and Montangero left open for those sizes. The repo includes the Lean files and the code to rerun the checks.
-
-Skills: Lean 4, Formal Verification, Comparison Algorithms, AI Research
-Page: https://joshwright22.github.io/projects/tcs-conjectures/
-Link: https://github.com/JoshWright22/tcs-conjectures
-
 ### Game Dev Club Club
 
 Created a club across 104 universities. Web Development, 2026.
@@ -124,6 +114,16 @@ I helped create Game Dev Club Club, a network of student developers from 104 uni
 Skills: React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leadership, UI/UX Design
 Page: https://joshwright22.github.io/projects/game-dev-club-club/
 Link: https://gamedevclubclub.com/
+
+### Slush Rush
+
+Placed #69 of 434 games. Game Development, June 2026.
+
+I designed and implemented the core mechanics while directing a small team through a one week build. I set the scope, decided early what to leave out, and shipped polished systems under a tight deadline. We placed #69 out of 434 entries in Comfy Jam: Summer.
+
+Skills: Team Leadership, Project Planning, Python, Godot, Gameplay Programming, Systems Design
+Page: https://joshwright22.github.io/projects/slush-rush/
+Link: https://joshwright.itch.io/slush-rush
 
 ### 3D Animation Reel
 
