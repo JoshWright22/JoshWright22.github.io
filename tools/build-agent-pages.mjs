@@ -45,7 +45,7 @@ const person = {
     image: `${SITE}/assets/me-hero.jpg`,
     email: `mailto:${EMAIL}`,
     description: lead,
-    jobTitle: 'Software Engineering Intern',
+    jobTitle: 'AI & Cloud Engineer',
     worksFor: { '@type': 'Organization', name: 'Pixel Pirate Studio', url: 'https://getunomi.com/' },
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Arizona State University', url: 'https://www.asu.edu/' },
     homeLocation: { '@type': 'Place', name: 'Tempe, Arizona' },
