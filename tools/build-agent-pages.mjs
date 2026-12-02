@@ -33,7 +33,7 @@ const projects = content.projects.map(p => {
 const won = p => /\bplaced\b|\bplace\b|highest scored/i.test(p.result);
 const skills = [...new Set(content.stack.flatMap(s => s.tools))];  // adding every project tag read as keyword stuffing
 const social = content.links.map(l => l.url);
-const lead = 'Josh Wright is a game developer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.';
+const lead = 'Josh Wright is an AI engineer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.';
 const looking = 'New grad game developer roles starting May 2027 at game and animation studios, in gameplay programming, technical animation, animation tools and AI for games.';
 
 const person = {
@@ -49,7 +49,7 @@ const person = {
     worksFor: { '@type': 'Organization', name: 'Pixel Pirate Studio', url: 'https://getunomi.com/' },
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Arizona State University', url: 'https://www.asu.edu/' },
     homeLocation: { '@type': 'Place', name: 'Tempe, Arizona' },
-    hasOccupation: [{ '@type': 'Occupation', name: 'Game Developer' }],
+    hasOccupation: [{ '@type': 'Occupation', name: 'AI Engineer' }],
     knowsAbout: skills,
     knowsLanguage: 'en',
     award: projects.filter(won).map(p => `${p.title}: ${p.result}`),
@@ -71,7 +71,7 @@ const head = [
     `<link rel="canonical" href="${SITE}/">`,
     `<link rel="alternate" type="text/markdown" href="${SITE}/index.md">`,
     `<meta property="og:type" content="profile">`,
-    `<meta property="og:title" content="Josh Wright - Game Developer">`,
+    `<meta property="og:title" content="Josh Wright - AI Engineer">`,
     `<meta property="og:description" content="${esc(lead)}">`,
     `<meta property="og:url" content="${SITE}/">`,
     `<meta property="og:image" content="${SITE}/assets/me-hero.jpg">`,
@@ -180,12 +180,12 @@ const asked = [
 
 const skillGroups = content.stack.map(s => `<li><strong>${esc(s.title)}:</strong> ${esc(s.tools.join(', '))}</li>`).join('\n            ');
 write('profile/index.html', page({
-    title: 'Josh Wright - Game Developer, New Grad May 2027 | Profile',
+    title: 'Josh Wright - AI Engineer, New Grad May 2027 | Profile',
     description: lead,
     path: '/profile/',
     data: { ...profilePage, url: `${SITE}/profile/` },
     body: `        <p><a href="/">Portfolio</a></p>
-        <h1>Josh Wright, game developer for gameplay, animation and tools</h1>
+        <h1>Josh Wright, AI engineer for animation, games and tools</h1>
 ${asked.map(([q, a]) => `        <h2>${esc(q)}</h2>\n        <p>${esc(a)}</p>`).join('\n')}
         <h2>What has Josh Wright built?</h2>
         <ul>

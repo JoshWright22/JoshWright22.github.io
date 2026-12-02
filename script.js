@@ -8,8 +8,8 @@
 const content = {
     // Sky from assets/me.jpg. Mirrors --accent in style.css.
     accent: '#4776ca',
-    aboutH: 'Game Developer',
-    aboutT: "Hey, I'm Josh. I'm a game developer graduating from Arizona State University in May 2027 with a B.S. in Computer Science. I make games, mostly with a team on a jam deadline. Trust No One placed #9 out of 2,253 entries in the Brackeys Game Jam, and my team took 2nd at the AZ Game Cup with the highest scored pitch. Right now I'm turning my solo roguelike AtOMoC SHeLiS into a Steam release. At my internship at UNOMi I build animation tools for Maya, Blender and Unreal, and I made our markerless motion capture 2.8x faster at the same accuracy. I also keyframe animation by hand and train AI agents to play games, like the PPO bot I trained by self-play on my own CUDA Battlecode simulator. If you're hiring or want to make a game together, reach out!",
+    aboutH: 'AI Engineer',
+    aboutT: "Hey, I'm Josh. I'm an AI engineer graduating from Arizona State University in May 2027 with a B.S. in Computer Science. I make games, mostly with a team on a jam deadline. Trust No One placed #9 out of 2,253 entries in the Brackeys Game Jam, and my team took 2nd at the AZ Game Cup with the highest scored pitch. Right now I'm turning my solo roguelike AtOMoC SHeLiS into a Steam release. At UNOMi I build animation tools for Maya, Blender and Unreal, and I made our markerless motion capture 2.8x faster at the same accuracy. I also keyframe animation by hand and train AI agents to play games, like the PPO bot I trained by self-play on my own CUDA Battlecode simulator. If you're hiring or want to make a game together, reach out!",
 
     links: [
         { text: 'YouTube', url: 'https://www.youtube.com/@JoshWright_Dev' },

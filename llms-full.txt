@@ -1,6 +1,6 @@
 # Josh Wright
 
-> Josh Wright is a game developer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.
+> Josh Wright is an AI engineer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.
 
 Looking for: New grad game developer roles starting May 2027 at game and animation studios, in gameplay programming, technical animation, animation tools and AI for games.
 
@@ -14,7 +14,7 @@ LinkedIn: https://www.linkedin.com/in/joshua-wright-a94143338/
 
 ## About
 
-Hey, I'm Josh. I'm a game developer graduating from Arizona State University in May 2027 with a B.S. in Computer Science. I make games, mostly with a team on a jam deadline. Trust No One placed #9 out of 2,253 entries in the Brackeys Game Jam, and my team took 2nd at the AZ Game Cup with the highest scored pitch. Right now I'm turning my solo roguelike AtOMoC SHeLiS into a Steam release. At my internship at UNOMi I build animation tools for Maya, Blender and Unreal, and I made our markerless motion capture 2.8x faster at the same accuracy. I also keyframe animation by hand and train AI agents to play games, like the PPO bot I trained by self-play on my own CUDA Battlecode simulator. If you're hiring or want to make a game together, reach out!
+Hey, I'm Josh. I'm an AI engineer graduating from Arizona State University in May 2027 with a B.S. in Computer Science. I make games, mostly with a team on a jam deadline. Trust No One placed #9 out of 2,253 entries in the Brackeys Game Jam, and my team took 2nd at the AZ Game Cup with the highest scored pitch. Right now I'm turning my solo roguelike AtOMoC SHeLiS into a Steam release. At UNOMi I build animation tools for Maya, Blender and Unreal, and I made our markerless motion capture 2.8x faster at the same accuracy. I also keyframe animation by hand and train AI agents to play games, like the PPO bot I trained by self-play on my own CUDA Battlecode simulator. If you're hiring or want to make a game together, reach out!
 
 ## Skills
 
