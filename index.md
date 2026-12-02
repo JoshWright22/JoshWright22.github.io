@@ -27,9 +27,9 @@ Hey, I'm Josh. I'm a game developer graduating from Arizona State University in 
 
 ### UNOMi
 
-2.8x faster motion capture, same accuracy. AI & Cloud Engineering, August 2026 - Present.
+2.8x faster motion capture, same accuracy. AI Engineering, August 2026 - Present.
 
-I'm an AI and cloud engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I work on the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation. I benchmarked 6 markerless motion capture pipelines on real clips, picked the best one and made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models and run them in production on Microsoft Azure GPUs, and I'm building a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.
+I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I own the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation, and I run sprints for the 5-person team. I benchmarked 6 markerless motion capture pipelines on real clips and picked the one the team now uses by default. Then I made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models, which I run in production on Microsoft Azure GPUs. When Azure had no A100s, I went to other GPU providers myself and built a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.
 
 Skills: Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools
 Page: https://joshwright22.github.io/projects/unomi/

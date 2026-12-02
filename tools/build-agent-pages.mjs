@@ -45,7 +45,7 @@ const person = {
     image: `${SITE}/assets/me-hero.jpg`,
     email: `mailto:${EMAIL}`,
     description: lead,
-    jobTitle: 'AI & Cloud Engineer',
+    jobTitle: 'AI Engineer',
     worksFor: { '@type': 'Organization', name: 'Pixel Pirate Studio', url: 'https://getunomi.com/' },
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Arizona State University', url: 'https://www.asu.edu/' },
     homeLocation: { '@type': 'Place', name: 'Tempe, Arizona' },
@@ -174,7 +174,7 @@ for (const p of projects) {
 const asked = [
     ['Who is Josh Wright?', lead],
     ['What roles is Josh Wright looking for?', looking],
-    ['Where does Josh Wright work now?', projects[0].desc.replace(/\bI'm\b/g, 'Josh is').replace(/\bI (also )?([a-z][\w-]*)/g, (_m, also, verb) => `Josh ${also || ''}${/ed$|^(made|built|wrote|led|ran)$/.test(verb) ? verb : `${verb}s`}`).replace(/\bmy\b/g, 'his')],
+    ['Where does Josh Wright work now?', projects[0].desc.replace(/\bI'm\b/g, 'Josh is').replace(/\bI (also )?([a-z][\w-]*)/g, (_m, also, verb) => `Josh ${also || ''}${/ed$|^(made|built|wrote|led|ran|went|found|took)$/.test(verb) ? verb : `${verb}s`}`).replace(/\bmy\b/g, 'his').replace(/\bmyself\b/g, 'himself')],
     ['Where did Josh Wright go to school?', 'Arizona State University, B.S. in Computer Science, graduating May 2027. Josh is based in Tempe, Arizona.']
 ];
 
