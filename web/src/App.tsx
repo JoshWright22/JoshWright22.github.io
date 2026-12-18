@@ -16,7 +16,7 @@ import { useAutoplayVideo } from './useAutoplayVideo';
 type Stat = { value: string; label: string };
 export type Project = {
     slug: string; title: string; category: string; date: string; desc: string; expertise: string[];
-    summary: string; img: string; link?: string; linkText?: string; featured?: boolean; note?: string; stats?: Stat[];
+    summary: string; img: string; posterFrame?: number; link?: string; linkText?: string; featured?: boolean; note?: string; stats?: Stat[];
 };
 const c = content as any;
 export const EMAIL = 'joshwright0322@gmail.com';
@@ -77,6 +77,9 @@ function Lightbox({ children }: { children: ReactNode }) {
 // Every clip is the same 1280x720 file shape (web/tools/encode_clips.py), so it fills both boxes with no bars:
 // the module box, 16:9 at the container width or shorter on short screens, and the grid card box, 16:9 at the card width.
 const WEBM = 'video/webm; codecs="vp09.00.31.08"';
+// Each poster is a chosen frame from the middle of its clip (data/projects.json posterFrame, at 30 fps). The clip starts
+// on that frame, so the first frame it paints is the poster and nothing cuts when it begins to play. Loops go back to 0.
+const at = (p: Project) => p.posterFrame ? `#t=${(p.posterFrame / 30).toFixed(3)}` : '';
 function Clip({ p }: { p: Project }) {
     const ref = useRef<HTMLVideoElement>(null);
     useAutoplayVideo(ref);
@@ -84,8 +87,8 @@ function Clip({ p }: { p: Project }) {
         className="absolute inset-0 h-full w-full object-cover" data-clip={p.slug}>
         {/* The exact codecs let a browser that can't decode this webm skip to the mp4 instead of failing on it. The webms
             are VP9 Profile 0, 4:2:0, and the mp4s H.264 High 3.1 with a keyframe every half second (encode_clips.py). */}
-        <source src={p.img} type={WEBM} />
-        <source src={p.img.replace(/\.webm$/, '.mp4')} type='video/mp4; codecs="avc1.64001f"' />
+        <source src={p.img + at(p)} type={WEBM} />
+        <source src={p.img.replace(/\.webm$/, '.mp4') + at(p)} type='video/mp4; codecs="avc1.64001f"' />
     </video>;
 }
 

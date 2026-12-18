@@ -66,7 +66,9 @@ def encode(p, items):
     run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), "-c:v", "libx264", "-crf", "26", "-g", "15", "-keyint_min", "15", "-maxrate", "2000k",
          "-bufsize", "3000k", "-preset", "medium", "-threads", "3", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
          "-an", str(mp4)])
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), "-frames:v", "1", "-q:v", "3", str(poster)])
+    # The poster is the frame named by posterFrame (0-based, chosen by hand), or the first frame. The site starts the clip there.
+    pick = ["-vf", f"select=eq(n\\,{p['posterFrame']})", "-fps_mode", "passthrough"] if p.get("posterFrame") is not None else []
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), *pick, "-frames:v", "1", "-q:v", "3", str(poster)])
     p.setdefault("src", p["img"])
     p["img"] = f"/assets/clips/{p['slug']}.webm"
     print(f"{p['slug']}: {size(webm)}, {duration(webm):.1f} s, webm {webm.stat().st_size / 1e6:.2f} MB, "

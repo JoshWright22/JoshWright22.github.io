@@ -36,6 +36,7 @@
       }
     ],
     "src": "/assets/unomi-tracking.webm",
+    "posterFrame": 275,
     "summary": "Markerless motion capture that turns camera footage of a performer into 3D animation."
   },
   {
@@ -70,6 +71,7 @@
       }
     ],
     "src": "/assets/trust-no-one.webm",
+    "posterFrame": 190,
     "summary": "A Unity game made by a team of six in one week for the Brackeys Game Jam."
   },
   {
@@ -107,6 +109,7 @@
     "img": "/assets/clips/nanotsfm-forecasting.webm",
     "note": "Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from an earlier five-model version, and the shaded bands are its range.",
     "src": "/assets/nanotsfm.webm",
+    "posterFrame": 215,
     "summary": "Forecasting models trained for the open nanoTSFM leaderboard."
   },
   {
@@ -142,6 +145,7 @@
       }
     ],
     "src": "/assets/battlecode.webm",
+    "posterFrame": 129,
     "summary": "A CUDA game simulator and a PPO agent trained on it by self-play."
   },
   {
@@ -172,6 +176,7 @@
       }
     ],
     "src": "/assets/atomoc-shelis.webm",
+    "posterFrame": 190,
     "summary": "A roguelike auto battler where the elements you buy join into a molecule that fights."
   },
   {
@@ -202,6 +207,7 @@
       }
     ],
     "src": "/assets/codee.webm",
+    "posterFrame": 185,
     "summary": "The ASU team's AZ Game Cup entry, with new upgrade floors generated every run."
   },
   {
@@ -227,6 +233,7 @@
     "stats": [],
     "img": "/assets/clips/firefighter.webm",
     "src": "/assets/firefighter.webm",
+    "posterFrame": 221,
     "summary": "Lets several AI agents share one PC's GPU, CPU and RAM, with the person at the PC first."
   },
   {
@@ -257,6 +264,7 @@
       }
     ],
     "src": "/assets/gobspin.webm",
+    "posterFrame": 313,
     "summary": "A physics based action game where you play as a goblin who spins."
   },
   {
@@ -282,6 +290,7 @@
     ],
     "stats": [],
     "src": "/assets/slush-rush.webm",
+    "posterFrame": 68,
     "summary": "A one week jam game about blending fruit into slushies."
   },
   {
@@ -312,6 +321,7 @@
       }
     ],
     "src": "/assets/gdcc-map.webm",
+    "posterFrame": 118,
     "summary": "A network of university game dev clubs, and its React website."
   },
   {
@@ -337,6 +347,7 @@
     ],
     "stats": [],
     "src": "/assets/animation.webm",
+    "posterFrame": 139,
     "summary": "Hand keyframed 3D animation on existing rigs, made in Maya."
   }
 ]

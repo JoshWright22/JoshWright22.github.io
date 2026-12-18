@@ -5,6 +5,16 @@ milestone against this list. Copy rules for every change are in COPY-AUDIT.md.
 
 ## Latest, newest first
 
+- [x] "no need to link github on my github or website on my website"
+  - The GitHub profile no longer links to GitHub. It keeps YouTube first, then X, Instagram, LinkedIn, Email and the site.
+  - The site had no visible link to itself. Its socials stay YouTube first, then GitHub, X, Instagram, LinkedIn and Email.
+- [x] GitHub profile README: "its just too long", "do the full list of projects just as the more projects with side by side cards", "I shouldnt have to scroll to see my github projects its way too long" and "need to have the cards and the dsecription no need for number s on the readme"
+  - The README is one row with the name, tagline and link icons, YouTube first, then all 11 projects as short cards three across. Each card has its poster, title and one-sentence summary, with no numbers. The photo is gone because GitHub's sidebar already shows it.
+  - The first short version was 916px tall and this one is 458px. On a 1920x1080 screen the pinned repos now start at 731px, inside the window.
+  - Image links carry a content hash, so GitHub shows a changed image at once instead of a cached one.
+- [x] "please just work on one site ... the one that is uploaded make it look like apple its fine as is I like it with the dark background"
+  - The lighthouse-palette redesign the dispatcher relayed was undone before it shipped. The live dark Apple-style site stays as it is.
+
 - [x] "I dont like the eyeglass and it looks too zoomed in on smaller screens sepcificlly my left most monitor"
   - The eye icons are gone. Computer Vision in Skills was a scanning eye and is now a standing figure. CUDA used NVIDIA's logo, which is an eye, and is now a chip. No eye, lens or magnifier is left anywhere on the site.
   - Every size is now in rem and scales with the screen on desktop. From 1920x1080 up nothing changed. Below that the whole page shrinks with the screen instead of cropping. At 1600x900 the page matches the 1920x1080 page scaled down, checked pixel by pixel. 1366x768 and 1440x900 shrink too and stop at a floor that keeps the text readable. Every module still fits one screen at all five sizes. Before and after shots are in Downloads\site-redo-2026-12-18\small-screens\.
