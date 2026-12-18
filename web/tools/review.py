@@ -3,7 +3,7 @@ and that every card in the More projects grid is the same height.
 
     py -3.12 web/tools/review.py [base-url] [outdir]
 
-Fails (exit 1) when document.scrollWidth differs from the viewport width or any visible element's box
+Fails (exit 1) when document.scrollWidth is wider than the viewport (it is narrower by the reserved scrollbar gutter) or any visible element's box
 reaches past the left or right edge of the viewport.
 """
 import json
@@ -62,7 +62,7 @@ def main():
             page.goto(BASE + "/", wait_until="networkidle")
             cards = page.evaluate(CARDS)
             worst = max(checks, key=lambda c: c["count"])
-            ok = all(c["scrollWidth"] == c["width"] and c["count"] == 0 for c in checks) and len(set(cards)) == 1
+            ok = all(c["scrollWidth"] <= c["width"] and c["count"] == 0 for c in checks) and len(set(cards)) == 1
             failed |= not ok
             report[w] = {"ok": ok, "scrollWidths": sorted({c["scrollWidth"] for c in checks}), "outside": worst["bad"]}
             print(f"{w}: {'ok' if ok else 'FAIL'} scrollWidth {report[w]['scrollWidths']} vs {w}; outside {worst['count']}; card heights {sorted(set(cards))}")

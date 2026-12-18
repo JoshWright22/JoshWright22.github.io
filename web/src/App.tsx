@@ -3,11 +3,12 @@
 // real numbers for every project, one corner radius, and no first-person lines he did not write (COPY-AUDIT.md).
 // Home: nav, hero, About, one module per featured project, a grid for the rest, a logo wall for Skills, contact, footer.
 // Everything sits on one 1200px container. Scroll motion is GSAP ScrollTrigger with Lenis (scroll.ts).
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siNvidia, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
 import { ScanEye, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
-import { useScrollMotion } from './scroll';
+import { lenis, scrollToHash, useScrollMotion } from './scroll';
+import { Fade, useOverlayMotion, type How, type Phase } from './Overlay';
 import { useAutoplayVideo } from './useAutoplayVideo';
 
 /* ---------- Data ---------- */
@@ -102,9 +103,9 @@ function Logo({ icon, size = 40 }: { icon: Icon; size?: number }) {
 
 /* ---------- Nav ---------- */
 const NAV = [['About', '#about'], ['Projects', '#work'], ['Skills', '#skills'], ['Contact', '#contact']];
-// On the home page the nav links are in-page anchors, which Lenis scrolls smoothly; elsewhere they lead home.
-function Nav({ home }: { home: boolean }) {
-    const to = (h: string) => (home ? '' : '/') + h;
+// Nav links lead to sections of the home page; the app scrolls to them smoothly, closing a project first if one is open.
+function Nav() {
+    const to = (h: string) => '/' + h;
     const [open, setOpen] = useState(false);
     return <header className="vt-nav fixed inset-x-0 top-0 z-50 h-nav bg-ink/80 backdrop-blur-[18px] backdrop-saturate-[1.8]">
         <div className={CONTAINER + ' flex h-full items-center justify-between'}>
@@ -170,21 +171,19 @@ function Stats({ list }: { list: Stat[] }) {
 
 // One module per featured project: title, one line, links, the video, then its numbers or a note.
 // On landscape screens the whole module fits one screen under the nav; every module video is the same size (styles.css).
-export function Module({ p, h1 }: { p: Project; h1?: boolean }) {
-    const H = h1 ? 'h1' : 'h2';
-    return <section className={CONTAINER + (h1 ? '' : ' mt-[clamp(48px,10vh,120px)]')} id={p.slug} aria-labelledby={p.slug + '-title'}>
+export function Module({ p }: { p: Project }) {
+    return <section className={CONTAINER + ' mt-[clamp(48px,10vh,120px)]'} id={p.slug} aria-labelledby={p.slug + '-title'}>
         <div className="module-in" data-reveal>
             <header className="mx-auto grid max-w-[980px] gap-2.5 text-center">
-                <H id={p.slug + '-title'} className={HEADLINE} style={{ viewTransitionName: 'title-' + p.slug }}>{p.title}</H>
+                <h2 id={p.slug + '-title'} className={HEADLINE}><span data-src-title={p.slug}>{p.title}</span></h2>
                 <p className={SUBHEAD + ' mx-auto max-w-[760px]'}>{p.summary}</p>
                 <div className="mt-1"><Links>
-                    {!h1 && <Go href={path(p)}>Learn More</Go>}
+                    <Go href={path(p)}>Learn More</Go>
                     {p.link && <Go href={p.link}>{linkLabel(p)}</Go>}
                 </Links></div>
             </header>
-            <figure data-size="module" style={{ viewTransitionName: 'media-' + p.slug }} className="module-frame relative overflow-hidden rounded-media bg-panel"><Clip p={p} /></figure>
+            <figure data-size="module" data-src-media={p.slug} className="module-frame relative overflow-hidden rounded-media bg-panel"><Clip p={p} /></figure>
             {p.stats && p.stats.length > 0 && <Stats list={p.stats} />}
-            {h1 && p.note && <p className="mx-auto max-w-[680px] text-center text-[13px]/[1.4] text-grey md:text-sm/[1.43]">{p.note}</p>}
         </div>
     </section>;
 }
@@ -196,12 +195,12 @@ export function Module({ p, h1 }: { p: Project; h1?: boolean }) {
 // The grid fills the page container with as many 280px-or-wider columns as fit.
 function Card({ p }: { p: Project }) {
     const s = p.stats?.[0];
-    return <a className="flex h-full flex-col overflow-hidden rounded-media bg-panel text-fg transition-transform duration-300 ease-out hover:scale-[1.015] hover:no-underline" href={path(p)}
+    return <a className="flex h-full flex-col overflow-hidden rounded-media bg-panel text-fg hover:no-underline" href={path(p)}
         onPointerEnter={() => preload(poster(p.img))} onFocus={() => preload(poster(p.img))}>
-        <span data-size="card" style={{ viewTransitionName: 'media-' + p.slug }} className="relative block aspect-media overflow-hidden rounded-media bg-panel"><Clip p={p} /></span>
+        <span data-size="card" data-src-media={p.slug} className="relative block aspect-media overflow-hidden rounded-media bg-panel"><Clip p={p} /></span>
         <span className="grid gap-1.5 px-6 pt-5 pb-6">
             <span className="text-label/[1.4] font-semibold text-grey">{title(p.category)}</span>
-            <span className="line-clamp-2 min-h-[2lh] text-tile"><span style={{ viewTransitionName: 'title-' + p.slug }}>{p.title}</span></span>
+            <span className="line-clamp-2 min-h-[2lh] text-tile"><span data-src-title={p.slug}>{p.title}</span></span>
             <span className="line-clamp-2 min-h-[2lh] text-[15px]/[1.4] text-soft">{p.summary}</span>
             <span className="mt-2 flex h-[34px] items-baseline gap-2 overflow-hidden">{s && <>
                 <strong className="text-[28px]/[34px] font-semibold tracking-[-0.01em]">{s.value}</strong>
@@ -310,6 +309,42 @@ function Footer() {
     </footer>;
 }
 
+/* ---------- Project layer: one app, no page loads between home and projects ---------- */
+// /projects/<slug>/ is still a real prerendered page for direct visits and crawlers: it renders the home page with the
+// project layer already open. Inside the app, clicks and the back button move between them with no reload (Overlay.tsx).
+type Layer = { slug: string; how: How; phase: Phase; hash?: string } | null;
+
+function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: () => void; onClosed: () => void }) {
+    const i = projects.findIndex(x => x.slug === layer.slug), p = projects[i], next = projects[(i + 1) % projects.length];
+    const refs = { layer: useRef<HTMLDivElement>(null), ground: useRef<HTMLDivElement>(null), media: useRef<HTMLElement>(null), title: useRef<HTMLElement>(null) };
+    useOverlayMotion(p.slug, layer.how, layer.phase, refs, onClosed);
+    return <div ref={refs.layer} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div ref={refs.ground} className="fixed inset-0 bg-ink" aria-hidden="true" />
+        <article className="relative pt-nav">
+            <Fade className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href="/" onClick={e => { e.preventDefault(); close(); }}>‹ All Projects</a></Fade>
+            <section className={CONTAINER}>
+                <div className="module-in">
+                    <header className="mx-auto grid max-w-[980px] gap-2.5 text-center">
+                        <h1 id="detail-title" className={HEADLINE}><span ref={refs.title} className="inline-block">{p.title}</span></h1>
+                        <Fade><p className={SUBHEAD + ' mx-auto max-w-[760px]'}>{p.summary}</p></Fade>
+                        {p.link && <Fade className="mt-1"><Links><Go href={p.link}>{linkLabel(p)}</Go></Links></Fade>}
+                    </header>
+                    <figure ref={refs.media} data-size="detail" className="module-frame relative overflow-hidden rounded-media bg-panel"><Clip p={p} /></figure>
+                    {p.stats && p.stats.length > 0 && <Fade><Stats list={p.stats} /></Fade>}
+                    {p.note && <Fade><p className="mx-auto max-w-[680px] text-center text-[13px]/[1.4] text-grey md:text-sm/[1.43]">{p.note}</p></Fade>}
+                </div>
+            </section>
+            <Fade className={CONTAINER + ' mt-16 grid max-w-[728px]! gap-5 text-[19px]/[1.42]'}>
+                <p>{p.desc}</p>
+                <p className="text-[15px] text-grey">{p.expertise.join(' · ')}</p>
+            </Fade>
+            <Fade className={CONTAINER + ' pt-24 pb-24'}><Links><Go href={path(next)}>Next Project, {next.title}</Go></Links></Fade>
+            <Fade><Footer /></Fade>
+        </article>
+    </div>;
+}
+
+/* ---------- Pages ---------- */
 /* ---------- Pages ---------- */
 export type Route = { kind: 'home' } | { kind: 'project'; slug: string };
 export function routeOf(pathname: string): Route {
@@ -318,45 +353,101 @@ export function routeOf(pathname: string): Route {
     return { kind: 'home' };
 }
 
+const slugOf = (pathname: string) => pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/)?.[1] ?? null;
+
 export default function App({ route }: { route: Route }) {
     const root = useRef<HTMLDivElement>(null);
     useScrollMotion(root);
-    let body: ReactNode;
-    if (route.kind === 'project') {
-        const i = projects.findIndex(p => p.slug === route.slug), p = projects[i], next = projects[(i + 1) % projects.length];
-        body = <main id="main" className="pt-nav">
-            <p className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href={`/#${p.featured ? p.slug : 'more'}`}>‹ All Projects</a></p>
-            <Module p={p} h1 />
-            <section className={CONTAINER + ' mt-16 grid max-w-[728px]! gap-5 text-[19px]/[1.42]'}>
-                <p>{p.desc}</p>
-                <p className="text-[15px] text-grey">{p.expertise.join(' · ')}</p>
-            </section>
-            <section className={CONTAINER + ' pt-24 pb-24'}><Links><Go href={path(next)}>Next Project, {next.title}</Go></Links></section>
-        </main>;
-    } else {
-        body = <main id="main">
-            <Hero />
-            <Divider />
-            <About />
-            <Divider />
-            <section id="work" className={SECTION} aria-labelledby="work-title">
-                <h2 id="work-title" className={CONTAINER + ' text-shelf'} data-reveal>Projects.</h2>
-                {featured.map(p => <Module key={p.slug} p={p} />)}
-            </section>
-            <Divider />
-            <More />
-            <Divider />
-            <Skills />
-            <Divider />
-            <Contact />
-        </main>;
-    }
+    const [layer, setLayer] = useState<Layer>(route.kind === 'project' ? { slug: route.slug, how: 'none', phase: 'open' } : null);
+    const current = useRef(layer);
+    current.current = layer;
+
+    const open = useCallback((slug: string) => {
+        const was = current.current;
+        if (was && was.slug === slug && was.phase === 'open') return;
+        const how: How = was && was.phase === 'open' ? 'swap' : 'morph';
+        setLayer({ slug, how, phase: 'open' });
+    }, []);
+    const close = useCallback((how: How = 'morph', hash?: string) => {
+        const was = current.current;
+        if (!was || was.phase === 'closing') return;
+        setLayer({ ...was, how: was.how === 'none' && how === 'morph' ? 'morph' : how, phase: 'closing', hash });
+    }, []);
+    // "‹ All Projects" and Escape step back through the app's own history when there is some, so the browser's back
+    // and forward buttons stay in step; after a direct visit they go home instead.
+    const leave = useCallback(() => {
+        if (history.state?.app) history.back();
+        else { history.replaceState(null, '', '/'); close('morph'); }
+    }, [close]);
+    const onClosed = useCallback(() => {
+        const hash = current.current?.hash;
+        setLayer(null);
+        if (hash && hash.length > 1) requestAnimationFrame(() => scrollToHash(hash));
+    }, []);
+
+    // Page scrolling pauses while a project is open, and the page under it is inert.
+    useEffect(() => {
+        const html = document.documentElement.dataset, on = !!layer && layer.phase === 'open';
+        if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); }
+        else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); } }
+        dispatchEvent(new Event('layerchange'));
+    }, [layer]);
+
+    // In-app links: any /projects/<slug>/ link opens the layer; a home link while it is open closes it.
+    useEffect(() => {
+        const click = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = (e.target as Element).closest?.('a');
+            if (!a || a.origin !== location.origin || a.target) return;
+            const slug = slugOf(a.pathname);
+            if (slug) {
+                e.preventDefault();
+                history.pushState({ app: 1 }, '', a.pathname);
+                open(slug);
+            } else if (a.pathname === '/' && current.current) {
+                e.preventDefault();
+                history.pushState(null, '', '/' + a.hash);
+                close('fade', a.hash);
+            } else if (a.pathname === '/' && a.hash.length > 1 && location.pathname === '/') {
+                e.preventDefault();
+                history.replaceState(null, '', a.hash);
+                scrollToHash(a.hash);
+            }
+        };
+        const pop = () => {
+            const slug = slugOf(location.pathname);
+            if (slug) open(slug); else close('morph');
+        };
+        const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && current.current?.phase === 'open') leave(); };
+        document.addEventListener('click', click);
+        addEventListener('popstate', pop);
+        addEventListener('keydown', key);
+        return () => { document.removeEventListener('click', click); removeEventListener('popstate', pop); removeEventListener('keydown', key); };
+    }, [open, close, leave]);
+
+    const body = <main id="main" inert={!!layer && layer.phase === 'open'}>
+        <Hero />
+        <Divider />
+        <About />
+        <Divider />
+        <section id="work" className={SECTION} aria-labelledby="work-title">
+            <h2 id="work-title" className={CONTAINER + ' text-shelf'} data-reveal>Projects.</h2>
+            {featured.map(p => <Module key={p.slug} p={p} />)}
+        </section>
+        <Divider />
+        <More />
+        <Divider />
+        <Skills />
+        <Divider />
+        <Contact />
+    </main>;
     return <Lightbox>
         <div ref={root}>
             <a className="sr-only z-100 rounded-media bg-fg px-3.5 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-3" href="#main">Skip to Content</a>
-            <Nav home={route.kind === 'home'} />
+            <Nav />
             {body}
             <Footer />
+            {layer && <Detail key={layer.slug} layer={layer} close={leave} onClosed={onClosed} />}
         </div>
     </Lightbox>;
 }

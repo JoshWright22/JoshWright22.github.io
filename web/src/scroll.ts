@@ -20,12 +20,24 @@ function appleEase(t: number) {
     return by(u);
 }
 
+// The one Lenis instance, so the project layer can pause it and put a card back on screen (Overlay.tsx).
+export let lenis: Lenis | null = null;
+
 export function startLenis() {
     if (!matchMedia(MOTION_OK).matches) return;
-    const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -48, duration: 1.1, easing: appleEase } });
+    lenis = new Lenis({ lerp: 0.12, anchors: { offset: -48, duration: 1.1, easing: appleEase } });
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.add(time => lenis?.raf(time * 1000));
+    if (document.documentElement.dataset.layer) lenis.stop();
     gsap.ticker.lagSmoothing(0);
+}
+
+// In-page links scroll with the same curve as everything else, stopping under the nav.
+export function scrollToHash(hash: string) {
+    const el = document.querySelector<HTMLElement>(hash);
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: -48, duration: 1.1, easing: appleEase });
+    else scrollTo(0, el.getBoundingClientRect().top + scrollY - 48);
 }
 
 // Every [data-reveal] block fades and rises while it enters the bottom third of the screen, scrubbed to scroll.

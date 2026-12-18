@@ -1,0 +1,15 @@
+# GitHub Pages builds this repo with Jekyll. The site itself is the prerendered HTML at the root; these working files
+# stay in the repo but are not served.
+exclude:
+  - web
+  - tools
+  - README.md
+  - ADDING-A-PROJECT.md
+  - COPY-AUDIT.md
+  - DESIGN-NOTES.md
+  - DESIGN-RESEARCH.md
+  - FEEDBACK.md
+  - INSPIRATION.md
+  - RANKING.md
+  - REFERENCES.md
+  - VISUAL-SPEC.md

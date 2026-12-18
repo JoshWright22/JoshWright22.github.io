@@ -130,7 +130,7 @@ Every shot in this reel is hand keyframed on existing rigs. I made them to pract
 
 ## Elsewhere
 
-- [YouTube](https://www.youtube.com/@JoshWright_Dev)
+- [YouTube](https://www.youtube.com/@JoshWrightDev)
 - [X](https://x.com/joshwright_dev)
 - [Instagram](https://www.instagram.com/joshwrightisoninsta/)
 - [GitHub](https://github.com/JoshWright22)

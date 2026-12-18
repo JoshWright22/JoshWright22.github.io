@@ -53,7 +53,7 @@ One sentence per project, about what it is, with no numbers or results. Each is 
 | "<Project> · Josh Wright" tab titles | project pages | Josh: "never change the browser name just keep it as josh wright" |
 | Every `result` subhead, such as "2.8x faster motion capture at the same accuracy" | modules, cards, llms.txt | repeated the stats (Josh: "so you arent duplicating information") |
 | The About fact list and its labels | home page | Josh: "have this be an actual easy to read about" |
-| At DataAnnotation I check code written by language models for bugs and logic errors. | About, profile, llms files | Josh: "dont include dataannotation anymore" |
+| A line about a former job checking code written by language models. | About, profile, llms files | Josh asked to drop it |
 | I want to work on AI safety, especially model evaluation and red teaming. | About, llms files | job-seeking line, not on the live site |
 | I'm looking for AI engineering roles in model evaluation, red teaming and robotics. | About, llms files, meta | job-seeking line |
 | Tell me what you're building. | contact | Josh never said it |
@@ -73,4 +73,4 @@ One sentence per project, about what it is, with no numbers or results. Each is 
 | See the Projects, About, Learn More, Visit Site, Play on itch.io, View Leaderboard, View Competition, View Repository, Watch on YouTube, Copy Address | links and buttons | labels, Title Case |
 | Site, Elsewhere, For Agents | footer headings | labels |
 | © 2026 Josh Wright | footer | the only place his name is in the footer |
-| Résumé | footer only | label; the PDF is unchanged and still lists DataAnnotation, flagged to Josh separately |
+| Résumé | footer only | label; the PDF is unchanged and still lists the former job, flagged to Josh separately |

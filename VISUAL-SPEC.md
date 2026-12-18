@@ -19,24 +19,57 @@ earlier ask for more circuitry. Tokens live in `web/src/styles.css` under `@them
 
 Inter only, weights 400, 500 and 600. Body 17px, line height 1.47, tracking -0.022em. Labels 12px, -0.01em.
 Headlines are 600 and tighten as they grow: 40px, 48px, then 64px at -0.009em. The hero name is 56px, 80px, then 96px at -0.015em.
-Stats are 32 to 56px.
+Stats are 32 to 56px. The About paragraph is 21 to 24px, at most about 640px wide, centered.
+
+## Capitalization
+
+Josh 12/18: "capitalization needs to be standardized".
+
+- **Title Case**, Chicago style, is used for display text: the tagline, headlines, project titles, eyebrows, nav, link
+  labels, footer headings and stat labels.
+- **Sentence case** is used for body text: summaries, descriptions, About, captions and tooltips.
+- Names keep their own spelling, such as UNOMi, nanoTSFM, AtOMoC SHeLiS and FIREFIGHTER.
+- The case is written in the data and components, using the `title()` helper in App.tsx. Never use CSS text-transform.
 
 ## Layout
 
-One container, 1200px wide with 22px side padding, for the nav and every section. Breakpoints 480, 735 and 1069px.
-One corner radius, `--radius-media: 18px`, for every photo, video and card. Only the nav avatar is a circle.
+- **Container:** one container, 1200px wide with 22px side padding, for the nav and every section. Breakpoints are 480, 735 and 1069px.
+- **Section order:** Hero, About, Projects (the modules), More Projects (the grid), Skills, Contact, then the footer.
+- **Section spacing:** every top-level section has the same vertical padding, clamp(96px, 14vh, 160px), and a hairline between sections.
+- **Radius:** one corner radius, `--radius-media: 18px`, for every photo, video and card. Icons use `--radius-icon: 22%`. That covers the nav avatar and the tab icons, whose rounded corners are baked into the PNGs.
 
 ## Media
 
-Every project is a muted, looping video with no controls bar: webm VP9 plus an mp4 fallback and a poster, 6 to 15
-seconds, under about 3 MB, 16:9 in modules and 16:10 in grid cards, always object-fit cover, never letterboxed.
-New clips that are drawn rather than filmed follow `web/tools/make_clips.py`: the panel color as ground, white and sky
-lines, Segoe UI or Inter, real data only.
+- **Two shapes only:**
+  - `--aspect-media: 16/9` for every video.
+  - `--aspect-photo: 1/1` for the lighthouse photo, which has no border or shadow.
+- **Two video sizes:**
+  - Module: container width, with the height capped so the title, summary, links, video and stats fit one screen.
+  - Card: 16:9 at grid-cell width.
+- **Clips:** made by `web/tools/encode_clips.py`, so they always fill their box with no letterbox.
+- **Autoplay:** one hook, `useAutoplayVideo`, plays a video while a quarter of it is on screen. It preloads within 1.5
+  screens and shows the poster until the first frame.
+
+## Grid cards
+
+A fixed template is used so the grid scales to any number of projects:
+- eyebrow
+- title, 2 lines
+- summary, 2-line clamp
+- a fixed-height stat slot
+
+The grid is `repeat(auto-fill, minmax(280px, 1fr))` and all cards are the same height.
 
 ## Motion
 
-Scrubbed to scroll with GSAP ScrollTrigger and Lenis. Blocks fade and rise 40px as they enter. Transform and opacity only.
-No pinned scenes right now. Reduced motion turns all of it off.
+- **On scroll:** scrubbed to scroll with GSAP ScrollTrigger and Lenis. Blocks fade and rise as they enter, using transform and opacity only.
+- **Between pages:** a project opens over the home page with no reload, like an App Store card (web/src/Overlay.tsx).
+  - Its video box and title grow from the card or module that was clicked. The card underneath is hidden while its moving copy is out.
+  - In the first half, the dark ground covers the home page. In the second half, the project's text fades in and rises 12px.
+  - Back, Esc and "All Projects" play the same motion in reverse into the same card at the same scroll position.
+  - The video keeps playing through the handoff.
+  - One duration and curve throughout: 450ms on cubic-bezier(0.25, 0.1, 0.25, 1).
+- **Reduced motion:** turns all of it off and swaps instantly.
 
 ## Rejected today
 
@@ -46,3 +79,4 @@ No pinned scenes right now. Reduced motion turns all of it off.
 - The video-to-pose panel with the capsule mannequin
 - A sideways shelf that runs off the screen
 - Any first-person line Josh did not write
+- Cross-document view transitions, which Firefox doesn't support; replaced by the one-app layer

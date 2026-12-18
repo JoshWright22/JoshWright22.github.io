@@ -5,8 +5,6 @@
 // - A play() the browser rejects (no data yet) is tried again on canplay, if the video is still on screen.
 // - Pages ship preload="metadata"; a video within about 1.5 screens switches to preload="auto", so it has frames ready
 //   before it arrives and starts with no blank frame. The poster shows until the first frame paints.
-// - While a page transition is still morphing in, the video keeps its poster and starts once the morph ends, so the
-//   moving box never swaps picture mid-flight (Josh 12/18: "transition isnt seamless").
 import { useEffect, type RefObject } from 'react';
 
 export function useAutoplayVideo(ref: RefObject<HTMLVideoElement | null>) {
@@ -17,10 +15,11 @@ export function useAutoplayVideo(ref: RefObject<HTMLVideoElement | null>) {
         v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        let inView = false, ready = false;
-        const gate = (window as unknown as { __vtDone?: Promise<void> }).__vtDone;
+        // Home page videos rest while a project layer covers them, and pick up again as it closes (App.tsx sets data-cover).
+        const covered = () => 'cover' in document.documentElement.dataset && !v.closest('[role=dialog]');
+        let inView = false;
         const tryPlay = () => {
-            if (!inView || !ready) return;
+            if (!inView || covered()) return;
             v.muted = true;
             v.play().catch(() => v.addEventListener('canplay', tryPlay, { once: true }));
         };
@@ -32,10 +31,14 @@ export function useAutoplayVideo(ref: RefObject<HTMLVideoElement | null>) {
             if (inView) tryPlay(); else v.pause();
         }, { threshold: 0.25 });
         near.observe(v); seen.observe(v);
-        (gate ?? Promise.resolve()).then(() => { ready = true; tryPlay(); });
         // Coming back to the page from history can restore it with its videos paused.
         const restore = (e: PageTransitionEvent) => { if (e.persisted) tryPlay(); };
         addEventListener('pageshow', restore);
-        return () => { near.disconnect(); seen.disconnect(); v.removeEventListener('canplay', tryPlay); removeEventListener('pageshow', restore); };
+        const cover = () => { if (covered()) v.pause(); else tryPlay(); };
+        addEventListener('layerchange', cover);
+        return () => {
+            near.disconnect(); seen.disconnect(); v.removeEventListener('canplay', tryPlay);
+            removeEventListener('pageshow', restore); removeEventListener('layerchange', cover);
+        };
     }, [ref]);
 }
