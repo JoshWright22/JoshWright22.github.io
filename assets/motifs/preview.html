@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Motif sheet</title>
+<link rel="stylesheet" href="/assets/motifs/motifs.css">
+<style>
+    /* Dev sheet only. The real palette comes from the site stylesheet; these stand in when it has none. */
+    :root { --ground: #111312; --cream: #EAE3D7; --salmon: #DC927A; --peach: #E8C2A7; --ochre: #D49C6B; --turquoise: #469BBA; --sky: #C3D2D4; --umber: #5B3F37; }
+    body { margin: 0; padding: 24px; background: var(--ground); color: var(--cream); font: 15px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+    .cell { border: 2px solid var(--cream); }
+    .cell .art { aspect-ratio: 8 / 5; }
+    .cell .row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-top: 2px solid var(--cream); font: 600 13px/1 monospace; }
+    .cell .icon { width: 44px; height: 44px; border: 1px solid var(--cream); flex: none; }
+    .cell .band { height: 56px; flex: 1; border: 1px solid var(--cream); }
+</style>
+</head>
+<body>
+<h1>Project motifs</h1>
+<div class="sheet" id="sheet"></div>
+<script>
+    const names = new URLSearchParams(location.search).get('only')?.split(',') ||
+        ['unomi', 'nanotsfm-forecasting', 'firefighter', 'cambridge-battlecode-2026', 'visor', 'robot', 'trust-no-one',
+         'theres-no-place-like-127-0-0-1', 'atomoc-shelis', 'gob-spin', 'slush-rush', 'game-dev-club-club', '3d-animation-reel', 'fallback'];
+    document.getElementById('sheet').innerHTML = names.map(n => `
+        <div class="cell" data-mo-host data-name="${n}">
+            <div class="art" data-motif="${n}" data-mode="full"></div>
+            <div class="row"><div class="icon" data-motif="${n}" data-mode="icon"></div><div class="band" data-motif="${n}" data-mode="band"></div><span>${n}</span></div>
+        </div>`).join('');
+</script>
+<script src="/assets/motifs/motifs.js"></script>
+</body>
+</html>
