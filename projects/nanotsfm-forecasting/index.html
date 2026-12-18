@@ -1,41 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" id="top">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>nanoTSFM Forecasting: Holds the nanoTSFM world record | Josh Wright</title>
-    <meta name="description" content="I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>nanoTSFM Forecasting | Josh Wright</title>
+    <meta name="description" content="A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.">
     <link rel="canonical" href="https://joshwright22.github.io/projects/nanotsfm-forecasting/">
+    <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="nanoTSFM Forecasting: Holds the nanoTSFM world record | Josh Wright">
-    <meta property="og:description" content="I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the">
+    <meta property="og:title" content="nanoTSFM Forecasting | Josh Wright">
+    <meta property="og:description" content="A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.">
     <meta property="og:url" content="https://joshwright22.github.io/projects/nanotsfm-forecasting/">
     <meta property="og:image" content="https://joshwright22.github.io/assets/me-hero.jpg">
-    <link rel="icon" type="image/jpeg" href="/assets/me.jpg">
-    <style>
-        body { max-width: 720px; margin: 0 auto; padding: 48px 24px; font: 17px/1.6 system-ui, sans-serif; color: #1b2230; }
-        h1 { line-height: 1.2; }
-        h2 { margin-top: 2em; }
-        a { color: #4776ca; }
-    </style>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"nanoTSFM Forecasting","description":"I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.","url":"https://joshwright22.github.io/projects/nanotsfm-forecasting/","sameAs":"https://abel-ai-lab.github.io/nanoTSFM/","keywords":"PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation","creator":{"@id":"https://joshwright22.github.io/#josh","@type":"Person","name":"Josh Wright","url":"https://joshwright22.github.io/"}}</script>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@joshwright_dev">
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/style.css?v=21">
+    <link rel="stylesheet" href="/curves.css?v=21">
+    <script src="/curves.js?v=21" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"nanoTSFM Forecasting","description":"A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.","sameAs":"https://abel-ai-lab.github.io/nanoTSFM/","keywords":"PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/nanotsfm-forecasting/"}</script>
 </head>
-
 <body>
-    <main>
-        <p><a href="/">Josh Wright</a> / <a href="/profile/">Profile</a></p>
-        <h1>nanoTSFM Forecasting</h1>
-        <p><strong>Holds the nanoTSFM world record.</strong> Project by <a href="/profile/">Josh Wright</a>.</p>
-        <p>I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.</p>
-        <ul>
-            <li>Highlight: Holds the nanoTSFM world record</li>
-            <li>Type: Time-Series Forecasting</li>
-            <li>Date: November 2026</li>
-            <li>Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation</li>
-            <li>Link: <a href="https://abel-ai-lab.github.io/nanoTSFM/">https://abel-ai-lab.github.io/nanoTSFM/</a></li>
-        </ul>
-    </main>
-</body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap" id="nav">
+    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
+    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
+    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+</header>
+<main class="wrap" id="main">
 
+<article class="detail">
+    <a class="plain" href="/#work">&larr; Projects</a>
+    <h1>nanoTSFM Forecasting</h1>
+    <div class="mast"><img class="motif" src="/assets/signal.svg" alt=""><span class="label">Model evaluation / November 2026</span></div>
+    <div class="story">
+        <div><h2>Two leaderboard records on nanoTSFM</h2><p>A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.</p>
+            <a class="plain" href="https://abel-ai-lab.github.io/nanoTSFM/">View leaderboard <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+        <figure><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
+        <path d="M20 40H590M20 100H590M20 160H590M20 220H590" stroke="#C3D2D4"/>
+        <polygon points="308,164.6 314,178.0 320,178.3 326,181.2 332,172.6 338,154.8 344,143.4 350,127.7 356,104.3 362,83.9 368,72.8 374,70.0 380,70.7 386,73.8 392,74.6 398,69.3 404,64.8 410,58.6 416,56.7 422,57.1 428,62.8 434,74.0 440,92.4 446,121.8 452,159.2 458,179.2 464,179.7 470,181.3 476,176.2 482,160.0 488,146.9 494,135.1 500,108.0 506,86.9 512,77.0 518,73.7 524,76.1 530,81.4 536,81.6 542,78.8 548,74.6 554,71.6 560,72.7 566,78.0 572,85.0 578,92.9 584,111.4 590,138.3 590,103.8 584,70.7 578,51.0 572,47.4 566,39.6 560,29.1 554,27.9 548,32.1 542,39.6 536,41.8 530,42.3 524,40.1 518,38.4 512,29.4 506,38.0 500,65.6 494,109.6 488,120.1 482,136.3 476,160.9 470,168.6 464,166.8 458,163.9 452,142.0 446,102.0 440,67.1 434,51.1 428,49.1 422,43.7 416,35.6 410,38.4 404,46.9 398,51.1 392,54.0 386,54.3 380,54.4 374,49.6 368,45.9 362,55.0 356,83.6 350,110.1 344,122.9 338,137.4 332,161.8 326,169.4 320,167.2 314,164.7 308,148.3" fill="#E8C2A7"/>
+        <polygon points="308,158.4 314,174.0 320,175.7 326,176.6 332,169.9 338,151.3 344,138.6 350,124.3 356,97.2 362,71.7 368,61.7 374,63.3 380,66.0 386,68.8 392,69.3 398,65.4 404,59.2 410,52.0 416,48.7 422,52.8 428,57.1 434,61.6 440,81.4 446,115.2 452,156.0 458,175.4 464,176.8 470,178.3 476,172.2 482,152.9 488,140.0 494,127.8 500,94.4 506,71.0 512,62.9 518,63.1 524,65.3 530,68.3 536,70.8 542,66.1 548,62.3 554,58.9 560,59.0 566,65.0 572,72.1 578,78.6 584,96.4 590,128.8 590,116.8 584,82.6 578,63.1 572,61.2 566,54.3 560,45.3 554,42.4 548,49.4 542,56.0 536,57.1 530,55.9 524,51.0 518,49.1 512,46.7 506,52.6 500,80.8 494,118.0 488,129.4 482,144.2 476,168.3 470,173.8 464,172.4 458,169.0 452,149.2 446,109.7 440,72.2 434,54.0 428,51.6 422,48.0 416,41.8 410,45.9 404,53.9 398,57.2 392,61.9 386,62.3 380,60.8 374,56.8 368,54.0 362,61.9 356,90.8 350,118.8 344,130.1 338,144.4 332,166.0 326,173.6 320,170.6 314,169.7 308,153.1" fill="#DC927A"/>
+        <polyline points="308,155.3 314,171.1 320,173.2 326,175.1 332,167.3 338,148.0 344,134.3 350,121.9 356,93.3 362,66.9 368,58.3 374,60.8 380,62.9 386,65.9 392,66.0 398,62.0 404,56.7 410,48.9 416,45.8 422,50.7 428,54.7 434,59.6 440,76.2 446,112.6 452,152.9 458,172.0 464,174.0 470,176.2 476,170.4 482,149.9 488,135.0 494,123.3 500,88.4 506,59.8 512,54.4 518,55.9 524,57.9 530,62.9 536,64.8 542,61.6 548,55.4 554,51.2 560,50.9 566,59.7 572,65.8 578,70.9 584,88.7 590,121.3" fill="none" stroke="#5B3F37" stroke-width="3"/>
+        <polyline points="20,163.3 26,165.6 32,173.7 38,172.9 44,165.6 50,143.1 56,126.8 62,117.0 68,87.4 74,56.0 80,51.8 86,50.7 92,63.3 98,66.2 104,61.7 110,59.2 116,57.2 122,48.0 128,50.2 134,56.3 140,55.7 146,62.6 152,102.6 158,151.0 164,169.2 170,173.7 176,178.7 182,175.7 188,167.1 194,147.1 200,135.8 206,124.8 212,95.7 218,64.4 224,64.8 230,62.8 236,67.2 242,69.1 248,71.2 254,61.8 260,59.0 266,52.2 272,45.0 278,48.3 284,52.2 290,63.6 296,80.6 302,117.2 308,157.4 314,159.3 320,163.8 326,177.9 332,172.7 338,152.2 344,131.6 350,125.3 356,94.8 362,58.4 368,62.1 374,60.2 380,64.8 386,58.2 392,58.3 398,60.8 404,63.2 410,52.6 416,44.0 422,51.9 428,51.4 434,61.4 440,75.8 446,128.1 452,165.1 458,170.1 464,170.4 470,170.1 476,161.1 482,141.6 488,129.2 494,117.8 500,97.0 506,66.7 512,57.4 518,56.7 524,55.9 530,61.1 536,61.7 542,62.0 548,60.3 554,64.7 560,77.7 566,138.9 572,169.8 578,172.3 584,173.4 590,172.2" fill="none" stroke="#111312" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <path d="M305 13V235" stroke="#111312"/>
+        <g font-size="16" fill="#111312"><text x="18" y="245">Previous 48 hours</text><text x="320" y="245">Forecast</text></g>
+    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line shows what happened. The solid line is the median forecast from my earlier five-model version. The shaded area shows the range of predictions.</figcaption></figure>
+    </div>
+    <p class="tools">PyTorch / Python / Time-Series Forecasting / Model Training / Evaluation</p>
+</article>
+<div class="next"><span class="label">Next project</span><a class="row" href="/projects/firefighter/"><strong>FIREFIGHTER</strong><span>Sharing a computer with AI agents</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+</main>
+<footer id="contact">
+    <div class="wrap">
+        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
+        <h2>Contact</h2>
+        <a class="email" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <div class="socials"><a href="https://www.youtube.com/@JoshWright_Dev">YouTube <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://x.com/joshwright_dev">Twitter <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://www.instagram.com/joshwrightisoninsta/">Instagram <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://github.com/JoshWright22">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+        <div class="baseline"><a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a><a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+    </div>
+</footer>
+</body>
 </html>

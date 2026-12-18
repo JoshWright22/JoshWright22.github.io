@@ -1,41 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" id="top">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UNOMi: 2.8x faster motion capture, same accuracy | Josh Wright</title>
-    <meta name="description" content="I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UNOMi | Josh Wright</title>
+    <meta name="description" content="For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.">
     <link rel="canonical" href="https://joshwright22.github.io/projects/unomi/">
+    <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="UNOMi: 2.8x faster motion capture, same accuracy | Josh Wright">
-    <meta property="og:description" content="I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning">
+    <meta property="og:title" content="UNOMi | Josh Wright">
+    <meta property="og:description" content="For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.">
     <meta property="og:url" content="https://joshwright22.github.io/projects/unomi/">
     <meta property="og:image" content="https://joshwright22.github.io/assets/me-hero.jpg">
-    <link rel="icon" type="image/jpeg" href="/assets/me.jpg">
-    <style>
-        body { max-width: 720px; margin: 0 auto; padding: 48px 24px; font: 17px/1.6 system-ui, sans-serif; color: #1b2230; }
-        h1 { line-height: 1.2; }
-        h2 { margin-top: 2em; }
-        a { color: #4776ca; }
-    </style>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"UNOMi","description":"I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I own the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation, and I run sprints for the 5-person team. I benchmarked markerless motion capture pipelines on real clips and picked the one the team now uses by default. Then I made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models, which I run in production on Microsoft Azure GPUs. When Azure had no A100s, I went to other GPU providers myself and built a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.","url":"https://joshwright22.github.io/projects/unomi/","sameAs":"https://getunomi.com/3d-lip-sync/","keywords":"Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools","creator":{"@id":"https://joshwright22.github.io/#josh","@type":"Person","name":"Josh Wright","url":"https://joshwright22.github.io/"}}</script>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@joshwright_dev">
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/style.css?v=21">
+    <link rel="stylesheet" href="/curves.css?v=21">
+    <script src="/curves.js?v=21" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"UNOMi","description":"For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.","sameAs":"https://getunomi.com/3d-lip-sync/","keywords":"Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/unomi/"}</script>
 </head>
-
 <body>
-    <main>
-        <p><a href="/">Josh Wright</a> / <a href="/profile/">Profile</a></p>
-        <h1>UNOMi</h1>
-        <p><strong>2.8x faster motion capture, same accuracy.</strong> Project by <a href="/profile/">Josh Wright</a>.</p>
-        <p>I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I own the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation, and I run sprints for the 5-person team. I benchmarked markerless motion capture pipelines on real clips and picked the one the team now uses by default. Then I made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models, which I run in production on Microsoft Azure GPUs. When Azure had no A100s, I went to other GPU providers myself and built a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.</p>
-        <ul>
-            <li>Highlight: 2.8x faster motion capture, same accuracy</li>
-            <li>Type: AI Engineering</li>
-            <li>Date: August 2026 - Present</li>
-            <li>Skills: Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools</li>
-            <li>Link: <a href="https://getunomi.com/3d-lip-sync/">https://getunomi.com/3d-lip-sync/</a></li>
-        </ul>
-    </main>
-</body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap" id="nav">
+    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
+    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
+    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+</header>
+<main class="wrap" id="main">
 
+<article class="detail">
+    <a class="plain" href="/#work">&larr; Projects</a>
+    <h1>UNOMi</h1>
+    <div class="mast"><img class="motif" src="/assets/motion.svg" alt=""><span class="label">Computer vision / Since August 2026</span></div>
+    <div class="story">
+        <div><h2>2.8x faster motion capture at the same accuracy</h2><p>For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.</p>
+            <a class="plain" href="https://getunomi.com/3d-lip-sync/">Visit site <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+        <div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/unomi-tracking-poster.jpg" aria-label="UNOMi demo">
+        <source src="/assets/unomi-tracking.webm" type="video/webm">
+        <a href="/assets/unomi-tracking.webm">Download clip</a>
+    </video></div>
+    </div>
+    <p class="tools">Computer Vision / Motion Capture / Model Fine-Tuning / Benchmarking / GPU Optimization / Microsoft Azure / Python / CI / Animation Tools</p>
+</article>
+<div class="next"><span class="label">Next project</span><a class="row" href="/projects/nanotsfm-forecasting/"><strong>nanoTSFM Forecasting</strong><span>Two leaderboard records on nanoTSFM</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+</main>
+<footer id="contact">
+    <div class="wrap">
+        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
+        <h2>Contact</h2>
+        <a class="email" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <div class="socials"><a href="https://www.youtube.com/@JoshWright_Dev">YouTube <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://x.com/joshwright_dev">Twitter <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://www.instagram.com/joshwrightisoninsta/">Instagram <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://github.com/JoshWright22">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+        <a href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+        <div class="baseline"><a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a><a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+    </div>
+</footer>
+</body>
 </html>
