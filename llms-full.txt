@@ -8,7 +8,7 @@ I'm looking for AI engineering roles in model evaluation, red teaming and roboti
 
 ## About
 
-I review code written by language models for DataAnnotation. I look for bugs and cases where the answer sounds right but the code doesn't work. I want to work on AI safety. I'm interested in red teaming and figuring out when an agent does something it shouldn't.
+At DataAnnotation I check code written by language models for bugs and logic errors. I want to work on AI safety, especially model evaluation and red teaming.
 
 I'm working on humanoid motion tracking and testing robot controllers.
 

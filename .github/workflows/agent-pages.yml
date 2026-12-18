@@ -2,7 +2,7 @@ name: Rebuild agent pages
 on:
   push:
     branches: [main]
-    paths: [script.js, tools/build-agent-pages.mjs]
+    paths: [script.js, tools/build-agent-pages.mjs, 'data/**', 'assets/motifs/**']
 permissions:
   contents: write
 jobs:

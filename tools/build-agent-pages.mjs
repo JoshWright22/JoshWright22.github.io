@@ -15,10 +15,16 @@ const write = (file, text) => {
     writeFileSync(path, text.trim() + '\n');
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const slug = s => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const projects = content.projects.map(p => ({ ...p, path: `/projects/${slug(p.title)}/` }));
-const featured = projects.filter(p => p.summary);
-const archive = projects.filter(p => !p.summary);
+const ids = new Set();
+for (const p of content.projects) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug) || ids.has(p.slug)) {
+        throw new Error('Missing, duplicate or invalid project slug ' + p.slug);
+    }
+    ids.add(p.slug);
+}
+const projects = content.projects.map(p => ({ ...p, path: `/projects/${p.slug}/` }));
+const featured = projects.filter(p => p.featured);
+const archive = projects.filter(p => !p.featured);
 const lead = 'Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.';
 const person = {
     '@type': 'Person', '@id': SITE + '/#josh', name: 'Josh Wright', alternateName: 'Joshua Wright',
@@ -125,18 +131,15 @@ const about = `<div class="bio">
     </div>
     <div><p>${content.lead}</p><p>${content.evaluation}</p><p>${content.safety} ${content.robotics}</p></div>
 </div>`;
-const github = content.links.find(l => l.text === 'GitHub').url;
 page('/', 'Josh Wright | AI Engineering, AI Safety and Robotics', lead, `
 <section class="cover">
     <div class="intro">
         <div class="label role">AI Engineer</div>
         <h1 id="hero-title">Josh<br> Wright</h1>
-        <p>I evaluate AI systems and test robot controllers. I'm interested in AI safety and red teaming.</p>
-        <div class="actions"><a class="button salmon" href="#work">View projects ${arrow}</a><a class="plain" href="${github}">GitHub ${arrow}</a></div>
     </div>
     <figure class="lighthouse">
         <img src="/assets/me.jpg" width="935" height="924" fetchpriority="high" alt="Josh sitting on the bluff next to a lighthouse">
-        <a class="stamp" href="#${slug(coverProject.title)}" aria-label="${esc(coverProject.title)}">${motif(coverProject)}</a>
+        <a class="stamp" href="#${coverProject.slug}" aria-label="${esc(coverProject.title)}">${motif(coverProject)}</a>
     </figure>
 </section>
 <section id="about">
@@ -183,7 +186,7 @@ function forecast(f) {
 function media(p) {
     if (p.forecast) return forecast(p.forecast);
     if (!p.img) return `<div class="illustration">${motif(p)}</div>`;
-    const src = p.img.slice(1);
+    const src = p.img;
     return `<div class="project-media"><video muted loop playsinline preload="none" class="project-video${p.fit === 'contain' ? ' is-contained' : ''}" poster="${src.replace('.webm','-poster.jpg')}" aria-label="${esc(p.title)} demo">
         <source src="${src}" type="video/webm">${src === '/assets/animation.webm' ? '<source src="/assets/animation.mp4" type="video/mp4">' : ''}
         <a href="${src}">Download clip</a>
@@ -196,7 +199,7 @@ function projectLink(p) {
 }
 
 function edition(p, index) {
-    return `<article class="edition" data-layout="${p.layout || ['bleed','reverse','wide','offset'][index % 4]}" id="${slug(p.title)}">
+    return `<article class="edition" data-layout="${p.layout || ['bleed','reverse','wide','offset'][index % 4]}" id="${p.slug}">
     <div class="mast">
         ${motif(p)}
         <div><span class="label">${esc(p.category)} / ${esc(p.date)}</span>
