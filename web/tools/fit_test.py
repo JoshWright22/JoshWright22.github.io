@@ -14,8 +14,9 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8802").rstrip("/
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else r"C:\Users\awsom\Downloads\site-redo-2026-12-18\opus\fit")
 SIZES = [(1440, 900), (1440, 760), (1280, 720), (1024, 768), (768, 1024), (390, 844), (390, 667)]
 
+# The nav is 3rem, and the root size follows the window on desktop, so its height is read from the page.
 CHECK = """slug => {
-  const m = document.getElementById(slug), nav = 48, W = innerWidth, H = innerHeight, bad = [];
+  const m = document.getElementById(slug), nav = parseFloat(getComputedStyle(document.documentElement).fontSize) * 3, W = innerWidth, H = innerHeight, bad = [];
   const parts = [['title', m.querySelector('h1, h2')], ['media', m.querySelector('.module-frame')],
                  ...[...m.querySelectorAll('.module-in > div:last-child p, .module-in > p:last-child')].map((e, i) => ['stat/note ' + i, e])];
   for (const [name, el] of parts) {
@@ -39,7 +40,7 @@ def main():
             slugs = page.evaluate("[...document.querySelectorAll('#work > section')].map(s => s.id)")
             line = []
             for slug in slugs:
-                page.evaluate(f"(() => {{ const s = document.getElementById('{slug}'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 48); }})()")
+                page.evaluate(f"(() => {{ const s = document.getElementById('{slug}'); scrollTo(0, s.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(document.documentElement).fontSize) * 3); }})()")
                 page.wait_for_timeout(600)
                 page.screenshot(path=str(OUT / f"{w}x{h}-{slug}.png"))
                 bad = page.evaluate(CHECK, slug)

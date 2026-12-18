@@ -22,62 +22,69 @@
     --color-sky: #4cb2ff;
 
     --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --spacing-nav: 48px;
+    --spacing-nav: 3rem;
     /* One corner radius for every photo, video and card. Only the nav avatar is a circle. */
-    --radius-media: 18px;
+    --radius-media: 1.125rem;
 
     /* Type scale. Headlines are weight 600 and get tighter as they grow. */
-    --text-label: 12px;
+    --text-label: 0.75rem;
     --text-label--line-height: 1.33;
     --text-label--letter-spacing: -0.01em;
-    --text-body: 17px;
+    --text-body: 1.0625rem;
     --text-body--line-height: 1.47;
     --text-body--letter-spacing: -0.022em;
-    --text-tile: 21px;
+    --text-tile: 1.3125rem;
     --text-tile--line-height: 1.19;
     --text-tile--letter-spacing: 0.011em;
     --text-tile--font-weight: 600;
-    --text-sub-sm: 21px;
+    --text-sub-sm: 1.3125rem;
     --text-sub-sm--line-height: 1.19;
     --text-sub-sm--letter-spacing: 0.011em;
-    --text-sub: 28px;
+    --text-sub: 1.75rem;
     --text-sub--line-height: 1.14;
     --text-sub--letter-spacing: 0.007em;
-    --text-shelf: clamp(28px, 3.4vw, 40px);
+    --text-shelf: clamp(1.75rem, 3.4vw, 2.5rem);
     --text-shelf--line-height: 1.1;
     --text-shelf--letter-spacing: -0.005em;
     --text-shelf--font-weight: 600;
-    --text-headline-sm: 40px;
+    --text-headline-sm: 2.5rem;
     --text-headline-sm--line-height: 1.1;
     --text-headline-sm--letter-spacing: -0.003em;
     --text-headline-sm--font-weight: 600;
-    --text-headline-md: 48px;
+    --text-headline-md: 3rem;
     --text-headline-md--line-height: 1.08;
     --text-headline-md--letter-spacing: -0.005em;
     --text-headline-md--font-weight: 600;
-    --text-headline: 64px;
+    --text-headline: 4rem;
     --text-headline--line-height: 1.0625;
     --text-headline--letter-spacing: -0.009em;
     --text-headline--font-weight: 600;
-    --text-hero-sm: 56px;
+    --text-hero-sm: 3.5rem;
     --text-hero-sm--line-height: 1.07;
     --text-hero-sm--letter-spacing: -0.005em;
     --text-hero-sm--font-weight: 600;
-    --text-hero-md: 80px;
+    --text-hero-md: 5rem;
     --text-hero-md--line-height: 1.05;
     --text-hero-md--letter-spacing: -0.015em;
     --text-hero-md--font-weight: 600;
-    --text-hero: 96px;
+    --text-hero: 6rem;
     --text-hero--line-height: 1.04;
     --text-hero--letter-spacing: -0.015em;
     --text-hero--font-weight: 600;
-    --text-stat: clamp(32px, 4vw, 56px);
+    --text-stat: clamp(2rem, 4vw, 3.5rem);
     --text-stat--line-height: 1;
     --text-stat--letter-spacing: -0.015em;
     --text-stat--font-weight: 600;
 }
 
 @layer base {
+    /* Josh 12/18: "it looks too zoomed in on smaller screens". Every size is in rem, and on a desktop the root size
+       follows the window: 16px from 1920 wide and 950 tall up, shrinking with whichever side is smaller, never under
+       12.5px. A 1600x900 screen then shows the big-screen layout scaled down instead of cropped. Phones and tablets
+       keep 16px. */
+    @media (min-width: 1069px) { html { font-size: clamp(12.5px, min(100vw / 120, 100vh / 59.4), 16px); } }
+    /* On desktop the type that followed the window width follows the root instead, so it shrinks with the rest. */
+    @media (min-width: 1069px) { :root { --text-stat: 3.5rem; --text-shelf: 2.5rem; } }
     html { background: var(--color-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--spacing-nav); color-scheme: dark; }
     body {
         background: var(--color-ink); color: var(--color-fg);
@@ -93,19 +100,19 @@ html.lenis, html.lenis body { height: auto; }
 /* Project modules. On landscape screens a module is one screen tall under the nav: the header, stats and note keep
    their natural height and the media box takes what is left, sized by a container query so it stays 16:9.
    On portrait screens the media is full width, which already fits with the rest. */
-.module-in { display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 28px); padding-block: clamp(16px, 3.5vh, 40px); }
+.module-in { display: flex; flex-direction: column; gap: clamp(0.875rem, 2.6vh, 1.75rem); padding-block: clamp(1rem, 3.5vh, 2.5rem); }
 /* Every module video is one size at a given window size (Josh 12/18: "standardize the size of the videos"): the full
    container width at 16:9, made shorter only when the window is too short to show the title, the video and the numbers
    together. The space kept for the title block and the numbers is the same fixed budget for every module, measured
    for the tallest one by web/tools/fit_test.py, so the video never depends on how long one project's text is. */
-:root { --module-text: 200px; }
-@media (min-width: 735px) { :root { --module-text: 200px; } }
-@media (min-width: 1069px) { :root { --module-text: 245px; } }
+:root { --module-text: 12.5rem; }
+@media (min-width: 735px) { :root { --module-text: 12.5rem; } }
+@media (min-width: 1069px) { :root { --module-text: 15.3125rem; } }
 .module-frame { aspect-ratio: var(--aspect-media); width: 100%; margin: 0 auto; }
 @media (min-aspect-ratio: 1 / 1) {
     .module-frame {
-        width: min(100%, (100svh - var(--spacing-nav) - 2 * clamp(16px, 3.5vh, 40px) - 2 * clamp(14px, 2.6vh, 28px) - var(--module-text)) * 16 / 9);
-        min-width: min(100%, 480px);
+        width: min(100%, (100svh - var(--spacing-nav) - 2 * clamp(1rem, 3.5vh, 2.5rem) - 2 * clamp(0.875rem, 2.6vh, 1.75rem) - var(--module-text)) * 16 / 9);
+        min-width: min(100%, 30rem);
     }
 }
 
@@ -116,7 +123,7 @@ html.lenis, html.lenis body { height: auto; }
 .plot-median { fill: none; stroke: var(--color-sky); stroke-width: 3; stroke-linejoin: round; }
 .plot-actual { fill: none; stroke: var(--color-fg); stroke-width: 2; stroke-dasharray: 8 7; stroke-linejoin: round; }
 .plot-now { stroke: var(--color-grey); stroke-width: 1; }
-.plot-text { fill: var(--color-grey); font: 500 22px var(--font-sans); }
+.plot-text { fill: var(--color-grey); font: 500 1.375rem var(--font-sans); }
 
 /* Project pages open in a fixed layer over the home page (Overlay.tsx); the page under it keeps its scrollbar
    space so nothing under the layer moves when page scrolling pauses. */

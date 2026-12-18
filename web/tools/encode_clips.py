@@ -57,11 +57,13 @@ def encode(p, items):
     # The body runs from FADE to the end; the first FADE seconds fade in over its tail, so the last frame leads into the first.
     graph = (f"[0:v]{pre},split[a][b];[a]trim={FADE}:{length},setpts=PTS-STARTPTS[body];"
              f"[b]trim=0:{FADE},setpts=PTS-STARTPTS[head];"
-             f"[body][head]xfade=transition=fade:duration={FADE}:offset={length - 2 * FADE}[v]")
+             f"[body][head]xfade=transition=fade:duration={FADE}:offset={length - 2 * FADE},format=yuv420p[v]")
+    # xfade hands back 4:4:4 frames; VP9 then picks Profile 1, which Safari cannot play and Firefox can stall on. Pin 4:2:0.
     run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", graph, "-map", "[v]", "-an",
-         "-c:v", "libvpx-vp9", "-b:v", "1500k", "-maxrate", "2000k", "-bufsize", "3000k", "-crf", "34",
+         "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p", "-b:v", "1500k", "-maxrate", "2000k", "-bufsize", "3000k", "-crf", "34",
          "-deadline", "good", "-cpu-used", "4", "-row-mt", "1", "-threads", "3", str(webm)])
-    run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), "-c:v", "libx264", "-crf", "26", "-maxrate", "2000k",
+    # The mp4 is what browsers play first. A keyframe every half second keeps the layer handoff's seek quick.
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), "-c:v", "libx264", "-crf", "26", "-g", "15", "-keyint_min", "15", "-maxrate", "2000k",
          "-bufsize", "3000k", "-preset", "medium", "-threads", "3", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
          "-an", str(mp4)])
     run(["ffmpeg", "-v", "error", "-y", "-i", str(webm), "-frames:v", "1", "-q:v", "3", str(poster)])

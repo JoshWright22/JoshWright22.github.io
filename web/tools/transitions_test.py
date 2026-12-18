@@ -307,24 +307,31 @@ def back_after_scrolling(pw, kind):
     page = ctx.new_page()
     page.goto(BASE + "/", wait_until="load")
     page.wait_for_timeout(1200)
-    link = page.locator("#more a[href='/projects/firefighter/']").first
+    # UNOMi has the longest project page, so its video can be scrolled fully off screen at every window size.
+    link = page.locator("#unomi a[href='/projects/unomi/']").first
     link.scroll_into_view_if_needed()
     page.wait_for_timeout(800)
     y0 = page.evaluate("scrollY")
     link.click()
     page.wait_for_timeout(1000)
     page.mouse.move(640, 400)
-    page.mouse.wheel(0, 1600)
+    # Scroll until the video is fully off screen. Sizes follow the window, so a fixed distance is not enough.
+    for _ in range(12):
+        page.mouse.wheel(0, 400)
+        page.wait_for_timeout(250)
+        if page.evaluate("document.querySelector('[role=dialog] video').getBoundingClientRect().bottom < 0"):
+            break
+    gone = page.evaluate("document.querySelector('[role=dialog] video').getBoundingClientRect().bottom < 0")
     page.wait_for_timeout(800)
-    page.evaluate(SAMPLE, "firefighter")
+    page.evaluate(SAMPLE, "unomi")
     page.go_back()
     page.wait_for_timeout(1200)
     page.evaluate("window.__mo.disconnect()")
     rev = page.evaluate("window.__s")
     res = {"y": page.evaluate("scrollY"), "layer": page.evaluate("!!document.querySelector('[role=dialog]')"),
-           "card": page.evaluate("getComputedStyle(document.querySelector('[data-src-media=firefighter]')).opacity")}
+           "card": page.evaluate("getComputedStyle(document.querySelector('[data-src-media=unomi]')).opacity")}
     finish(ctx, browser)
-    problems = []
+    problems = [] if gone else ["setup: the project could not be scrolled far enough to hide its video"]
     on_screen = [s["m"] for s in rev if s["m"] and s["m"][1] < SIZE["height"] and s["m"][1] + s["m"][2] * 9 / 16 > 0]
     moved = {tuple(round(v) for v in m) for m in on_screen}
     if len(moved) > 1:

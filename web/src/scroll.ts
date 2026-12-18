@@ -21,11 +21,13 @@ function appleEase(t: number) {
 }
 
 // The one Lenis instance, so the project layer can pause it and put a card back on screen (Overlay.tsx).
+// The nav is 3rem tall, and rem follows the window on desktops (styles.css).
+const nav = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
 export let lenis: Lenis | null = null;
 
 export function startLenis() {
     if (!matchMedia(MOTION_OK).matches) return;
-    lenis = new Lenis({ lerp: 0.12, anchors: { offset: -48, duration: 1.1, easing: appleEase } });
+    lenis = new Lenis({ lerp: 0.12, anchors: { offset: -nav(), duration: 1.1, easing: appleEase } });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis?.raf(time * 1000));
     if (document.documentElement.dataset.layer) lenis.stop();
@@ -36,8 +38,8 @@ export function startLenis() {
 export function scrollToHash(hash: string) {
     const el = document.querySelector<HTMLElement>(hash);
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -48, duration: 1.1, easing: appleEase });
-    else scrollTo(0, el.getBoundingClientRect().top + scrollY - 48);
+    if (lenis) lenis.scrollTo(el, { offset: -nav(), duration: 1.1, easing: appleEase });
+    else scrollTo(0, el.getBoundingClientRect().top + scrollY - nav());
 }
 
 // Every [data-reveal] block fades and rises while it enters the bottom third of the screen, scrubbed to scroll.

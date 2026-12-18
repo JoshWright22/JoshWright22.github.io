@@ -14,7 +14,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export const DURATION = 0.45;
 export const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
-const RADIUS = 18;
+// The corner radius and nav height are read from the page, since both scale with the root size.
+const NAV = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
 
 export type Phase = 'open' | 'closing';
 export type How = 'morph' | 'fade' | 'swap' | 'none';
@@ -53,8 +54,8 @@ const sourceOf = (slug: string, part: 'media' | 'title') => document.querySelect
 // Only then is the page moved, at once and while the layer still covers it, so the card is centered before the morph.
 function bringIntoView(el: HTMLElement) {
     const r = el.getBoundingClientRect();
-    if (r.bottom > 48 && r.top < innerHeight) return;
-    const y = Math.max(0, scrollY + r.top - Math.max(48, (innerHeight - r.height) / 2));
+    if (r.bottom > NAV() && r.top < innerHeight) return;
+    const y = Math.max(0, scrollY + r.top - Math.max(NAV(), (innerHeight - r.height) / 2));
     document.documentElement.scrollTop = y;
     lenis?.scrollTo(y, { immediate: true, force: true });
     ScrollTrigger.update();
@@ -72,7 +73,7 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
 
     const srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
     const mb = box(media);
-    if (!opening && how === 'morph' && (mb.top + mb.height < 48 || mb.top > innerHeight)) how = 'fade';
+    if (!opening && how === 'morph' && (mb.top + mb.height < NAV() || mb.top > innerHeight)) how = 'fade';
     const morph = how === 'morph' && srcMedia && srcTitle;
     // A fade back shows the card in its place under the fading project.
     if (!opening && !morph) for (const el of [srcMedia, srcTitle]) if (el) el.style.opacity = '';
@@ -87,6 +88,7 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     // visibility: a video under visibility:hidden stops painting and shows an empty box for a frame when it returns.
     if (morph) { srcMedia!.style.opacity = '0'; srcTitle!.style.opacity = '0'; }
 
+    const RADIUS = parseFloat(getComputedStyle(media).borderTopLeftRadius) || 18;
     const flip = (el: HTMLElement, from: Box, to: Box, p: number, radius: boolean) => {
         const sx = from.width / to.width + (1 - from.width / to.width) * p;
         const sy = from.height / to.height + (1 - from.height / to.height) * p;

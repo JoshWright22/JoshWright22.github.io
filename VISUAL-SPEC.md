@@ -34,6 +34,7 @@ Josh 12/18: "capitalization needs to be standardized".
 ## Layout
 
 - **Container:** one container, 1200px wide with 22px side padding, for the nav and every section. Breakpoints are 480, 735 and 1069px.
+- **Sizes scale with the screen:** every size is in rem, and the px values here are at the 16px root. On desktop, 1069px wide and up, the root is `clamp(12.5px, min(100vw / 120, 100vh / 59.4), 16px)`. It is 16px from 1920x1080 up, and below that the whole layout shrinks with the screen. At 1600x900 it is 13.33px, so the page looks exactly like the 1920x1080 page scaled down. Josh said "it looks too zoomed in on smaller screens", about his 1600x900 monitor. Phones and tablets keep 16px. Breakpoints, hairlines and the focus ring stay in px. `web/tools/screens.py` shoots 1366x768, 1440x900, 1600x900, 1920x1080 and 2560x1440.
 - **Section order:** Hero, About, Projects (the modules), More Projects (the grid), Skills, Contact, then the footer.
 - **Section spacing:** every top-level section has the same vertical padding, clamp(96px, 14vh, 160px), and a hairline between sections.
 - **Radius:** one corner radius, `--radius-media: 18px`, for every photo, video and card. Icons use `--radius-icon: 22%`. That covers the nav avatar and the tab icons, whose rounded corners are baked into the PNGs.
@@ -46,7 +47,7 @@ Josh 12/18: "capitalization needs to be standardized".
 - **Two video sizes:**
   - Module: container width, with the height capped so the title, summary, links, video and stats fit one screen.
   - Card: 16:9 at grid-cell width.
-- **Clips:** made by `web/tools/encode_clips.py`, so they always fill their box with no letterbox.
+- **Clips:** made by `web/tools/encode_clips.py`, so they always fill their box with no letterbox. Each clip is a VP9 webm with an H.264 mp4 fallback, and each source names its exact codecs so a browser that can't decode the webm takes the mp4. The encoder now writes 4:2:0 webm and mp4 with a keyframe every half second. The clips on the site were made before that fix and are 4:4:4, VP9 Profile 1, until they are re-encoded.
 - **Autoplay:** one hook, `useAutoplayVideo`, plays a video while a quarter of it is on screen. It preloads within 1.5
   screens and shows the poster until the first frame.
 
@@ -79,4 +80,5 @@ The grid is `repeat(auto-fill, minmax(280px, 1fr))` and all cards are the same h
 - The video-to-pose panel with the capsule mannequin
 - A sideways shelf that runs off the screen
 - Any first-person line Josh did not write
+- Eye, lens and magnifier icons, "I dont like the eyeglass". Computer Vision uses a standing figure and CUDA a chip, not NVIDIA's eye logo.
 - Cross-document view transitions, which Firefox doesn't support; replaced by the one-app layer

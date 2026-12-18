@@ -4,8 +4,8 @@
 // Home: nav, hero, About, one module per featured project, a grid for the rest, a logo wall for Skills, contact, footer.
 // Everything sits on one 1200px container. Scroll motion is GSAP ScrollTrigger with Lenis (scroll.ts).
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siNvidia, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
-import { ScanEye, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
+import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
+import { PersonStanding, Cpu, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
 import { lenis, scrollToHash, useScrollMotion } from './scroll';
 import { DURATION, EASE, Fade, useOverlayMotion, type How, type Phase } from './Overlay';
@@ -44,10 +44,10 @@ export const title = (s: string) => s.split(' ').map((w, i, all) => {
 }).join(' ');
 
 /* ---------- Shared styles ---------- */
-export const CONTAINER = 'mx-auto w-full max-w-[1200px] px-[22px]';
+export const CONTAINER = 'mx-auto w-full max-w-[75rem] px-[1.375rem]';
 // Every top-level section (About, Projects, More Projects, Skills, Contact) has the same padding above and below and
 // a hairline between it and the one before (Josh 12/18: "about still bleeds into unomi").
-const SECTION = 'py-[clamp(96px,14vh,160px)]';
+const SECTION = 'py-[clamp(6rem,14vh,10rem)]';
 const Divider = () => <div className={CONTAINER} aria-hidden="true"><hr className="border-0 border-t border-line" /></div>;
 const HEADLINE = 'text-headline-sm md:text-headline-md lg:text-headline';
 const SUBHEAD = 'text-sub-sm lg:text-sub text-soft';
@@ -67,7 +67,7 @@ function Lightbox({ children }: { children: ReactNode }) {
         {children}
         {shot && <div className="fixed inset-0 z-90 grid cursor-zoom-out place-items-center content-center gap-3.5 bg-black/95 p-6"
             role="dialog" aria-modal="true" aria-label={shot.label} onClick={() => setShot(null)}>
-            <img className="max-h-[82vh] max-w-[min(92vw,900px)] rounded-media" src={shot.src} alt={shot.label} />
+            <img className="max-h-[82vh] max-w-[min(92vw,56.25rem)] rounded-media" src={shot.src} alt={shot.label} />
             <p className="text-label text-grey">Esc or tap to close</p>
         </div>}
     </LightboxCtx.Provider>;
@@ -76,20 +76,24 @@ function Lightbox({ children }: { children: ReactNode }) {
 /* ---------- Video: two sizes only, no controls bar, plays on scroll (useAutoplayVideo.ts) ---------- */
 // Every clip is the same 1280x720 file shape (web/tools/encode_clips.py), so it fills both boxes with no bars:
 // the module box, 16:9 at the container width or shorter on short screens, and the grid card box, 16:9 at the card width.
+const WEBM = 'video/webm; codecs="vp09.01.31.08.03.01.01.01.00"';
 function Clip({ p }: { p: Project }) {
     const ref = useRef<HTMLVideoElement>(null);
     useAutoplayVideo(ref);
     return <video ref={ref} muted loop playsInline preload="metadata" poster={poster(p.img)} aria-label={`${p.title}, a short clip`}
         className="absolute inset-0 h-full w-full object-cover" data-clip={p.slug}>
-        <source src={p.img} type="video/webm" />
-        <source src={p.img.replace(/\.webm$/, '.mp4')} type="video/mp4" />
+        {/* The exact codecs let a browser that can't decode this webm skip to the mp4 instead of failing on it. The webms
+            are VP9 Profile 1, 4:4:4, which Safari lacks; the mp4s are H.264 High 3.1. Update WEBM when the clips are
+            re-encoded as 4:2:0, Profile 0: "vp09.00.31.08". */}
+        <source src={p.img} type={WEBM} />
+        <source src={p.img.replace(/\.webm$/, '.mp4')} type='video/mp4; codecs="avc1.64001f"' />
     </video>;
 }
 
 /* ---------- Small pieces ---------- */
 const linkLabel = (p: Project) => title(p.linkText || (p.category === 'Game development' ? 'Play on itch.io' : p.slug === 'nanotsfm-forecasting' ? 'View leaderboard' : 'Visit site'));
 function Links({ children, align = 'center' }: { children: ReactNode; align?: 'center' | 'start' }) {
-    return <p className={'flex flex-wrap gap-x-8 gap-y-2.5 text-[17px] lg:text-[21px] ' + (align === 'center' ? 'justify-center' : 'justify-start')}>{children}</p>;
+    return <p className={'flex flex-wrap gap-x-8 gap-y-2.5 text-[1.0625rem] lg:text-[1.3125rem] ' + (align === 'center' ? 'justify-center' : 'justify-start')}>{children}</p>;
 }
 const Go = ({ href, children }: { href: string; children: ReactNode }) =>
     <a className={LINK} href={href}>{children}<span aria-hidden="true"> ›</span></a>;
@@ -97,9 +101,10 @@ const Go = ({ href, children }: { href: string; children: ReactNode }) =>
 // A Simple Icons logo, or a line icon where no logo exists, drawn at one size in the current text color.
 type Icon = SimpleIcon | LucideIcon | 'linkedin';
 function Logo({ icon, size = 40 }: { icon: Icon; size?: number }) {
-    if (icon !== 'linkedin' && !('path' in icon)) { const I = icon; return <I width={size} height={size} strokeWidth={1.5} aria-hidden="true" />; }
-    if (icon === 'linkedin') return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" /><text x="12" y="16.6" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" fontFamily="Inter, sans-serif">in</text></svg>;
-    return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} fill="currentColor" /></svg>;
+    const box = { width: `${size / 16}rem`, height: `${size / 16}rem` };
+    if (icon !== 'linkedin' && !('path' in icon)) { const I = icon; return <I width={size} height={size} style={box} strokeWidth={1.5} aria-hidden="true" />; }
+    if (icon === 'linkedin') return <svg width={size} height={size} style={box} viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" /><text x="12" y="16.6" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" fontFamily="Inter, sans-serif">in</text></svg>;
+    return <svg width={size} height={size} style={box} viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} fill="currentColor" /></svg>;
 }
 
 /* ---------- Nav ---------- */
@@ -110,22 +115,22 @@ function Nav() {
     const [open, setOpen] = useState(false);
     return <header className="vt-nav fixed inset-x-0 top-0 z-50 h-nav bg-ink/80 backdrop-blur-[18px] backdrop-saturate-[1.8]">
         <div className={CONTAINER + ' flex h-full items-center justify-between'}>
-            <a className="flex items-center gap-2.5 text-[14px] font-medium tracking-[-0.01em] text-fg hover:no-underline" href="/">
-                <img className="size-[26px] rounded-icon object-cover" src="/assets/pfp-square.jpg" width={512} height={512} alt="" />
+            <a className="flex items-center gap-2.5 text-[0.875rem] font-medium tracking-[-0.01em] text-fg hover:no-underline" href="/">
+                <img className="size-[1.625rem] rounded-icon object-cover" src="/assets/pfp-square.jpg" width={512} height={512} alt="" />
                 <span>Josh Wright</span>
             </a>
             <nav aria-label="Main" className="hidden gap-9 md:flex">
                 {NAV.map(([t, h]) => <a key={t} className="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href={to(h)}>{t}</a>)}
             </nav>
-            <button type="button" className="-mr-3 grid size-11 place-content-center gap-[6px] md:hidden" aria-expanded={open} aria-controls="menu"
+            <button type="button" className="-mr-3 grid size-11 place-content-center gap-[0.375rem] md:hidden" aria-expanded={open} aria-controls="menu"
                 aria-label={open ? 'Close menu' : 'Menu'} onClick={() => setOpen(o => !o)}>
-                <span className={'block h-px w-[17px] bg-fg transition-transform duration-300 ' + (open ? 'translate-y-[3.5px] rotate-45' : '')} />
-                <span className={'block h-px w-[17px] bg-fg transition-transform duration-300 ' + (open ? '-translate-y-[3.5px] -rotate-45' : '')} />
+                <span className={'block h-px w-[1.0625rem] bg-fg transition-transform duration-300 ' + (open ? 'translate-y-[0.2188rem] rotate-45' : '')} />
+                <span className={'block h-px w-[1.0625rem] bg-fg transition-transform duration-300 ' + (open ? '-translate-y-[0.2188rem] -rotate-45' : '')} />
             </button>
         </div>
         <nav id="menu" aria-label="Main, small screens" inert={!open}
             className={'fixed inset-x-0 top-nav grid bg-ink/97 px-11 pt-3 pb-8 transition duration-200 md:hidden ' + (open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0')}>
-            {NAV.map(([t, h]) => <a key={t} className="py-2 text-[24px] font-semibold text-fg" href={to(h)} onClick={() => setOpen(false)}>{t}</a>)}
+            {NAV.map(([t, h]) => <a key={t} className="py-2 text-[1.5rem] font-semibold text-fg" href={to(h)} onClick={() => setOpen(false)}>{t}</a>)}
         </nav>
     </header>;
 }
@@ -155,9 +160,9 @@ function Hero() {
 // to read about". One short paragraph from script.js `about`, neutral third person; sources in COPY-AUDIT.md.
 function About() {
     return <section id="about" className={CONTAINER + ' ' + SECTION + ' grid content-center text-center md:min-h-[80svh]'} aria-labelledby="about-title">
-        <div className="mx-auto grid max-w-[680px] gap-6" data-reveal>
+        <div className="mx-auto grid max-w-[42.5rem] gap-6" data-reveal>
             <h2 id="about-title" className={HEADLINE}>About.</h2>
-            <p className="text-[19px]/[1.5] text-soft md:text-[21px]/[1.5]">{c.about}</p>
+            <p className="text-[1.1875rem]/[1.5] text-soft md:text-[1.3125rem]/[1.5]">{c.about}</p>
         </div>
     </section>;
 }
@@ -165,19 +170,19 @@ function About() {
 /* ---------- Project modules ---------- */
 function Stats({ list }: { list: Stat[] }) {
     const cols = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'][list.length];
-    return <div className={'mx-auto grid w-full max-w-[960px] gap-4 text-center md:gap-10 ' + cols}>
-        {list.map(s => <p key={s.value + s.label} className="grid content-start gap-1"><strong className="text-stat">{s.value}</strong><span className="text-[13px]/[1.35] text-grey md:text-[17px]">{title(s.label)}</span></p>)}
+    return <div className={'mx-auto grid w-full max-w-[60rem] gap-4 text-center md:gap-10 ' + cols}>
+        {list.map(s => <p key={s.value + s.label} className="grid content-start gap-1"><strong className="text-stat">{s.value}</strong><span className="text-[0.8125rem]/[1.35] text-grey md:text-[1.0625rem]">{title(s.label)}</span></p>)}
     </div>;
 }
 
 // One module per featured project: title, one line, links, the video, then its numbers or a note.
 // On landscape screens the whole module fits one screen under the nav; every module video is the same size (styles.css).
 export function Module({ p }: { p: Project }) {
-    return <section className={CONTAINER + ' mt-[clamp(48px,10vh,120px)]'} id={p.slug} aria-labelledby={p.slug + '-title'}>
+    return <section className={CONTAINER + ' mt-[clamp(3rem,10vh,7.5rem)]'} id={p.slug} aria-labelledby={p.slug + '-title'}>
         <div className="module-in" data-reveal>
-            <header className="mx-auto grid max-w-[980px] gap-2.5 text-center">
+            <header className="mx-auto grid max-w-[61.25rem] gap-2.5 text-center">
                 <h2 id={p.slug + '-title'} className={HEADLINE}><span data-src-title={p.slug}>{p.title}</span></h2>
-                <p className={SUBHEAD + ' mx-auto max-w-[760px]'}>{p.summary}</p>
+                <p className={SUBHEAD + ' mx-auto max-w-[47.5rem]'}>{p.summary}</p>
                 <div className="mt-1"><Links>
                     <Go href={path(p)}>Learn More</Go>
                     {p.link && <Go href={p.link}>{linkLabel(p)}</Go>}
@@ -202,17 +207,17 @@ function Card({ p }: { p: Project }) {
         <span className="grid gap-1.5 px-6 pt-5 pb-6">
             <span className="text-label/[1.4] font-semibold text-grey">{title(p.category)}</span>
             <span className="line-clamp-2 min-h-[2lh] text-tile"><span data-src-title={p.slug}>{p.title}</span></span>
-            <span className="line-clamp-2 min-h-[2lh] text-[15px]/[1.4] text-soft">{p.summary}</span>
-            <span className="mt-2 flex h-[34px] items-baseline gap-2 overflow-hidden">{s && <>
-                <strong className="text-[28px]/[34px] font-semibold tracking-[-0.01em]">{s.value}</strong>
-                <span className="truncate text-[14px] text-grey">{title(s.label)}</span></>}</span>
+            <span className="line-clamp-2 min-h-[2lh] text-[0.9375rem]/[1.4] text-soft">{p.summary}</span>
+            <span className="mt-2 flex h-[2.125rem] items-baseline gap-2 overflow-hidden">{s && <>
+                <strong className="text-[1.75rem]/[2.125rem] font-semibold tracking-[-0.01em]">{s.value}</strong>
+                <span className="truncate text-[0.875rem] text-grey">{title(s.label)}</span></>}</span>
         </span>
     </a>;
 }
 function More() {
     return <section className={CONTAINER + ' ' + SECTION} id="more" aria-labelledby="more-title">
         <h2 id="more-title" className="text-shelf" data-reveal>More Projects.</h2>
-        <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
+        <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(17.5rem,1fr))] gap-5">
             {rest.map(p => <li key={p.slug} data-reveal><Card p={p} /></li>)}
         </ul>
     </section>;
@@ -220,8 +225,8 @@ function More() {
 
 /* ---------- Skills: a logo wall ---------- */
 const ICONS: Record<string, Icon> = {
-    'PyTorch': siPytorch, 'Computer vision': ScanEye, 'LLM evaluation': ListChecks, 'Reinforcement learning': Repeat2, 'Forecasting': ChartSpline,
-    'Python': siPython, 'CUDA': siNvidia, 'C++': siCplusplus, 'Go': siGo, 'MCP': siModelcontextprotocol, 'Docker': siDocker,
+    'PyTorch': siPytorch, 'Computer vision': PersonStanding, 'LLM evaluation': ListChecks, 'Reinforcement learning': Repeat2, 'Forecasting': ChartSpline,
+    'Python': siPython, 'CUDA': Cpu, 'C++': siCplusplus, 'Go': siGo, 'MCP': siModelcontextprotocol, 'Docker': siDocker,
     'Azure': Cloud, 'Google Cloud': siGooglecloud,
     'Unity': siUnity, 'Godot': siGodotengine, 'C#': Hash, 'Maya': siAutodeskmaya, 'Blender': siBlender, 'Unreal Engine': siUnrealengine
 };
@@ -239,10 +244,10 @@ function Skill({ name }: { name: string }) {
         <button type="button" className="grid w-full justify-items-center gap-2.5 rounded-media py-3 text-fg/55 transition-colors duration-200 hover:text-fg focus-visible:text-fg"
             aria-describedby={used.length ? id : undefined}>
             <Logo icon={ICONS[name]} />
-            <span className="text-[13px] text-grey">{title(name)}</span>
+            <span className="text-[0.8125rem] text-grey">{title(name)}</span>
         </button>
         {used.length > 0 && <span id={id} role="tooltip"
-            className="invisible absolute inset-x-0 top-full z-10 mx-auto w-fit max-w-full rounded-media bg-panel px-3 py-1.5 text-[12px] text-soft md:inset-x-auto md:left-1/2 md:max-w-none md:-translate-x-1/2 md:whitespace-nowrap opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            className="invisible absolute inset-x-0 top-full z-10 mx-auto w-fit max-w-full rounded-media bg-panel px-3 py-1.5 text-[0.75rem] text-soft md:inset-x-auto md:left-1/2 md:max-w-none md:-translate-x-1/2 md:whitespace-nowrap opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
             Used in {used.map((p, i) => <span key={p.slug}>{i > 0 && ', '}<a className="text-fg hover:text-sky" href={p.featured ? `/#${p.slug}` : path(p)}>{short(p)}</a></span>)}
         </span>}
     </li>;
@@ -254,10 +259,10 @@ export function Skills() {
             <h2 id="skills-title" className={HEADLINE}>Skills.</h2>
             <p className={SUBHEAD + ' mt-3'}>Tools and Methods Across the Projects.</p>
         </div>
-        <div className="mx-auto mt-14 grid max-w-[1000px] gap-12">{stack.map(s =>
+        <div className="mx-auto mt-14 grid max-w-[62.5rem] gap-12">{stack.map(s =>
             <div key={s.title} data-reveal>
                 <h3 className="text-label font-semibold text-grey">{title(s.title)}</h3>
-                <ul className="relative mt-4 grid grid-cols-3 gap-x-2 gap-y-4 min-[480px]:grid-cols-4 md:flex md:flex-wrap md:justify-center md:gap-x-6 md:[&>li]:w-[104px]">
+                <ul className="relative mt-4 grid grid-cols-3 gap-x-2 gap-y-4 min-[480px]:grid-cols-4 md:flex md:flex-wrap md:justify-center md:gap-x-6 md:[&>li]:w-[6.5rem]">
                     {s.tools.map(t => <Skill key={t} name={t} />)}
                 </ul>
             </div>)}
@@ -278,20 +283,20 @@ function Contact() {
             <h2 id="contact-title" className={HEADLINE}>Say Hello.</h2>
             <a className="group mx-auto mt-12 flex w-fit items-center gap-4 rounded-media bg-panel px-7 py-5 text-fg hover:no-underline" href={link('YouTube')}>
                 <span className="text-[#ff3b30]"><Logo icon={siYoutube} size={44} /></span>
-                <span className="text-left"><span className="block text-label text-grey">YouTube</span><span className="text-[21px] font-semibold group-hover:text-sky">Watch on YouTube<span aria-hidden="true"> ›</span></span></span>
+                <span className="text-left"><span className="block text-label text-grey">YouTube</span><span className="text-[1.3125rem] font-semibold group-hover:text-sky">Watch on YouTube<span aria-hidden="true"> ›</span></span></span>
             </a>
         </div>
-        <ul className="mx-auto mt-10 grid max-w-[640px] grid-cols-3 gap-y-6 min-[480px]:grid-cols-5" data-reveal>
+        <ul className="mx-auto mt-10 grid max-w-[40rem] grid-cols-3 gap-y-6 min-[480px]:grid-cols-5" data-reveal>
             {socials.map(([name, icon, url]) => url && <li key={name}>
                 <a className="grid justify-items-center gap-2 text-fg/60 transition-colors duration-200 hover:text-fg hover:no-underline" href={url}>
-                    {icon === 'mail' ? <Mail width={32} height={32} strokeWidth={1.5} aria-hidden="true" /> : <Logo icon={icon} size={32} />}
-                    <span className="text-[13px] text-grey">{title(name)}</span>
+                    {icon === 'mail' ? <Mail width={32} height={32} style={{ width: '2rem', height: '2rem' }} strokeWidth={1.5} aria-hidden="true" /> : <Logo icon={icon} size={32} />}
+                    <span className="text-[0.8125rem] text-grey">{title(name)}</span>
                 </a>
             </li>)}
         </ul>
-        <p className="mt-10 text-[17px]" data-reveal>
+        <p className="mt-10 text-[1.0625rem]" data-reveal>
             <a className={LINK} href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <button type="button" onClick={copy} className="ml-4 text-[15px] text-grey hover:text-fg" aria-live="polite">{copied ? 'Copied' : 'Copy Address'}</button>
+            <button type="button" onClick={copy} className="ml-4 text-[0.9375rem] text-grey hover:text-fg" aria-live="polite">{copied ? 'Copied' : 'Copy Address'}</button>
         </p>
     </section>;
 }
@@ -326,19 +331,19 @@ function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: 
             <Fade className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href="/" onClick={e => { e.preventDefault(); close(); }}>‹ All Projects</a></Fade>
             <section className={CONTAINER}>
                 <div className="module-in">
-                    <header className="mx-auto grid max-w-[980px] gap-2.5 text-center">
+                    <header className="mx-auto grid max-w-[61.25rem] gap-2.5 text-center">
                         <h1 id="detail-title" className={HEADLINE}><span ref={refs.title} className="inline-block">{p.title}</span></h1>
-                        <Fade><p className={SUBHEAD + ' mx-auto max-w-[760px]'}>{p.summary}</p></Fade>
+                        <Fade><p className={SUBHEAD + ' mx-auto max-w-[47.5rem]'}>{p.summary}</p></Fade>
                         {p.link && <Fade className="mt-1"><Links><Go href={p.link}>{linkLabel(p)}</Go></Links></Fade>}
                     </header>
                     <figure ref={refs.media} data-size="detail" className="module-frame relative overflow-hidden rounded-media bg-panel"><Clip p={p} /></figure>
                     {p.stats && p.stats.length > 0 && <Fade><Stats list={p.stats} /></Fade>}
-                    {p.note && <Fade><p className="mx-auto max-w-[680px] text-center text-[13px]/[1.4] text-grey md:text-sm/[1.43]">{p.note}</p></Fade>}
+                    {p.note && <Fade><p className="mx-auto max-w-[42.5rem] text-center text-[0.8125rem]/[1.4] text-grey md:text-sm/[1.43]">{p.note}</p></Fade>}
                 </div>
             </section>
-            <Fade className={CONTAINER + ' mt-16 grid max-w-[728px]! gap-5 text-[19px]/[1.42]'}>
+            <Fade className={CONTAINER + ' mt-16 grid max-w-[45.5rem]! gap-5 text-[1.1875rem]/[1.42]'}>
                 <p>{p.desc}</p>
-                <p className="text-[15px] text-grey">{p.expertise.join(' · ')}</p>
+                <p className="text-[0.9375rem] text-grey">{p.expertise.join(' · ')}</p>
             </Fade>
             <Fade className={CONTAINER + ' pt-24 pb-24'}><Links><Go href={path(next)}>Next Project, {next.title}</Go></Links></Fade>
             <Fade><Footer /></Fade>
