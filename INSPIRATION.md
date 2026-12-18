@@ -70,6 +70,33 @@ Start with the [ASML NXE cutaway](https://www.asml.com/en/products/euv-lithograp
 - [Bartosz Ciechanowski · Cameras and Lenses](https://ciechanow.ski/cameras-and-lenses/) — Couple a ray diagram to its resulting image so the reader sees the project resolve exactly where the beam lands.
 - [Awwwards · EMO® — Altar II](https://www.awwwards.com/sites/emo-r-altar-ii) — Frame the hardware in a generous dark field with a small corner title and a single bright action, leaving the object unobstructed.
 
+## 7. Hardware drawn on the board
+
+Each kind of hardware is one drawer in `assets/hardware.js`, drawn in ink on the page canvas and animated. A project picks its own with `"hardware"` in `data/projects.json`; the rest take the next one in the cycle.
+
+| Drawer | Where it sits | What moves | Sources |
+| --- | --- | --- | --- |
+| `euv` | under the hero | tin droplets fall, the plasma flashes on the clock, light rides the Mo/Si mirrors, the wafer's film color shifts as you scroll | section 1 and section 3 above |
+| `cpu` | above About | one ALU row lights per clock, packets run the ring bus, the crystal's square wave | [Locuza, Alder Lake](https://locuza.substack.com/p/die-walkthrough-alder-lake-sp-and), [Visual6502](http://www.visual6502.org/images/6502/index.html) |
+| `cmos` | above UNOMi | a rolling readout line sweeps the Bayer pixel array, column ADCs underneath | [Wikipedia, Bayer filter](https://en.wikipedia.org/wiki/Bayer_filter), [Wikipedia, Active-pixel sensor](https://en.wikipedia.org/wiki/Active-pixel_sensor) |
+| `gpu` | above UNOMi and Games | warps light up across the streaming multiprocessors in waves | [NVIDIA, Hopper architecture in depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) |
+| `tpu` | above nanoTSFM and Games | a diagonal wavefront crosses the multiply-accumulate grid | [Google Cloud, first TPU in depth](https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu), [Wikipedia, Systolic array](https://en.wikipedia.org/wiki/Systolic_array) |
+| `hbm` | above nanoTSFM and Skills | data climbs the through-silicon vias of a stacked die | [Wikipedia, High Bandwidth Memory](https://en.wikipedia.org/wiki/High_Bandwidth_Memory), [Wikipedia, Through-silicon via](https://en.wikipedia.org/wiki/Through-silicon_via) |
+| `dram` | above Skills | the charge in each row fades until the refresh line comes back round; 6T SRAM cells flip at the side | [Wikipedia, Memory refresh](https://en.wikipedia.org/wiki/Memory_refresh), [Wikipedia, SRAM](https://en.wikipedia.org/wiki/Static_random-access_memory) |
+| `scheduler` | above FIREFIGHTER | jobs queue and run on the GPU, CPU and RAM dies, and pause when the person is active | the project's own description |
+| `pcb` | above FIREFIGHTER and Slush Rush | MOSFETs switch on the clock, the fan spins behind the heatsink fins | [Wikipedia, Voltage regulator module](https://en.wikipedia.org/wiki/Voltage_regulator_module) |
+| `fpga` | above Battlecode | a new route lights across the logic blocks and switch boxes, then fades | [Wikipedia, FPGA](https://en.wikipedia.org/wiki/Field-programmable_gate_array) |
+| `photonics` | above 127.0.0.1 and Contact | light circulates in ring resonators beside four colored waveguides, a grating coupler at the end | [Wikipedia, Optical ring resonator](https://en.wikipedia.org/wiki/Optical_ring_resonator), [Wikipedia, Silicon photonics](https://en.wikipedia.org/wiki/Silicon_photonics), [IBM Research, co-packaged optics](https://research.ibm.com/blog/co-packaged-optics-to-supercharge-generative-ai-computing) |
+| `quantum` | above AtOMoC SHeLiS | transmon crosses glow, a microwave pulse runs the feedline under the meander resonators | [Wikipedia, Transmon](https://en.wikipedia.org/wiki/Transmon) |
+| `tube` | above Trust No One | filaments flicker inside glass triodes | [Wikipedia, Triode](https://en.wikipedia.org/wiki/Triode) |
+| `core` | above Gob Spin | the X and Y lines select one ring and it flips | [Wikipedia, Magnetic-core memory](https://en.wikipedia.org/wiki/Magnetic-core_memory), [Computer History Museum, core memory](https://www.computerhistory.org/revolution/memory-storage/8/253) |
+| `actuator` | above About and the reel | the rotor turns, the gears mesh, the encoder disk spins and its square wave scrolls | [Wikipedia, Brushless DC motor](https://en.wikipedia.org/wiki/Brushless_DC_electric_motor), [Wikipedia, Rotary encoder](https://en.wikipedia.org/wiki/Rotary_encoder) |
+| `io` | above Game Dev Club Club and Contact | gold edge fingers, a transceiver, light pulses leaving on four fibers | [Wikipedia, SFP transceiver](https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable) |
+
+**Light that refracts.** The beam leaves a prism at the lighthouse photo and splits into a spectrum. At every mirror it fans into colors with caustic sparkles where they land, and every crossing has a lens after which the colors separate and meet again at the next mirror. Sources: [Wikipedia, Dispersive prism](https://en.wikipedia.org/wiki/Dispersive_prism), [Wikipedia, Caustic (optics)](https://en.wikipedia.org/wiki/Caustic_(optics)), [Ciechanowski, Cameras and Lenses](https://ciechanow.ski/cameras-and-lenses/).
+
+**Metal layers.** Two tiles drawn once at load, standard-cell rows underneath and routing with vias above, move at different speeds as you scroll. They are densest in the margins and quiet under the text. Sources: [Visual6502](http://www.visual6502.org/images/6502/index.html), [Ken Shirriff, 8086 die](https://www.righto.com/2020/06/a-look-at-die-of-8086-processor.html).
+
 ## Top 10
 
 1. [**ASML · EUV lithography systems**](https://www.asml.com/en/products/euv-lithography-systems) — The front cutaway gives the entire descent a believable spatial arrangement.

@@ -17,7 +17,7 @@ Every quote from today, newest first, with what it asks for. Both agents check e
 - [ ] "this is closer to what I want with the silicon it just isnt extensive enough should refract light and include multiple references to different types of hardware"
   - [x] Light refracts: prism at the photo, a spectrum at every mirror, lenses with color fringes, caustic sparkles.
   - [x] Hardware drawn in ink and animated: EUV optics and a wafer, CPU, CMOS sensor, GPU, TPU systolic array, HBM with TSVs, DRAM and SRAM, FPGA, photonics rings, transmon qubits, PCB power stage with a fan, vacuum tubes, core memory, robot actuator with encoder, the FIREFIGHTER scheduler, I/O with fiber.
-  - [ ] Hardware sources in INSPIRATION.md.
+  - [x] Hardware sources in INSPIRATION.md, section 7.
 - [x] "I wanted to go with the wires and silicon"
 - [x] "mirrors light euv as well do deep research on finding inspirations"
 - [x] "I want the website to look like the inside of a computer has been revealed with moving inner workings and light switches etc transistors memory silicon etc vibes"
@@ -33,5 +33,5 @@ Every quote from today, newest first, with what it asks for. Both agents check e
 - [x] Hero name white on the white lighthouse: the name now sits on the dark ground beside the photo.
 - [x] Nav showed initials: it shows the photo and full name.
 - [x] /commissions/ uses the new nav and styles.
-- [ ] 2px sideways overflow at 320, 390 and 768.
-- [ ] 60fps on desktop.
+- [x] 2px sideways overflow at 320, 390 and 768: the rotated mirrors and curve dividers are clipped at the block edge; scrollWidth now equals the viewport at all three.
+- [ ] 60fps on desktop: headless Chromium measures 60 at 1440 and 390 after milestone 2. The canvas draws only what is on screen, the metal layers move by transform, and DPR is capped at 1.25. Needs GPT's software-Chromium check.
