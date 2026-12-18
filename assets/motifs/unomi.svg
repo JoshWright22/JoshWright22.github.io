@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" data-refs="Moebius, Shirow, Richard Williams, Otomo">
+  <!-- UNOMi: markerless motion capture. A jointed performer tracked inside a camera frame,
+       with an onion-skin trail of the last pose and annotated tracking tags. -->
+  <defs>
+    <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="ph" d="M0 0V5"/></pattern>
+    <pattern id="s" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="pd" cx="2.5" cy="2.5" r=".55"/></pattern>
+    <clipPath id="sun"><circle cx="240" cy="158" r="104"/></clipPath>
+  </defs>
+  <g class="mo-body">
+    <!-- sky and sun -->
+    <path class="k w" d="M0 12H480M0 22H480M0 34H480M0 50H480"/>
+    <g data-a="drift" style="--t:22s;--x:8px">
+      <circle class="c" cx="240" cy="158" r="104"/>
+      <g clip-path="url(#sun)"><path class="k w" d="M120 186H360M120 198H360M120 208H360M120 217H360M120 225H360M120 232H360"/></g>
+    </g>
+    <!-- far mesas -->
+    <path class="d" d="M0 236V212H22L30 202H74L84 212H100V236Z"/>
+    <path class="k w" d="M6 220H94M4 228H98"/>
+    <path class="d" d="M386 236V220L398 210H446L456 198H480V236Z"/>
+    <path class="k w" d="M392 222H480M388 230H480"/>
+    <!-- ground -->
+    <path class="c" d="M0 300V242C60 234 110 250 170 242S300 232 360 244 440 236 480 240V300Z"/>
+    <path class="hat" fill="url(#h)" d="M0 300V262C80 256 140 270 220 262S380 254 480 264V300Z"/>
+    <path class="k" d="M0 236H480"/>
+    <ellipse class="kh" fill="url(#h)" cx="242" cy="240" rx="60" ry="6"/>
+
+    <!-- camera frame -->
+    <path class="k bold" d="M124 44V22H146M334 22H356V44M124 228V250H146M334 250H356V228"/>
+    <circle class="g" cx="346" cy="32" r="3" data-a="blink" style="--t:3s"/>
+
+    <!-- cables from above -->
+    <path class="k" d="M228 0C226 22 234 34 236 54M252 0C256 22 248 36 246 54M196 0C188 40 214 64 220 98"/>
+    <path class="k w" d="M222 16H232M250 18H260M190 30H200"/>
+
+    <!-- onion skin: the previous pose -->
+    <g data-a="pulse" style="--t:2.4s">
+      <path class="k dash w" d="M264 100L288 110L306 98M252 160L262 198L276 232"/>
+      <circle class="k w" cx="288" cy="110" r="4"/><circle class="k w" cx="306" cy="98" r="3"/>
+    </g>
+
+    <!-- the performer -->
+    <g data-a="bob" style="--t:3.2s;--y:-3px">
+      <!-- back limbs -->
+      <path class="t" stroke-width="12" d="M216 100L202 130L196 160"/>
+      <path class="tb" stroke-width="7" d="M216 100L202 130L196 160"/>
+      <path class="t" stroke-width="13" d="M252 160L268 196L286 232"/>
+      <path class="tb" stroke-width="8" d="M252 160L268 196L286 232"/>
+      <!-- torso -->
+      <path class="a" d="M214 96H266L262 134L252 156H228L218 134Z"/>
+      <path class="k w" d="M240 98V152M222 118H258M226 138H254"/>
+      <circle class="g" cx="250" cy="108" r="3"/>
+      <path class="p" d="M226 152H254L257 167H223Z"/>
+      <!-- front limbs: the reaching arm swings a little -->
+      <g data-a="flex" style="--o:264px 100px;--r:-6deg;--t:3.2s">
+        <path class="t" stroke-width="12" d="M264 100L290 80L312 58"/>
+        <path class="tb" stroke-width="7" d="M264 100L290 80L312 58"/>
+        <circle class="p" cx="290" cy="80" r="5"/><circle class="cf" cx="290" cy="80" r="1.4"/>
+        <circle class="p" cx="312" cy="58" r="4"/>
+        <rect class="k w" x="282" y="72" width="16" height="16"/>
+        <rect class="k w" x="305" y="51" width="14" height="14"/>
+      </g>
+      <path class="t" stroke-width="13" d="M228 160L214 198L202 234"/>
+      <path class="tb" stroke-width="8" d="M228 160L214 198L202 234"/>
+      <!-- feet -->
+      <path class="kf" d="M192 232H212L214 239H190Z"/>
+      <path class="kf" d="M278 230H296L298 237H276Z"/>
+      <!-- head: helmet and visor -->
+      <path class="p" d="M240 86V96"/>
+      <path class="p" d="M226 66C226 50 254 50 254 66V80C254 89 226 89 226 80Z"/>
+      <path class="kf" d="M224 67H256V77H224Z"/>
+      <rect class="g" x="229" y="70" width="6" height="3" data-a="blink" style="--t:4s;--dl:.6s"/>
+      <rect class="g" x="239" y="70" width="12" height="3"/>
+      <!-- joints -->
+      <g>
+        <circle class="p" cx="216" cy="100" r="5"/><circle class="p" cx="264" cy="100" r="5"/>
+        <circle class="p" cx="202" cy="130" r="5"/><circle class="p" cx="196" cy="160" r="4"/>
+        <circle class="p" cx="228" cy="160" r="5"/><circle class="p" cx="252" cy="160" r="5"/>
+        <circle class="p" cx="214" cy="198" r="5"/><circle class="p" cx="268" cy="196" r="5"/>
+        <circle class="cf" cx="214" cy="198" r="1.4"/><circle class="cf" cx="268" cy="196" r="1.4"/>
+      </g>
+      <rect class="k w" x="206" y="190" width="16" height="16"/>
+    </g>
+
+    <!-- tracking callouts -->
+    <path class="k dash w" d="M298 80L362 64M206 198L148 214M196 160L150 150"/>
+    <g data-a="pulse" style="--t:3s;--dl:.4s">
+      <rect class="p" x="362" y="56" width="40" height="16"/><path class="k w" d="M367 62H385M367 67H395"/>
+      <rect class="p" x="108" y="206" width="40" height="16"/><path class="k w" d="M113 212H133M113 217H141"/>
+      <rect class="p" x="110" y="142" width="40" height="16"/><path class="k w" d="M115 148H139M115 153H129"/>
+    </g>
+  </g>
+</svg>
