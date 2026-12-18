@@ -12,7 +12,7 @@ const SITE = 'https://joshwright22.github.io';
 const EMAIL = 'joshwright0322@gmail.com';
 const resume = '/assets/Josh_Wright_Resume.pdf';
 const today = new Date().toISOString().slice(0, 10);
-const V = 30; // cache version for css and js
+const V = 32; // cache version for css and js
 const write = (file, text) => {
     const path = join(ROOT, file);
     mkdirSync(dirname(path), { recursive: true });
@@ -46,9 +46,20 @@ const profile = {
 /* ---------- Shared pieces ---------- */
 
 const nav = `<header class="top" id="nav">
-    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
-    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="${resume}">Resume</a></nav>
+    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
 </header>`;
+
+// The hardware drawn between blocks. Each name is a drawer in assets/hardware.js; a project can pick its own
+// with "hardware" in data/projects.json, otherwise it takes the next one in this cycle.
+const HW_CYCLE = [['gpu'], ['fpga'], ['tube'], ['photonics'], ['quantum'], ['core'], ['pcb'], ['actuator']];
+const HW_NAMES = { euv: 'EUV optics and a wafer', cpu: 'a CPU die', cmos: 'a camera sensor', gpu: 'GPU cores', tpu: 'a systolic array', hbm: 'an HBM stack', dram: 'DRAM cells',
+    fpga: 'FPGA fabric', photonics: 'photonic ring resonators', quantum: 'superconducting qubits', pcb: 'a power stage and a fan', tube: 'vacuum tubes',
+    core: 'core memory', actuator: 'a robot actuator and encoder', scheduler: 'jobs moving between a GPU and a CPU', io: 'an optical transceiver' };
+const hwLabel = hw => 'Drawing of ' + hw.map(h => HW_NAMES[h] || h).join(' and ');
+const strip = (hw, label) => `<div class="strip" data-hw="${hw.join(' ')}" role="img" aria-label="${esc(label)}"></div>`;
+// Motif drawings exist for some projects only; the rest use the shared fallback, so nothing 404s.
+const motifName = slug => existsSync(join(ROOT, 'assets/motifs', slug + '.svg')) ? slug : 'fallback';
 
 // A die-shot annotation: a block name, its code and a row of switches the clock flips.
 const dieLabel = (name, code) => `<div class="die-label" aria-hidden="true"><span class="die-code">${esc(code)}</span><span class="die-name">${esc(name)}</span><span class="fets">${'<i class="fet"></i>'.repeat(8)}</span></div>`;
@@ -56,7 +67,8 @@ const mirrors = `<i class="mirror mirror--r" aria-hidden="true"></i><i class="mi
 
 // The contact block is the die's ring of I/O pads, each one bonded to a link.
 const pads = [{ text: EMAIL, url: 'mailto:' + EMAIL, big: true }, { text: 'Resume', url: resume }, ...content.links, { text: 'Profile', url: '/profile/' }, { text: 'Commissions', url: '/commissions/' }];
-const footer = `<footer id="contact" class="block block--io" data-block>
+const footer = `${strip(['io', 'photonics'], hwLabel(['io', 'photonics']))}
+<footer id="contact" class="block block--io" data-block>
     ${mirrors}
     <div class="wrap">
         ${dieLabel('I/O pads', 'IO.00')}
@@ -96,6 +108,8 @@ function page(path, title, description, body, data = profile) {
     <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
     <script src="/curves.js?v=${V}" defer></script>
     <script src="/assets/motifs/motifs.js?v=${V}" defer></script>
+    <script src="/assets/lightbox.js?v=${V}" defer></script>
+    <script src="/assets/hardware.js?v=${V}" defer></script>
     <script src="/assets/die.js?v=${V}" defer></script>
     <script type="module" src="/assets/motifs/motif3d.js?v=${V}"></script>
     <script type="application/ld+json">${json}</script>
@@ -120,7 +134,7 @@ function forecast(f) {
     const y = v => (B - (B - T) * (v - lo) / (hi - lo)).toFixed(1);
     const pts = (vals, start) => vals.map((v, i) => `${x(start + i)},${y(v)}`).join(' ');
     const band = (low, high) => `${pts(high, 48)} ${low.map((v, i) => `${x(48 + low.length - 1 - i)},${y(low[low.length - 1 - i])}`).join(' ')}`;
-    return `<figure class="plot"><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 ${W} ${H}">
+    return `<div class="frame plot"><svg preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 ${W} ${H}">
         <path class="plot-grid" d="M${L} 60H${R}M${L} 120H${R}M${L} 180H${R}"/>
         <polygon class="plot-wide" points="${band(f.q10, f.q90)}"/>
         <polygon class="plot-mid" points="${band(f.q30, f.q70)}"/>
@@ -128,18 +142,20 @@ function forecast(f) {
         <polyline class="plot-actual" points="${pts([...f.history.slice(-48), ...f.actual], 0)}"/>
         <path class="plot-now" d="M${x(47.5)} 14V${B + 6}"/>
         <text class="plot-text" x="${L}" y="${H - 14}">PREVIOUS 48 HOURS</text><text class="plot-text" x="${+x(48) + 10}" y="${H - 14}">FORECAST</text>
-    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from my earlier five-model version, and the shaded bands are its range.</figcaption></figure>`;
+    </svg></div>`;
 }
 
-function media(p) {
-    if (p.forecast) return `<div class="visual">${forecast(p.forecast)}</div>`;
-    if (!p.img) return `<div class="visual visual--drawing"><div class="illustration" data-motif="${p.slug}" data-mode="full"${p.model ? ` data-model="${p.model}"` : ''}></div></div>`;
+// One media system for every project: a 16:9 frame at the same width, a caption line under it.
+function media(p, code) {
+    const cap = text => `<figcaption class="media-cap"><span class="die-code">FIG. ${esc(code)}</span>${text ? ` ${esc(text)}` : ''}</figcaption>`;
+    if (p.forecast) return `<figure class="visual">${forecast(p.forecast)}${cap('Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from my earlier five-model version, and the shaded bands are its range.')}</figure>`;
+    if (!p.img) return `<figure class="visual"><div class="frame"><div class="illustration" data-motif="${motifName(p.slug)}" data-mode="full"${p.model ? ` data-model="${p.model}"` : ''}></div></div>${cap(p.title)}</figure>`;
     const src = p.img;
     const poster = src.replace('.webm', '-poster.jpg');
     const mp4 = src.replace('.webm', '.mp4');
-    return `<div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video${p.fit === 'contain' ? ' is-contained' : ''}" poster="${poster}" aria-label="${esc(p.title)} clip">
+    return `<figure class="visual"><div class="frame project-media"><video muted loop playsinline preload="none" class="project-video${p.fit === 'contain' ? ' is-contained' : ''}" poster="${poster}" aria-label="${esc(p.title)} clip">
         <source src="${src}" type="video/webm">${existsSync(join(ROOT, mp4.slice(1))) ? `<source src="${mp4}" type="video/mp4">` : ''}
-    </video></div></div>`;
+    </video></div>${cap(p.title)}</figure>`;
 }
 
 function projectLinks(p) {
@@ -150,12 +166,14 @@ function projectLinks(p) {
 // Layouts cycle so no two blocks in a row look alike; a project can pick its own with "layout".
 const LAYOUTS = ['split', 'annotated', 'strip', 'bleed'];
 
-function block(p, index, unit, tag = 'h3') {
+function block(p, index, unit, tag = 'h3', withStrip = true) {
     const layout = p.layout || LAYOUTS[(index + 1) % LAYOUTS.length];
+    const hw = p.hardware || HW_CYCLE[index % HW_CYCLE.length];
     const code = `${unit}.${pad(index + 1)}`;
     const metric = p.metric ? `<p class="callout callout--metric"><span class="callout-value">${esc(p.metric.value)}</span><span class="callout-label">${esc(p.metric.label)}</span></p>` : '';
     const notes = layout === 'annotated' ? `<ul class="notes">${p.expertise.slice(0, 4).map((s, i) => `<li class="note note--${i}">${esc(s)}</li>`).join('')}</ul>` : '';
-    return `<article class="block edition${index === 0 && unit === 'ALU' ? ' block--lead' : ''}" data-block data-layout="${layout}" id="${p.slug}">
+    return `${withStrip ? strip(hw, hwLabel(hw)) : ''}
+<article class="block edition${index === 0 && unit === 'ALU' ? ' block--lead' : ''}" data-block data-layout="${layout}" id="${p.slug}">
     ${mirrors}
     ${dieLabel(p.title, code)}
     <header class="head">
@@ -164,8 +182,7 @@ function block(p, index, unit, tag = 'h3') {
         <p class="result">${esc(p.result)}</p>
     </header>
     ${metric}
-    ${media(p)}
-    <div class="component" data-motif="${p.slug}" data-mode="band"${p.model ? ` data-model="${p.model}"` : ''} aria-hidden="true"></div>
+    ${media(p, code)}
     <div class="copy">
         <p>${esc(p.desc)}</p>
         ${notes}
@@ -183,7 +200,7 @@ const art = {
             <clipPath id="art-safe"><rect x="26" y="19" width="268" height="202"/></clipPath>
             <g clip-path="url(#art-safe)">
                 <line class="art-floor" x1="26" y1="186" x2="294" y2="186"/>
-                <rect class="art-coin" x="-7" y="62" width="14" height="14"/><text class="art-plus" x="124" y="60">+1</text><rect class="art-bit art-bit--0" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--1" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--2" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--3" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--4" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--5" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--6" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--7" x="96" y="65" width="6" height="6"/>
+                <rect class="art-coin" x="-7" y="62" width="14" height="14"/><rect class="art-bit art-bit--0" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--1" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--2" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--3" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--4" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--5" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--6" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--7" x="96" y="65" width="6" height="6"/>
                 <rect class="art-spike" x="0" y="160" width="26" height="26"/>
                 <rect class="art-spike art-spike--late" x="0" y="160" width="26" height="26"/>
                 <rect class="art-hero" x="84" y="154" width="32" height="32"/>
@@ -195,7 +212,8 @@ const art = {
 };
 // The bits are the skill's first letter in ASCII, so the array holds real data, not decoration.
 const bits = s => s.charCodeAt(0).toString(2).padStart(8, '0').split('').map((b, i) => `<i class="cell${b === '1' ? ' cell--1' : ''}" style="--c:${i}"></i>`).join('');
-const skills = `<section id="stack" class="block block--memory" data-block>
+const skills = `${strip(['dram', 'hbm'], hwLabel(['dram', 'hbm']))}
+<section id="stack" class="block block--memory" data-block>
     ${mirrors}
     <div class="wrap">
         ${dieLabel('Memory array', 'MEM.00')}
@@ -213,16 +231,23 @@ const skills = `<section id="stack" class="block block--memory" data-block>
 /* ---------- Home ---------- */
 
 const hero = `<section class="cover hero" aria-labelledby="hero-title">
-    <div class="hero-art">
-        <img class="hero-color" src="/assets/hero/color.webp" width="1870" height="1848" fetchpriority="high" alt="Josh in a maroon hoodie sitting on the bluff next to a white lighthouse, drawn in ink">
-        <img class="hero-ink" src="/assets/hero/ink.webp" width="1870" height="1848" alt="">
-        <i class="lamp" aria-hidden="true"><i class="lamp-beam"></i></i>
-    </div>
-    <div class="hero-title">
-        <h1 id="hero-title">Josh Wright</h1>
-        <p class="role">AI Engineer</p>
+    <div class="hero-top"><span>AI Engineer / 2026</span><span>Tempe, Arizona</span></div>
+    <div class="hero-main">
+        <h1 class="hero-title" id="hero-title"><span class="line"><span class="line-in">Josh</span></span><span class="line"><span class="line-in">Wright</span></span></h1>
+        <figure class="hero-portrait">
+            <svg class="hero-frame" viewBox="0 0 140 140" aria-hidden="true">
+                <path class="hf-ring" d="M6 6H134V134H6Z"/>
+                <g class="hf-pads">${Array.from({ length: 11 }, (_, k) => { const t = 18 + k * 10.4; return `<rect x="${t - 2.5}" y="1" width="5" height="5"/><rect x="${t - 2.5}" y="134" width="5" height="5"/><rect x="1" y="${t - 2.5}" width="5" height="5"/><rect x="134" y="${t - 2.5}" width="5" height="5"/>`; }).join('')}</g>
+                <g class="hf-wires">${Array.from({ length: 11 }, (_, k) => { const t = 18 + k * 10.4; return `<path pathLength="1" d="M${t} 6Q${t + 2} 10 ${t} 14"/><path pathLength="1" d="M${t} 134Q${t - 2} 130 ${t} 126"/><path pathLength="1" d="M6 ${t}Q10 ${t - 2} 14 ${t}"/><path pathLength="1" d="M134 ${t}Q130 ${t + 2} 126 ${t}"/>`; }).join('')}</g>
+                <g class="hf-prism"><path class="hf-ray" d="M118 22L132 8"/><path class="hf-glass" d="M128 2L140 14L124 16Z"/>
+                    <path class="hf-sp hf-sp--0" d="M136 10L178 -6"/><path class="hf-sp hf-sp--1" d="M136 11L180 2"/><path class="hf-sp hf-sp--2" d="M136 12L180 10"/><path class="hf-sp hf-sp--3" d="M136 13L178 18"/><path class="hf-sp hf-sp--4" d="M136 14L175 26"/></g>
+            </svg>
+            <div class="hero-portrait-mask"><img src="/assets/me.jpg" width="935" height="924" fetchpriority="high" alt="Josh Wright by the lighthouse" data-lightbox="/assets/me.jpg" data-lightbox-label="Josh Wright"></div>
+            <i class="lamp" aria-hidden="true"></i>
+        </figure>
     </div>
 </section>
+${strip(['euv'], hwLabel(['euv']))}
 <div class="casing" aria-hidden="true">
     <svg class="casing-art" viewBox="0 0 1440 220" preserveAspectRatio="none">
         <path class="casing-lid" d="M0 40H1440"/>
@@ -232,7 +257,9 @@ const hero = `<section class="cover hero" aria-labelledby="hero-title">
         <path class="casing-hatch" d="M0 58L60 0M40 58L98 0M80 58L138 0M1300 58L1358 0M1340 58L1398 0M1380 58L1438 0"/>
     </svg>
     <p class="casing-note"><span>Package lid</span><span>Bond wires</span><span>Die</span></p>
-</div>`;
+</div>
+${strip(['cpu', 'actuator'], hwLabel(['cpu', 'actuator']))}
+`;
 
 const about = `<section id="about" class="block block--control bio" data-block>
     ${mirrors}
@@ -261,6 +288,7 @@ ${about}
     ${featured.map((p, i) => block(p, i, 'ALU')).join('\n')}
 </section>
 <section id="archive" class="array">
+    ${strip(['gpu', 'tpu'], hwLabel(['gpu', 'tpu']))}
     ${groupHead('Games and animation', 'Graphics cores', 'GPU', 'archive-head')}
     ${archive.map((p, i) => block(p, i, 'GPU')).join('\n')}
 </section>
@@ -295,7 +323,8 @@ for (const [i, p] of projects.entries()) {
     page(p.path, p.title + ' | Josh Wright', p.desc, `
 <main id="main" class="sub">
 <p class="crumb"><a class="ink-link" href="/#${p.slug}">Back to the die</a></p>
-${block({ ...p, layout: 'split' }, i, p.featured ? 'ALU' : 'GPU', 'h1')}
+${strip(p.hardware || HW_CYCLE[i % HW_CYCLE.length], hwLabel(p.hardware || HW_CYCLE[i % HW_CYCLE.length]))}
+${block({ ...p, layout: 'split' }, i, p.featured ? 'ALU' : 'GPU', 'h1', false)}
 <section class="next"><span class="die-code">Next block</span>${rows([next])}</section>
 </main>`,
     { '@type': p.category === 'Game development' ? 'VideoGame' : 'CreativeWork',

@@ -19,26 +19,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-    <link rel="stylesheet" href="/curves.css?v=30">
-    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
-    <link rel="stylesheet" href="/style.css?v=30">
+    <link rel="stylesheet" href="/curves.css?v=32">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=32">
+    <link rel="stylesheet" href="/style.css?v=32">
     <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
-    <script src="/curves.js?v=30" defer></script>
-    <script src="/assets/motifs/motifs.js?v=30" defer></script>
-    <script src="/assets/die.js?v=30" defer></script>
-    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
+    <script src="/curves.js?v=32" defer></script>
+    <script src="/assets/motifs/motifs.js?v=32" defer></script>
+    <script src="/assets/lightbox.js?v=32" defer></script>
+    <script src="/assets/hardware.js?v=32" defer></script>
+    <script src="/assets/die.js?v=32" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=32"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"There's No Place Like 127.0.0.1","description":"I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.","sameAs":"https://joshwright.itch.io/theres-no-place-like-127001","keywords":"Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Procedural Generation","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas class="board" aria-hidden="true"></canvas>
 <header class="top" id="nav">
-    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
-    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
+    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
 </header>
 
 <main id="main" class="sub">
 <p class="crumb"><a class="ink-link" href="/#theres-no-place-like-127-0-0-1">Back to the die</a></p>
+<div class="strip" data-hw="photonics" role="img" aria-label="Drawing of photonic ring resonators"></div>
+
 <article class="block edition" data-block data-layout="split" id="theres-no-place-like-127-0-0-1">
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="die-label" aria-hidden="true"><span class="die-code">GPU.06</span><span class="die-name">There's No Place Like 127.0.0.1</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
@@ -48,10 +52,9 @@
         <p class="result">2nd place at the AZ Game Cup</p>
     </header>
     <p class="callout callout--metric"><span class="callout-value">2nd</span><span class="callout-label">at the AZ Game Cup</span></p>
-    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video is-contained" poster="/assets/codee-poster.jpg" aria-label="There's No Place Like 127.0.0.1 clip">
+    <figure class="visual"><div class="frame project-media"><video muted loop playsinline preload="none" class="project-video is-contained" poster="/assets/codee-poster.jpg" aria-label="There's No Place Like 127.0.0.1 clip">
         <source src="/assets/codee.webm" type="video/webm">
-    </video></div></div>
-    <div class="component" data-motif="theres-no-place-like-127-0-0-1" data-mode="band" aria-hidden="true"></div>
+    </video></div><figcaption class="media-cap"><span class="die-code">FIG. GPU.06</span> There's No Place Like 127.0.0.1</figcaption></figure>
     <div class="copy">
         <p>I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.</p>
         
@@ -61,6 +64,7 @@
 </article>
 <section class="next"><span class="die-code">Next block</span><ul class="rows"><li><a class="row" href="/projects/atomoc-shelis/"><strong>AtOMoC SHeLiS</strong><span>12th out of 150 games</span></a></li></ul></section>
 </main>
+<div class="strip" data-hw="io photonics" role="img" aria-label="Drawing of an optical transceiver and photonic ring resonators"></div>
 <footer id="contact" class="block block--io" data-block>
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">

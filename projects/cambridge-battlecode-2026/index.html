@@ -19,26 +19,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-    <link rel="stylesheet" href="/curves.css?v=30">
-    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
-    <link rel="stylesheet" href="/style.css?v=30">
+    <link rel="stylesheet" href="/curves.css?v=32">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=32">
+    <link rel="stylesheet" href="/style.css?v=32">
     <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
-    <script src="/curves.js?v=30" defer></script>
-    <script src="/assets/motifs/motifs.js?v=30" defer></script>
-    <script src="/assets/die.js?v=30" defer></script>
-    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
+    <script src="/curves.js?v=32" defer></script>
+    <script src="/assets/motifs/motifs.js?v=32" defer></script>
+    <script src="/assets/lightbox.js?v=32" defer></script>
+    <script src="/assets/hardware.js?v=32" defer></script>
+    <script src="/assets/die.js?v=32" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=32"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Cambridge Battlecode 2026","description":"I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.","sameAs":"https://2026a.battlecode.co.uk/","keywords":"CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulation, Data Pipelines, Decision Trees","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/cambridge-battlecode-2026/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas class="board" aria-hidden="true"></canvas>
 <header class="top" id="nav">
-    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
-    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
+    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
 </header>
 
 <main id="main" class="sub">
 <p class="crumb"><a class="ink-link" href="/#cambridge-battlecode-2026">Back to the die</a></p>
+<div class="strip" data-hw="fpga" role="img" aria-label="Drawing of FPGA fabric"></div>
+
 <article class="block edition" data-block data-layout="split" id="cambridge-battlecode-2026">
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="die-label" aria-hidden="true"><span class="die-code">ALU.04</span><span class="die-name">Cambridge Battlecode 2026</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
@@ -48,10 +52,9 @@
         <p class="result">Training a game bot through self-play</p>
     </header>
     <p class="callout callout--metric"><span class="callout-value">6M</span><span class="callout-label">game turns for the decision trees</span></p>
-    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/battlecode-poster.jpg" aria-label="Cambridge Battlecode 2026 clip">
+    <figure class="visual"><div class="frame project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/battlecode-poster.jpg" aria-label="Cambridge Battlecode 2026 clip">
         <source src="/assets/battlecode.webm" type="video/webm">
-    </video></div></div>
-    <div class="component" data-motif="cambridge-battlecode-2026" data-mode="band" aria-hidden="true"></div>
+    </video></div><figcaption class="media-cap"><span class="die-code">FIG. ALU.04</span> Cambridge Battlecode 2026</figcaption></figure>
     <div class="copy">
         <p>I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.</p>
         
@@ -61,6 +64,7 @@
 </article>
 <section class="next"><span class="die-code">Next block</span><ul class="rows"><li><a class="row" href="/projects/trust-no-one/"><strong>Trust No One</strong><span>9th out of 2,253 games</span></a></li></ul></section>
 </main>
+<div class="strip" data-hw="io photonics" role="img" aria-label="Drawing of an optical transceiver and photonic ring resonators"></div>
 <footer id="contact" class="block block--io" data-block>
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">

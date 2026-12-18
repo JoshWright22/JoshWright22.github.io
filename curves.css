@@ -16,7 +16,7 @@
     .seen .motif,.brand img,.seen .pilot img,.field .f { animation:drift 6s ease-in-out infinite alternate }
     .lighthouse>img { transform:translateY(var(--shift,0px)) scale(1.02) }
     .stamp { translate:0 calc(-.4 * var(--shift,0px)) }
-    .stamp::before { animation:turn 36s linear infinite; border:2px dashed var(--cream); box-shadow:none }
+    .stamp::before { animation:turn 36s linear infinite; outline:2px dashed var(--cream) }
     .seen figure polyline { animation:pulse 5s ease-in-out infinite alternate }
     .photos img { animation:pan 11s ease-in-out infinite alternate }
     .photos a+ a img { animation-delay:-5s }
@@ -420,12 +420,7 @@
 
 /* Original scroll playback, with an ink highlight above the video. */
 .project-media { position:relative; overflow:hidden }
-.project-media::after {
-    content:''; position:absolute; inset:0; pointer-events:none;
-    border:1px solid color-mix(in srgb,var(--turquoise) 40%,transparent);
-    transition:border-color .5s ease;
-}
-.project-media:is(:hover,.is-playing)::after { border:2px solid var(--turquoise) }
+/* The playing marker under the video lives in style.css. */
 .project-video {
     display:block; width:100%; aspect-ratio:16/9; object-fit:cover;
     filter:grayscale(100%) contrast(1.05); transform:scale(1) translateZ(0);

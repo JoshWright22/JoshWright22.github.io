@@ -19,22 +19,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-    <link rel="stylesheet" href="/curves.css?v=30">
-    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
-    <link rel="stylesheet" href="/style.css?v=30">
+    <link rel="stylesheet" href="/curves.css?v=32">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=32">
+    <link rel="stylesheet" href="/style.css?v=32">
     <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
-    <script src="/curves.js?v=30" defer></script>
-    <script src="/assets/motifs/motifs.js?v=30" defer></script>
-    <script src="/assets/die.js?v=30" defer></script>
-    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
+    <script src="/curves.js?v=32" defer></script>
+    <script src="/assets/motifs/motifs.js?v=32" defer></script>
+    <script src="/assets/lightbox.js?v=32" defer></script>
+    <script src="/assets/hardware.js?v=32" defer></script>
+    <script src="/assets/die.js?v=32" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=32"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-18","mainEntity":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"hasPart":[{"@type":"CreativeWork","name":"UNOMi","url":"https://joshwright22.github.io/projects/unomi/"},{"@type":"CreativeWork","name":"nanoTSFM Forecasting","url":"https://joshwright22.github.io/projects/nanotsfm-forecasting/"},{"@type":"CreativeWork","name":"FIREFIGHTER","url":"https://joshwright22.github.io/projects/firefighter/"},{"@type":"CreativeWork","name":"Cambridge Battlecode 2026","url":"https://joshwright22.github.io/projects/cambridge-battlecode-2026/"},{"@type":"CreativeWork","name":"Trust No One","url":"https://joshwright22.github.io/projects/trust-no-one/"},{"@type":"CreativeWork","name":"There's No Place Like 127.0.0.1","url":"https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/"},{"@type":"CreativeWork","name":"AtOMoC SHeLiS","url":"https://joshwright22.github.io/projects/atomoc-shelis/"},{"@type":"CreativeWork","name":"Gob Spin","url":"https://joshwright22.github.io/projects/gob-spin/"},{"@type":"CreativeWork","name":"Slush Rush","url":"https://joshwright22.github.io/projects/slush-rush/"},{"@type":"CreativeWork","name":"Game Dev Club Club","url":"https://joshwright22.github.io/projects/game-dev-club-club/"},{"@type":"CreativeWork","name":"3D Animation Reel","url":"https://joshwright22.github.io/projects/3d-animation-reel/"}],"url":"https://joshwright22.github.io/profile/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas class="board" aria-hidden="true"></canvas>
 <header class="top" id="nav">
-    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
-    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
+    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
 </header>
 
 <main id="main" class="sub">
@@ -52,6 +54,7 @@
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap"><div class="die-label" aria-hidden="true"><span class="die-code">ALU.00</span><span class="die-name">Projects</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div><h2 class="block-title">Projects</h2><ul class="rows"><li><a class="row" href="/projects/unomi/"><strong>UNOMi</strong><span>2.8x faster motion capture at the same accuracy</span></a></li><li><a class="row" href="/projects/nanotsfm-forecasting/"><strong>nanoTSFM Forecasting</strong><span>Two leaderboard records on nanoTSFM</span></a></li><li><a class="row" href="/projects/firefighter/"><strong>FIREFIGHTER</strong><span>Sharing a computer with AI agents</span></a></li><li><a class="row" href="/projects/cambridge-battlecode-2026/"><strong>Cambridge Battlecode 2026</strong><span>Training a game bot through self-play</span></a></li><li><a class="row" href="/projects/trust-no-one/"><strong>Trust No One</strong><span>9th out of 2,253 games</span></a></li><li><a class="row" href="/projects/theres-no-place-like-127-0-0-1/"><strong>There's No Place Like 127.0.0.1</strong><span>2nd place at the AZ Game Cup</span></a></li><li><a class="row" href="/projects/atomoc-shelis/"><strong>AtOMoC SHeLiS</strong><span>12th out of 150 games</span></a></li><li><a class="row" href="/projects/gob-spin/"><strong>Gob Spin</strong><span>140th out of 3,498 games</span></a></li><li><a class="row" href="/projects/slush-rush/"><strong>Slush Rush</strong><span>69th out of 434 games</span></a></li><li><a class="row" href="/projects/game-dev-club-club/"><strong>Game Dev Club Club</strong><span>A network of 104 university clubs</span></a></li><li><a class="row" href="/projects/3d-animation-reel/"><strong>3D Animation Reel</strong><span>Animation by hand</span></a></li></ul></div>
 </section>
+<div class="strip" data-hw="dram hbm" role="img" aria-label="Drawing of DRAM cells and an HBM stack"></div>
 <section id="stack" class="block block--memory" data-block>
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">
@@ -76,7 +79,7 @@
             <clipPath id="art-safe"><rect x="26" y="19" width="268" height="202"/></clipPath>
             <g clip-path="url(#art-safe)">
                 <line class="art-floor" x1="26" y1="186" x2="294" y2="186"/>
-                <rect class="art-coin" x="-7" y="62" width="14" height="14"/><text class="art-plus" x="124" y="60">+1</text><rect class="art-bit art-bit--0" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--1" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--2" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--3" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--4" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--5" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--6" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--7" x="96" y="65" width="6" height="6"/>
+                <rect class="art-coin" x="-7" y="62" width="14" height="14"/><rect class="art-bit art-bit--0" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--1" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--2" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--3" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--4" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--5" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--6" x="96" y="65" width="6" height="6"/><rect class="art-bit art-bit--7" x="96" y="65" width="6" height="6"/>
                 <rect class="art-spike" x="0" y="160" width="26" height="26"/>
                 <rect class="art-spike art-spike--late" x="0" y="160" width="26" height="26"/>
                 <rect class="art-hero" x="84" y="154" width="32" height="32"/>
@@ -88,6 +91,7 @@
     </div>
 </section>
 </main>
+<div class="strip" data-hw="io photonics" role="img" aria-label="Drawing of an optical transceiver and photonic ring resonators"></div>
 <footer id="contact" class="block block--io" data-block>
     <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">

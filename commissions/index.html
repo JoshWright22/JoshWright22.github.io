@@ -7,30 +7,40 @@
 <meta name="description" content="A million commissions, one dollar each. I'm drawing my way to art school. Tell me what to draw, and every dollar goes to tuition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=21">
-<link rel="stylesheet" href="/curves.css?v=21">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/curves.css?v=32">
+<link rel="stylesheet" href="/style.css?v=32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<script src="/curves.js?v=21" defer></script>
+<script src="/curves.js?v=32" defer></script>
 <style>
-.letter { padding:clamp(25px,6vw,84px); position:relative }
-.letter h1 { font-size:clamp(39px,7vw,100px); margin:22px 0 34px }
-.letter p { max-width:42em }
-.count { padding:24px 0; color:var(--salmon) }
-.field { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:16px; margin-bottom:32px }
-.f { display:grid; aspect-ratio:1; border:1px solid var(--turquoise); place-items:center; font:700 20px var(--heading); color:var(--sky) }
-.f img { width:100%; height:100%; object-fit:contain }
-.faq h3 { margin:26px 0 10px }
+.letter { padding: 120px var(--gutter) clamp(40px, 6vw, 84px); position: relative }
+.letter .label { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--khaki) }
+.letter h1 { font: 900 clamp(39px, 7vw, 100px)/.92 var(--display); letter-spacing: -.045em; margin: 22px 0 34px }
+.letter p { max-width: 42em; margin-top: 1em; color: #d5d8e0 }
+.letter .small { font-size: 15px; color: var(--stone) }
+.letter .sig { font: 800 22px/1 var(--display); color: var(--cream) }
+.count { padding: 24px 0; font: 600 14px/1.4 var(--mono); color: var(--maroon-lit) }
+.button { font: 700 18px/1.3 var(--display); text-decoration: underline; text-underline-offset: 6px; color: var(--cream) }
+.button.off { color: var(--stone); text-decoration: none }
+.comm .divider { display: flex; align-items: center; gap: 24px; padding: 40px var(--gutter) 20px; font: 900 clamp(40px, 7vw, 100px)/.9 var(--display); letter-spacing: -.045em }
+.comm .graph { flex: 1; height: clamp(40px, 6vw, 80px); min-width: 60px; overflow: visible }
+.field { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 16px; padding: 0 var(--gutter) 32px }
+.f { display: grid; aspect-ratio: 1; place-items: center; background: var(--ground-2); font: 700 20px var(--mono); color: var(--sky); text-decoration: none }
+.f img { width: 100%; height: 100%; object-fit: contain }
+.faq { padding: 0 var(--gutter) 60px }
+.faq .divider { padding-inline: 0 }
+.faq h3 { margin: 26px 0 10px; font: 800 22px/1.2 var(--display) }
+.faq p { max-width: 40em; color: #d5d8e0 }
+.comm-foot { padding: 30px var(--gutter) 60px; border-top: 1px solid var(--brown) }
 </style>
 </head>
 <body id="top">
-<header class="wrap">
-    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
-    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
-    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume</a>
+<header class="top" id="nav">
+    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
 </header>
-<main class="wrap">
-<section class="panel letter" id="letter">
+<main class="comm">
+<section class="letter" id="letter">
   <span class="label">The Million Commission Project</span>
   <h1>A million commissions.<br>One dollar each.</h1>
   <p>I'm Josh. I'm 24, I study computer science, and what I really want is to go to art school and learn to draw the classical way.</p>
@@ -52,7 +62,7 @@
   <h3>Do I have to be on the wall?</h3><p>No. Use your name, a nickname, or stay anonymous. Say which in your order.</p>
 </section>
 </main>
-<footer><div class="wrap"><a class="plain" href="/">Back to Josh Wright</a></div></footer>
+<footer class="comm-foot"><a class="ink-link" href="/">Back to Josh Wright</a></footer>
 <script src="wall.js"></script>
 <script>
 // Settings live in wall.js (tools/add_commission.py updates it).

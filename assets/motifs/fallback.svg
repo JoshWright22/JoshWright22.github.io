@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" data-refs="Moebius, Visual6502, Biesty">
+  <!-- The generic project drawing: a die in its package with bond wires, a clock and a signal running across it.
+       Any project without its own motif gets this one, so a new project never shows a blank frame. -->
+  <defs>
+    <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="ph" d="M0 0V5"/></pattern>
+  </defs>
+  <g class="mo-body">
+    <path class="k w" d="M0 18H480M0 30H480M0 46H480"/>
+    <!-- package and leads -->
+    <path class="p bold" d="M140 50H340V230H140Z"/>
+    <path class="k" d="M150 50V36M166 50V36M182 50V36M198 50V36M214 50V36M230 50V36M246 50V36M262 50V36M278 50V36M294 50V36M310 50V36M326 50V36"/>
+    <path class="k" d="M150 230V244M166 230V244M182 230V244M198 230V244M214 230V244M230 230V244M246 230V244M262 230V244M278 230V244M294 230V244M310 230V244M326 230V244"/>
+    <!-- the die -->
+    <path class="d" d="M190 90H290V190H190Z"/>
+    <path class="hat" fill="url(#h)" d="M190 90H290V190H190Z"/>
+    <path class="b" d="M200 100H240V140H200Z"/>
+    <path class="c" d="M248 100H280V124H248Z"/>
+    <path class="e" d="M248 130H280V180H248Z"/>
+    <path class="a" d="M200 148H240V180H200Z"/>
+    <path class="kd" d="M206 106H234M206 114H234M206 122H234M206 130H234M252 136V176M260 136V176M268 136V176M276 136V176"/>
+    <!-- bond wires -->
+    <path class="k w" d="M150 56Q170 70 194 94M182 56Q196 72 206 94M246 56Q246 74 244 94M310 56Q296 72 286 94M326 56Q312 76 290 104"/>
+    <path class="k w" d="M150 224Q170 210 194 186M214 224Q216 206 212 190M262 224Q260 206 262 190M326 224Q306 208 286 186"/>
+    <!-- clock and a running signal -->
+    <circle class="g" cx="220" cy="120" r="3" data-a="blink" style="--t:1.6s"/>
+    <circle class="g" cx="264" cy="112" r="2.5" data-a="pulse" style="--t:2.2s"/>
+    <g data-a="trace" style="--t:2.4s"><path class="k" d="M20 140H140M340 140H460"/></g>
+    <g data-a="trace" style="--t:2.4s;--dl:-1.2s"><path class="k" d="M20 160H140M340 120H460"/></g>
+    <path class="k w" d="M20 140H140M340 140H460M20 160H140M340 120H460"/>
+    <!-- caps beside the package -->
+    <path class="c" d="M70 190H90V206H70ZM390 76H410V92H390Z"/>
+    <path class="e" d="M100 190H112V206H100ZM418 76H430V92H418Z"/>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" data-refs="Moebius, Ron Cobb, Otomo, Biesty">
+  <!-- FIREFIGHTER: AI agents share one PC without crashing it. A cutaway PC tower with its GPU and CPU,
+       a queue of agent bots waiting their turn, a hose keeping the GPU cool, and the person at the desk first in line. -->
+  <defs>
+    <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="ph" d="M0 0V5"/></pattern>
+  </defs>
+  <g class="mo-body">
+    <!-- sky lines and the horizon -->
+    <path class="k w" d="M0 14H480M0 24H480M0 36H480M0 52H480"/>
+    <path class="d" d="M0 216V200H40L52 188H110L120 200H150V216Z"/>
+    <path class="c" d="M0 270V214C80 208 160 220 240 214S400 206 480 212V270Z"/>
+    <path class="hat" fill="url(#h)" d="M0 270V236C90 230 170 244 260 238S400 230 480 236V270Z"/>
+    <path class="k" d="M0 214H480"/>
+
+    <!-- the PC tower, cut open -->
+    <path class="p bold" d="M196 38H312V214H196Z"/>
+    <path class="k w" d="M204 46H304V206H204Z"/>
+    <!-- CPU with its cooler -->
+    <path class="e" d="M216 58H262V96H216Z"/>
+    <path class="kd" d="M220 62V92M226 62V92M232 62V92M238 62V92M244 62V92M250 62V92M256 62V92"/>
+    <path class="b" d="M270 62H296V90H270Z"/>
+    <path class="k w" d="M274 68H292M274 74H292M274 80H292M274 86H292"/>
+    <circle class="g" cx="283" cy="98" r="2.5" data-a="blink" style="--t:1.8s"/>
+    <!-- GPU card with two fans -->
+    <path class="a" d="M210 118H302V150H210Z"/>
+    <path class="k w" d="M210 150V158H220V150M232 150V156M240 150V156M248 150V156M256 150V156M264 150V156"/>
+    <circle class="kf" cx="234" cy="134" r="12"/>
+    <circle class="kf" cx="276" cy="134" r="12"/>
+    <g data-a="spin" style="--o:234px 134px;--t:1.4s"><path class="k" d="M234 124Q240 130 234 134Q228 138 234 144M224 134Q230 128 234 134Q238 140 244 134"/></g>
+    <g data-a="spin" style="--o:276px 134px;--t:1.1s"><path class="k" d="M276 124Q282 130 276 134Q270 138 276 144M266 134Q272 128 276 134Q280 140 286 134"/></g>
+    <!-- RAM sticks and the drive -->
+    <path class="c" d="M216 166H226V196H216ZM230 166H240V196H230ZM244 166H254V196H244Z"/>
+    <path class="d" d="M264 170H298V196H264Z"/>
+    <path class="g" d="M290 176H294V180H290Z" data-a="pulse" style="--t:1.2s"/>
+
+    <!-- the queue of agent bots on a conveyor, stepping toward the tower -->
+    <path class="k" d="M20 196H190M20 204H190"/>
+    <g data-a="step" style="--x:10px;--t:2.4s">
+      <g>
+        <path class="b" d="M36 166H58V192H36Z"/><path class="kd" d="M41 174H45M50 174H54M42 184H52"/><path class="k" d="M47 166V158"/><circle class="g" cx="47" cy="156" r="2.5"/>
+      </g>
+      <g>
+        <path class="f" d="M74 168H94V192H74Z"/><path class="kd" d="M78 176H82M86 176H90M79 185H89"/><path class="k" d="M84 168V161"/><circle class="g" cx="84" cy="159" r="2.5"/>
+      </g>
+      <g>
+        <path class="e" d="M110 164H134V192H110Z"/><path class="kd" d="M115 172H120M124 172H129M116 183H128"/><path class="k" d="M122 164V155"/><circle class="g" cx="122" cy="153" r="2.5"/>
+      </g>
+      <g>
+        <path class="b" d="M150 168H170V192H150Z"/><path class="kd" d="M154 176H158M162 176H166M155 185H165"/><path class="k" d="M160 168V160"/><circle class="g" cx="160" cy="158" r="2.5"/>
+      </g>
+    </g>
+    <path class="k w dash" d="M170 180C182 176 190 168 196 160"/>
+
+    <!-- the firefighter bot with a hose, cooling the GPU -->
+    <path class="a" d="M332 150H362V196H332Z"/>
+    <path class="c" d="M328 140Q347 126 366 140V150H328Z"/>
+    <path class="kd" d="M338 160H344M350 160H356M339 172H355"/>
+    <path class="k bold" d="M332 170C318 168 316 150 306 140"/>
+    <g data-a="spray" style="--x:-26px;--y:-6px;--t:1s"><circle class="g" cx="304" cy="138" r="2"/></g>
+    <g data-a="spray" style="--x:-30px;--y:4px;--t:1s;--dl:-.33s"><circle class="g" cx="304" cy="140" r="1.6"/></g>
+    <g data-a="spray" style="--x:-22px;--y:10px;--t:1s;--dl:-.66s"><circle class="g" cx="304" cy="142" r="1.8"/></g>
+    <path class="k" d="M336 196V210M358 196V210"/>
+
+    <!-- the person at the desk comes first -->
+    <path class="d" d="M384 168H470V174H384Z"/>
+    <path class="k" d="M392 174V212M462 174V212"/>
+    <path class="kf" d="M412 128H452V160H412Z"/>
+    <path class="b" d="M416 132H448V156H416Z"/>
+    <path class="k w" d="M420 140H440M420 146H436M420 152H444" data-a="pulse" style="--t:2.6s"/>
+    <path class="k" d="M432 160V168"/>
+    <circle class="e" cx="402" cy="128" r="9"/>
+    <path class="a" d="M392 140Q402 134 412 140V170H392Z"/>
+    <path class="k" d="M406 150L416 160"/>
+    <!-- the priority flag over the desk -->
+    <path class="k" d="M470 168V96"/>
+    <g data-a="sway" style="--o:470px 96px;--r:4deg;--t:3s"><path class="c" d="M470 96H448L454 104L448 112H470Z"/></g>
+
+    <!-- a power trace from the wall to the tower -->
+    <path class="k w" d="M312 204H330M362 204H384"/>
+    <g data-a="trace" style="--t:2s"><path class="k" d="M312 204H384"/></g>
+  </g>
+</svg>

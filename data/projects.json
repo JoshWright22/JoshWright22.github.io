@@ -26,7 +26,11 @@
       "value": "2.8x",
       "label": "faster at the same accuracy"
     },
-    "layout": "bleed"
+    "layout": "bleed",
+    "hardware": [
+      "cmos",
+      "gpu"
+    ]
   },
   {
     "motif": "/assets/signal.svg",
@@ -50,7 +54,11 @@
     "metric": {
       "value": "0.5325",
       "label": "CRPS, leaderboard record 6"
-    }
+    },
+    "hardware": [
+      "tpu",
+      "hbm"
+    ]
   },
   {
     "motif": "/assets/scheduler.svg",
@@ -69,7 +77,11 @@
     "linkText": "View repository",
     "order": 3,
     "featured": true,
-    "slug": "firefighter"
+    "slug": "firefighter",
+    "hardware": [
+      "scheduler",
+      "pcb"
+    ]
   },
   {
     "motif": "/assets/bot.svg",
@@ -98,7 +110,10 @@
     "metric": {
       "value": "6M",
       "label": "game turns for the decision trees"
-    }
+    },
+    "hardware": [
+      "fpga"
+    ]
   },
   {
     "title": "Trust No One",
@@ -122,7 +137,10 @@
     "metric": {
       "value": "#9",
       "label": "of 2,253 games"
-    }
+    },
+    "hardware": [
+      "tube"
+    ]
   },
   {
     "title": "There's No Place Like 127.0.0.1",
@@ -147,7 +165,10 @@
     "metric": {
       "value": "2nd",
       "label": "at the AZ Game Cup"
-    }
+    },
+    "hardware": [
+      "photonics"
+    ]
   },
   {
     "title": "AtOMoC SHeLiS",
@@ -171,7 +192,10 @@
     "metric": {
       "value": "#12",
       "label": "of 150 games"
-    }
+    },
+    "hardware": [
+      "quantum"
+    ]
   },
   {
     "title": "Gob Spin",
@@ -195,7 +219,10 @@
     "metric": {
       "value": "#140",
       "label": "of 3,498 games"
-    }
+    },
+    "hardware": [
+      "core"
+    ]
   },
   {
     "title": "Slush Rush",
@@ -219,7 +246,10 @@
     "metric": {
       "value": "#69",
       "label": "of 434 games"
-    }
+    },
+    "hardware": [
+      "pcb"
+    ]
   },
   {
     "title": "Game Dev Club Club",
@@ -243,7 +273,10 @@
     "metric": {
       "value": "104",
       "label": "university clubs"
-    }
+    },
+    "hardware": [
+      "io"
+    ]
   },
   {
     "title": "3D Animation Reel",
@@ -263,6 +296,9 @@
     "link": "https://vimeo.com/1035906176",
     "order": 11,
     "featured": false,
-    "slug": "3d-animation-reel"
+    "slug": "3d-animation-reel",
+    "hardware": [
+      "actuator"
+    ]
   }
 ]
