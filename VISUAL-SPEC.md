@@ -47,7 +47,7 @@ Josh 12/18: "capitalization needs to be standardized".
 - **Two video sizes:**
   - Module: container width, with the height capped so the title, summary, links, video and stats fit one screen.
   - Card: 16:9 at grid-cell width.
-- **Clips:** made by `web/tools/encode_clips.py`, so they always fill their box with no letterbox. Each clip is a VP9 webm with an H.264 mp4 fallback, and each source names its exact codecs so a browser that can't decode the webm takes the mp4. The encoder now writes 4:2:0 webm and mp4 with a keyframe every half second. The clips on the site were made before that fix and are 4:4:4, VP9 Profile 1, until they are re-encoded.
+- **Clips:** made by `web/tools/encode_clips.py`, so they always fill their box with no letterbox. Each clip is a VP9 webm with an H.264 mp4 fallback, and each source names its exact codecs so a browser that can't decode the webm takes the mp4. Clips are 4:2:0, VP9 Profile 0 and H.264 High, and the mp4 has a keyframe every half second so the layer handoff seeks quickly.
 - **Autoplay:** one hook, `useAutoplayVideo`, plays a video while a quarter of it is on screen. It preloads within 1.5
   screens and shows the poster until the first frame.
 

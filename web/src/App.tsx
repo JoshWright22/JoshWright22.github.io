@@ -76,15 +76,14 @@ function Lightbox({ children }: { children: ReactNode }) {
 /* ---------- Video: two sizes only, no controls bar, plays on scroll (useAutoplayVideo.ts) ---------- */
 // Every clip is the same 1280x720 file shape (web/tools/encode_clips.py), so it fills both boxes with no bars:
 // the module box, 16:9 at the container width or shorter on short screens, and the grid card box, 16:9 at the card width.
-const WEBM = 'video/webm; codecs="vp09.01.31.08.03.01.01.01.00"';
+const WEBM = 'video/webm; codecs="vp09.00.31.08"';
 function Clip({ p }: { p: Project }) {
     const ref = useRef<HTMLVideoElement>(null);
     useAutoplayVideo(ref);
     return <video ref={ref} muted loop playsInline preload="metadata" poster={poster(p.img)} aria-label={`${p.title}, a short clip`}
         className="absolute inset-0 h-full w-full object-cover" data-clip={p.slug}>
         {/* The exact codecs let a browser that can't decode this webm skip to the mp4 instead of failing on it. The webms
-            are VP9 Profile 1, 4:4:4, which Safari lacks; the mp4s are H.264 High 3.1. Update WEBM when the clips are
-            re-encoded as 4:2:0, Profile 0: "vp09.00.31.08". */}
+            are VP9 Profile 0, 4:2:0, and the mp4s H.264 High 3.1 with a keyframe every half second (encode_clips.py). */}
         <source src={p.img} type={WEBM} />
         <source src={p.img.replace(/\.webm$/, '.mp4')} type='video/mp4; codecs="avc1.64001f"' />
     </video>;
