@@ -1,31 +1,28 @@
 # Josh Wright
 
-> Josh Wright is an AI engineer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.
+> Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.
 
-Looking for: New grad game developer roles starting May 2027 at game and animation studios, in gameplay programming, technical animation, animation tools and AI for games.
-Contact: joshwright0322@gmail.com
+I'm looking for AI engineering roles in model evaluation, red teaming and robotics.
 
-## Profile
-
-- [Profile](https://joshwright22.github.io/profile/): roles wanted, current work, education, skills and contact
-- [Full profile as markdown](https://joshwright22.github.io/index.md): everything on the site in one file
+[Email Josh](mailto:joshwright0322@gmail.com) / [Resume](https://joshwright22.github.io/assets/Josh_Wright_Resume.pdf) / [Profile](https://joshwright22.github.io/profile/)
 
 ## Projects
 
-- [UNOMi](https://joshwright22.github.io/projects/unomi/): 2.8x faster motion capture, same accuracy
-- [Trust No One](https://joshwright22.github.io/projects/trust-no-one/): Placed #9 of 2,253 games
-- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/): Holds the nanoTSFM world record
-- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/): Highest scored pitch at the AZ Game Cup
-- [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/): Mined 110,000 ladder matches, trained on 6M turns
-- [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/): Lets AI agents share one PC without crashing it
-- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/): Placed #12 of 150 games
-- [Gob Spin](https://joshwright22.github.io/projects/gob-spin/): Placed #140 of 3,498 games
-- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/): Created a club across 104 universities
-- [Slush Rush](https://joshwright22.github.io/projects/slush-rush/): Placed #69 of 434 games
-- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/): TV quality animation
+- [UNOMi](https://joshwright22.github.io/projects/unomi/) / 2.8x faster motion capture at the same accuracy
+- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/) / Two leaderboard records on nanoTSFM
+- [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/) / Sharing a computer with AI agents
+- [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/) / Training a game bot through self-play
+- [Trust No One](https://joshwright22.github.io/projects/trust-no-one/) / 9th out of 2,253 games
+- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/) / 2nd place at the AZ Game Cup
+- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/) / 12th out of 150 games
+- [Gob Spin](https://joshwright22.github.io/projects/gob-spin/) / 140th out of 3,498 games
+- [Slush Rush](https://joshwright22.github.io/projects/slush-rush/) / 69th out of 434 games
+- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/) / A network of 104 university clubs
+- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/) / Animation by hand
 
 ## Elsewhere
 
+- [Full profile](https://joshwright22.github.io/index.md)
 - [YouTube](https://www.youtube.com/@JoshWright_Dev)
 - [Twitter](https://x.com/joshwright_dev)
 - [Instagram](https://www.instagram.com/joshwrightisoninsta/)

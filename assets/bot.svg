@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" stroke="#111312" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke-width="1"/></pattern></defs>
+<circle cx="112" cy="100" r="74" fill="#E8C2A7" stroke-width="1.5"/>
+<path d="M12 79h19m-10-9v18m151-51h21m-10-10v20M23 167h11m-6-6v12m147-15h18m-9-9v18"/>
+<g transform="rotate(7 110 100)">
+<rect x="38" y="119" width="143" height="47" rx="22" fill="#5B3F37"/>
+<circle cx="63" cy="142" r="14" fill="#EAE3D7"/><circle cx="63" cy="142" r="6" fill="url(#hatch)"/><circle cx="95" cy="142" r="14" fill="#EAE3D7"/><circle cx="95" cy="142" r="6" fill="url(#hatch)"/><circle cx="127" cy="142" r="14" fill="#EAE3D7"/><circle cx="127" cy="142" r="6" fill="url(#hatch)"/><circle cx="159" cy="142" r="14" fill="#EAE3D7"/><circle cx="159" cy="142" r="6" fill="url(#hatch)"/>
+<path fill="#DC927A" d="M48 122v-16l44-29h58l25 28v17Z"/>
+<path d="m100 78-16-47m60 53 6-64" stroke-width="4"/><circle cx="150" cy="20" r="5" fill="#E8C2A7"/>
+<rect x="69" y="48" width="94" height="55" rx="15" fill="#EAE3D7"/><rect x="79" y="58" width="68" height="33" rx="6" fill="#111312"/>
+<path d="M85 73h26m6 0h21" stroke="#E8C2A7" stroke-width="7"/>
+<path d="M34 83h30v22H34zm126 0h28v22h-28Z" fill="#C3D2D4"/><path d="M42 90h16m-16 7h16m128-7h-17m17 7h-17"/>
+</g>
+</svg>

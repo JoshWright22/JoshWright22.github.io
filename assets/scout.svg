@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" fill="none" stroke="#111312" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <pattern id="cut" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V6" stroke-width="1.75"/></pattern>
+  <pattern id="rib" width="7" height="9" patternUnits="userSpaceOnUse"><path d="M0 1H7" stroke-width="3"/></pattern>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#111312" stroke="none"/></pattern>
+  <g id="screw" stroke-width="1.4"><circle r="5" fill="#C3D2D4"/><path d="m-2 2 4-4"/></g>
+  <path id="star" d="M0-24Q1-2 14 0Q1 2 0 24Q-1 2-14 0Q-1-2 0-24Z" fill="#E8C2A7" stroke-width="1.6"/>
+  <path id="cable" d="M550 275C693 322 621 72 804 96"/>
+  <path id="tail" d="M568 318C654 339 648 477 786 380"/>
+  <path id="hose" d="M403 390C376 495 270 484 263 606"/>
+  <g id="joint" fill="#5B3F37">
+    <circle r="83"/><circle r="78" fill="url(#cut)"/><circle r="70" fill="#EAE3D7"/><path d="M-68 14A70 70 0 0 0 68 14Q15 78-68 14" fill="#469BBA" stroke="none"/>
+    <circle r="54" fill="#111312"/><circle r="48" fill="url(#cut)"/><circle r="40" fill="#469BBA"/>
+    <path d="M-24 0v-13l11-11h26l11 11v26L13 24h-26l-11-11Z" fill="#111312"/><circle r="16" fill="#E8C2A7"/><circle r="10" stroke-width="1"/>
+    <use href="#screw" y="-61"/><use href="#screw" y="61"/><use href="#screw" x="-61"/><use href="#screw" x="61"/>
+    <path d="M28-56a63 63 0 0 1 28 28M-28 56a63 63 0 0 1-28-28" stroke-width="5"/>
+  </g>
+</defs>
+<!-- The horizon -->
+<circle cx="309" cy="260" r="213" fill="#E8C2A7" stroke-width="1.6"/>
+<g stroke-width="1.35">
+  <path fill="#DC927A" d="M12 190h40l11-5h21c19-20 32-11 43-17 18-16 41-6 47 1h21l11 5h66l16 5h36l9 3H170l-17 8H88l-11 3H36Z"/>
+  <path d="M42 201h57m19-1h19M80 180h17l14-6m24-14q8-7 18-5m13 34h33m-61 17h22"/>
+  <path fill="#DC927A" d="M553 107h65l11-6h15q30-26 50-9 23-13 34-4h48v21H655l-16 5h-61Z"/>
+  <path d="M675 122h59m-68 6h17M28 373h42l17-5h66m-80 15h46m-73 5h16"/>
+  <use href="#star" x="75" y="272"/><use href="#star" transform="translate(46 298) scale(.5)"/><use href="#star" transform="translate(580 62) scale(.7)"/>
+  <path d="M111 70v18m-8-9h16m-75 35v10m-5-5h10m579 48v19m-8-10h16m-567 171v7m-4-3h9"/>
+  <path fill="#DC927A" d="m0 545 71-25 30-31 11-3 15-55 5-3 3-31 11 2 4 42 7 2 9 29 23 15 12-6 37 35 98 32 235-114 49 23 42-34 8-52 5-1 4-35 7 2 7 61 12 13 5-30 11-4 4 38 35 6v220H0Z"/>
+  <path fill="url(#cut)" d="m34 544 70-40 30-61 2-40 9-4-5 80-10 9-5 24-23 16Zm633-122 12-83 5 4-1 66Z"/>
+  <path d="m36 543 62-30 14-11 7-37m32 5 4 19 13 7m-38-39-7 39-16 17m-47 29h44l57-27 53-3M680 378l-8 53m40-37 3 28 5 7"/>
+  <path fill="#C3D2D4" d="m0 586 51-17 14-11 24-5 10-10 45 3 54-25 47 6 100 44 258-97 85 5 72-46v223H0Z"/>
+  <path fill="url(#cut)" d="m0 586 51-17 14-11 24-5 10-10 45 3-41 18-51 16-52 23Z"/>
+  <path d="m2 613 73-26 43-4 48-23M48 609l50-12m-34 23 56-12m-10-40 37-10"/>
+</g>
+<!-- Signal cables -->
+<g stroke-width="2">
+  <path d="M538 216C687 229 573 7 778 26M547 221C700 230 604 26 768 43M611 282C770 242 623 12 773-32M551 302C684 334 705 188 815 193M530 317Q678 309 680 264T783 200"/>
+  <use href="#cable" stroke-width="24"/><use href="#cable" stroke="#C3D2D4" stroke-width="19"/><use href="#cable" stroke="#111312" stroke-width="11" stroke-dasharray="1 5"/><use href="#cable" transform="translate(4 4)" stroke-width="1.4"/>
+  <use href="#cable" transform="translate(0 -32)" stroke-width="8"/><use href="#cable" transform="translate(0 -32)" stroke="#DC927A" stroke-width="4"/>
+  <use href="#tail" stroke-width="18"/><use href="#tail" stroke="#469BBA" stroke-width="13"/><use href="#tail" stroke-width="13" stroke-dasharray="1 6"/>
+  <use href="#tail" transform="translate(5 -19)" stroke-width="7"/><use href="#tail" transform="translate(5 -19)" stroke="#DC927A" stroke-width="3"/>
+  <path d="M591 364Q701 499 785 395M576 278C675 375 720 231 790 257M573 304C665 385 721 292 788 292"/>
+  <path d="m646 146 39 17-6 13-40-18zM700 373l4 40 14-1-5-41Z" fill="#EAE3D7"/>
+</g>
+<!-- Chassis and neck -->
+<path fill="#111312" d="M203 648q21-109 116-132l41-147 171-63 136 229 99 75v38Z"/>
+<path fill="#5B3F37" d="m390 410 54-41 85 149-64 22-23-81-14 4Z"/>
+<path fill="url(#rib)" d="m383 464 48-18 22 94-67 42-48-12Z"/>
+<path d="m400 470-21 85m37-81-11 60m80-141 67 109m-59-119 75 121" stroke-width="5"/>
+<use href="#hose" stroke-width="33"/><use href="#hose" stroke-width="28" stroke="#469BBA"/><use href="#hose" stroke-width="27" stroke-dasharray="2 7"/>
+<use href="#hose" transform="translate(38 5)" stroke-width="10"/><use href="#hose" transform="translate(38 5)" stroke-width="5" stroke="#E8C2A7"/>
+<path fill="#EAE3D7" d="M119 654q25-83 74-105l108-36 49 15 32 63 108 62Z"/>
+<path fill="#469BBA" d="m131 637 42-49 48-16 67-41 21 9 24 58-109 34-10 14Z"/>
+<path d="m177 584 16-19 70-24m-82 61 92-40 16 33-48 18m54-63 12 33m-128 32 33-14m-36 22 33-14"/>
+<path fill="#EAE3D7" d="m275 647 13-27 106-70 61-22 79-82 99-4 88 45 44 49v111Z"/>
+<path fill="url(#cut)" d="M299 647q39-50 121-81l67-41-47 122Z"/>
+<path fill="#469BBA" d="m395 648 20-72 112-104 73-16 76 15 89 62v121Z"/>
+<path fill="#111312" d="m402 647 14-68 34-24 39-36 32-16-53 144Z"/>
+<path fill="#EAE3D7" d="m460 650 14-59 63-77 68-26 82 5 74 44v113Z"/>
+<path fill="#C3D2D4" stroke="none" d="M525 642q35-94 104-106l62-3 69 21v90Z"/>
+<path d="m498 601 46-65 73-33 59 3 24 14 60 26m-41-6-10 16 19 10 13-16m-97-36 36 3m16 60 60 31m-60-21 61 31m-61-21 60 31"/>
+<use href="#joint" transform="translate(591 638) scale(1.12)"/>
+<use href="#screw" x="550" y="544"/><use href="#screw" x="682" y="530"/>
+<!-- Head -->
+<g transform="rotate(-9 393 306)">
+  <path fill="#5B3F37" d="m517 180 68 16 29 42-6 117-27 14-1 23-77 35-35-114Z"/>
+  <path fill="#C3D2D4" d="m556 231 50 8 18 22-5 66-21 15-47-4Z"/>
+  <path fill="url(#cut)" d="m594 243 14 5 10 18-4 56-21 10Z"/>
+  <path d="m610 258-4 48m-9 42-33 16m35-9-33 16"/>
+  <path fill="#5B3F37" d="M176 314q-10-77 23-117c72-102 278-107 341-33l29 86-24 112-101 78-125 19-101-46Z"/>
+  <path fill="#EAE3D7" d="m202 288 67 28 173 4 78 59-41 39-108 32-49 33-84-9-31-43 7-49-23-27Z"/>
+  <path fill="#469BBA" d="m217 361 158 14 25-33 99 39-42 35-89 26-47 34-80-10-25-30 47 8 42 9 43-29-8-28-122-16Z" stroke="none"/>
+  <path fill="url(#cut)" d="m223 368 142 2 48-24 66 51-122 23-17-27-123-13Z"/>
+  <path fill="#111312" d="m232 406 15-13 73 15 13 20-21 17-62-15Z"/>
+  <path d="m251 405 56 13m-54-5 55 13m-53-5 53 13" stroke="#C3D2D4" stroke-width="3"/>
+  <path d="m221 430 21 26 59 11 14-10m47-43 10 15 42-13 15-19 31-7m-72 22 27-11"/>
+  <use href="#screw" x="337" y="450"/><use href="#screw" x="225" y="395"/>
+  <path fill="#C3D2D4" d="M165 237q9-63 76-92c72-33 146-51 237-30l51 18 39 37 11 72-81 35-73 34-20 46-34 19-176-25-26-24Z"/>
+  <path fill="#EAE3D7" stroke="none" d="M167 233q12-56 73-85c69-33 146-51 237-30l27 12-92 19-55 64-79-10Z"/>
+  <path fill="#469BBA" stroke="none" d="m395 224 32-58 68-32 28 4 37 34 13 60-104 34Z"/>
+  <path fill="url(#dots)" stroke="none" d="m402 225 30-56 69-32 28 4 32 31 13 60-104 34Z"/>
+  <path d="m204 193 32-30 48-16 21 5 27-11 17-18m4 86 53-66 59-25m-99 96 53-65 64-24m-75 83 21-36 65-26 38 9 22 26m-89-5 40-14 28 10m-68 12 36-13m-36 22 32-12m-228-19 19-5m-69 36 57-17" stroke-width="1.6"/>
+  <path fill="#EAE3D7" d="m225 196 51-15 45 2 17 9-15 11-64-2Z"/>
+  <path fill="#111312" d="m165 227 31-30 137 10 74 28 27 32-17 66-47 41-161-16-40-30Z"/>
+  <path fill="#EAE3D7" d="m148 230 30-26 124 17 79 19 20 16-10 77-28 30-154-12-53-22-11-19Z"/>
+  <path fill="#469BBA" d="m150 312 44 20 155 12 44-34-4 23-27 28-152-12-53-21Z"/>
+  <path fill="#111312" d="m160 244 17-24 95 12 102 23 10 12-6 52-22 25-145-11-42-14-11-18Z"/>
+  <path fill="#111312" d="m179 230 84 12 95 21 13 14-1 15-200-32Z" stroke="none"/>
+  <path d="m181 231 23 29m4-23 45 60m45-40 39 52m-28-52 20 26" stroke="#469BBA" stroke-width="2"/>
+  <path fill="#E8C2A7" d="m175 268 36 7 1 25-34-6-5-17Zm55 10 128 13-3 25-123-12Z"/>
+  <path d="m193 271 2 27m46-18 2 25m91-15-2 24m9-23-2 24" stroke-width="1.3"/>
+  <path fill="#C3D2D4" d="m211 271 17 7 4 29-6 36-17-3 6-36Z"/>
+  <path d="m277 342 57 5m-71-6 8 1m-87-10 14 5m188-76 5 5-3 22"/>
+  <use href="#screw" x="172" y="211"/><use href="#screw" x="365" y="249"/><use href="#screw" x="360" y="352"/>
+  <!-- Receiver strut and earpiece -->
+  <path fill="#C3D2D4" d="m468 222 35-56 25-95 14 1-13 107-18 60Z"/>
+  <path fill="#EAE3D7" d="m500 221 22-135 15-1-8 93-15 54Z"/>
+  <path d="m535 72 6-54" stroke-width="6"/><path d="m535 72 6-54" stroke="#DC927A" stroke-width="2"/>
+  <rect x="529" y="54" width="16" height="37" rx="4" fill="#E8C2A7" transform="rotate(6 537 72)"/>
+  <path fill="#5B3F37" d="m423 244 50-30 63 10 30 62-22 78-64 58-41-3-42-64 21-30Z"/>
+  <path fill="#EAE3D7" d="m393 365 27-31 35 41-2 25-65 22-16-18Z"/>
+  <path d="m386 400 34-36 15 18-9 12-30 12Z" fill="#111312"/>
+  <use href="#joint" transform="translate(494 301) scale(1.08)"/>
+  <path d="M446 254q42-44 93 1M434 317l12 24" stroke="#EAE3D7" stroke-width="4"/>
+  <path fill="#DC927A" d="m429 188 8-12 16-6-7 12Zm-9 17 5-10 17-7-6 11Z"/>
+  <path d="m261 147 14-12m58 62 18-26m-8 28 13-20m24 36 12-17m-6 18 7-10m-153 175 6 10m2-9 4 8m75 9 8 2m126 6 10 1" stroke-width="1.25"/>
+</g>
+<path d="M560 357C582 467 711 430 753 497M563 345C576 459 703 407 769 490" stroke-width="5"/>
+<path d="M560 357C582 467 711 430 753 497" stroke="#DC927A" stroke-width="2"/>
+</svg>

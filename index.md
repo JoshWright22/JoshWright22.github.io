@@ -1,136 +1,139 @@
 # Josh Wright
 
-> Josh Wright is an AI engineer finishing a B.S. in Computer Science at Arizona State University in May 2027. His jam games have placed #9 of 2,253 in the Brackeys Game Jam and 2nd at the AZ Game Cup, and he is expanding his roguelike AtOMoC SHeLiS into a Steam release. At Pixel Pirate Studio he builds animation tools for Maya, Blender, Unreal Engine and Cinema 4D and made the markerless motion capture pipeline 2.8x faster at the same accuracy.
+> Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.
 
-Looking for: New grad game developer roles starting May 2027 at game and animation studios, in gameplay programming, technical animation, animation tools and AI for games.
+I'm looking for AI engineering roles in model evaluation, red teaming and robotics.
 
-Email: joshwright0322@gmail.com
-Location: Tempe, Arizona
-YouTube: https://www.youtube.com/@JoshWright_Dev
-Twitter: https://x.com/joshwright_dev
-Instagram: https://www.instagram.com/joshwrightisoninsta/
-GitHub: https://github.com/JoshWright22
-LinkedIn: https://www.linkedin.com/in/joshua-wright-a94143338/
+[Email Josh](mailto:joshwright0322@gmail.com) / [Resume](https://joshwright22.github.io/assets/Josh_Wright_Resume.pdf) / [Profile](https://joshwright22.github.io/profile/)
 
 ## About
 
-Hey, I'm Josh. I'm an AI engineer graduating from Arizona State University in May 2027 with a B.S. in Computer Science. At UNOMi I own the markerless motion capture that turns camera footage into 3D animation, and I made it 2.8x faster at the same accuracy. I also build our animation tools for Maya, Blender and Unreal. Outside work I train AI agents, like the PPO bot I trained by self-play on my own CUDA Battlecode simulator. I still make games with a team on a jam deadline, and Trust No One placed #9 out of 2,253 entries in the Brackeys Game Jam. If you're hiring for AI engineering, reach out!
+I review code written by language models for DataAnnotation. I look for bugs and cases where the answer sounds right but the code doesn't work. I want to work on AI safety. I'm interested in red teaming and figuring out when an agent does something it shouldn't.
 
-## Skills
+I'm working on humanoid motion tracking and testing robot controllers.
 
-- AI / ML Engineering: PyTorch, CUDA, Python, Reinforcement Learning (PPO, Self-Play), Model Fine-Tuning, Computer Vision, Time-Series Forecasting, LLM Evaluation, AI Agents (MCP), Azure GPU Hosting, C++
-- Animation Tools: Python, Plugin Development, Maya, Blender, Cinema 4D, Unreal Engine, Keyframe Animation
-- Gameplay Systems: C#, Unity, Godot, Unreal Engine, Procedural Generation, Multiplayer Networking
-- Software Engineering: C++, TypeScript, React, Docker, Microsoft Azure, AWS, Git, CI, Team Leadership, Agile Sprints
-
-## Work
+## Projects
 
 ### UNOMi
 
-2.8x faster motion capture, same accuracy. AI Engineering, August 2026 - Present.
+Computer vision / Since August 2026
 
-I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I own the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation, and I run sprints for the 5-person team. I benchmarked markerless motion capture pipelines on real clips and picked the one the team now uses by default. Then I made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models, which I run in production on Microsoft Azure GPUs. When Azure had no A100s, I went to other GPU providers myself and built a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.
+For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.
 
-Skills: Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools
-Page: https://joshwright22.github.io/projects/unomi/
-Link: https://getunomi.com/3d-lip-sync/
+Computer Vision, Motion Capture, Model Fine-Tuning, Benchmarking, GPU Optimization, Microsoft Azure, Python, CI, Animation Tools
 
-### Trust No One
-
-Placed #9 of 2,253 games. Game Development, August 2026.
-
-I recruited a team of six for the Brackeys Game Jam 2026.2 and we shipped this Unity game in one week. I led design and decided what made the cut. I also designed the core combat, programmed the party members and their upgrade systems in C#, drew some of the items and built the game's promo website. It placed #9 out of 2,253 entries and was the 14th most popular, and Brackeys mentioned it in their jam video.
-
-Skills: Team Leadership, Project Planning, C#, Unity, Gameplay Programming, Systems Design
-Page: https://joshwright22.github.io/projects/trust-no-one/
-Link: https://hozer347.itch.io/trust-no-one
+[Project page](https://joshwright22.github.io/projects/unomi/) / [External link](https://getunomi.com/3d-lip-sync/)
 
 ### nanoTSFM Forecasting
 
-Holds the nanoTSFM world record. Time-Series Forecasting, November 2026.
+Model evaluation / November 2026
 
-I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.
+A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.
 
-Skills: PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
-Page: https://joshwright22.github.io/projects/nanotsfm-forecasting/
-Link: https://abel-ai-lab.github.io/nanoTSFM/
+PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation
 
-### There's No Place Like 127.0.0.1
-
-Highest scored pitch at the AZ Game Cup. Game Development, September 2026.
-
-I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.
-
-Skills: Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Procedural Generation
-Page: https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/
-Link: https://joshwright.itch.io/theres-no-place-like-127001
-
-### Cambridge Battlecode 2026
-
-Mined 110,000 ladder matches, trained on 6M turns. Reinforcement Learning, October 2026.
-
-I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot's choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.
-
-Skills: CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulation, Data Pipelines, Decision Trees
-Page: https://joshwright22.github.io/projects/cambridge-battlecode-2026/
-Link: https://2026a.battlecode.co.uk/
+[Project page](https://joshwright22.github.io/projects/nanotsfm-forecasting/) / [External link](https://abel-ai-lab.github.io/nanoTSFM/)
 
 ### FIREFIGHTER
 
-Lets AI agents share one PC without crashing it. AI Developer Tools, November 2026.
+Agent tools / November 2026
 
-I built FIREFIGHTER so several AI agents can share the GPU, CPU and RAM of one computer without crashing each other, and the person using the PC always comes first. Agents hand it their heavy jobs, which wait in one line and start when they fit, judged by what the agent asked for and what the same command used before. Part of the machine is always kept free for you, and when you start typing, open a game or join a call, that share grows and the jobs pause or save their progress, then continue when you are done. Claude Code, Codex, Gemini CLI, Cursor and other agents queue jobs through its MCP server on Windows, macOS and Linux.
+I built FIREFIGHTER so I could use my computer while several AI agents run jobs on it. It looks at how much GPU, CPU and RAM the same command used before and starts each job when it fits. If I start a game or join a call it pauses jobs or saves their progress. They pick up where they left off when I'm done.
 
-Skills: Go, MCP, Job Scheduling, GPU Resource Management
-Page: https://joshwright22.github.io/projects/firefighter/
-Link: https://github.com/JoshWright22/FIREFIGHTER
+Go, MCP, Job Scheduling, GPU Resource Management
+
+[Project page](https://joshwright22.github.io/projects/firefighter/) / [External link](https://github.com/JoshWright22/FIREFIGHTER)
+
+### Cambridge Battlecode 2026
+
+Reinforcement learning / October 2026
+
+I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.
+
+CUDA, C++, Python, Reinforcement Learning, PPO, Self-Play, GPU Simulation, Data Pipelines, Decision Trees
+
+[Project page](https://joshwright22.github.io/projects/cambridge-battlecode-2026/) / [External link](https://2026a.battlecode.co.uk/)
+
+### Trust No One
+
+Game development / August 2026
+
+I put together a team of six for the Brackeys Game Jam. We made Trust No One in Unity in a week. I designed the combat and programmed the party members and upgrades in C#.
+
+Team Leadership, Project Planning, C#, Unity, Gameplay Programming, Systems Design
+
+[Project page](https://joshwright22.github.io/projects/trust-no-one/) / [External link](https://hozer347.itch.io/trust-no-one)
+
+### There's No Place Like 127.0.0.1
+
+Game development / September 2026
+
+I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.
+
+Team Leadership, Project Planning, Pitching & Presenting, C#, Unity, Procedural Generation
+
+[Project page](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/) / [External link](https://joshwright.itch.io/theres-no-place-like-127001)
 
 ### AtOMoC SHeLiS
 
-Placed #12 of 150 games. Game Development, August 2026.
+Game development / August 2026
 
-I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.
+I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.
 
-Skills: Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration
-Page: https://joshwright22.github.io/projects/atomoc-shelis/
-Link: https://joshwright.itch.io/atomoc-shelis
+Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration
+
+[Project page](https://joshwright22.github.io/projects/atomoc-shelis/) / [External link](https://joshwright.itch.io/atomoc-shelis)
 
 ### Gob Spin
 
-Placed #140 of 3,498 games. Game Development, June 2026.
+Game development / June 2026
 
-I led a small team through this one week build, a physics based action game where you play as a goblin who spins. I directed the design, split the work across the team, and implemented core systems alongside them. We placed #140 out of 3,498 entries in The Very Serious Juniper Dev Game Jam.
+You play as a goblin who spins. I led a small team and helped program the game in Unity for The Very Serious Juniper Dev Game Jam.
 
-Skills: Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game Design
-Page: https://joshwright22.github.io/projects/gob-spin/
-Link: https://hozer347.itch.io/gobspin
+Team Leadership, C#, Unity, Physics Systems, Gameplay Programming, Game Design
 
-### Game Dev Club Club
-
-Created a club across 104 universities. Web Development, 2026.
-
-I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.
-
-Skills: React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leadership, UI/UX Design
-Page: https://joshwright22.github.io/projects/game-dev-club-club/
-Link: https://gamedevclubclub.com/
+[Project page](https://joshwright22.github.io/projects/gob-spin/) / [External link](https://hozer347.itch.io/gobspin)
 
 ### Slush Rush
 
-Placed #69 of 434 games. Game Development, June 2026.
+Game development / June 2026
 
-I designed and implemented the core mechanics while directing a small team through a one week build. I set the scope, decided early what to leave out, and shipped polished systems under a tight deadline. We placed #69 out of 434 entries in Comfy Jam: Summer.
+I led a small team for the summer Comfy Jam. I designed and programmed the main mechanics in Godot. We had a week to finish the game.
 
-Skills: Team Leadership, Project Planning, Python, Godot, Gameplay Programming, Systems Design
-Page: https://joshwright22.github.io/projects/slush-rush/
-Link: https://joshwright.itch.io/slush-rush
+Team Leadership, Project Planning, Python, Godot, Gameplay Programming, Systems Design
+
+[Project page](https://joshwright22.github.io/projects/slush-rush/) / [External link](https://joshwright.itch.io/slush-rush)
+
+### Game Dev Club Club
+
+Web development / 2026
+
+I helped start Game Dev Club Club and plan events with the other organizers. I built the contact page in React. Each planet links to a different platform and the sun opens a message form.
+
+React, JavaScript, HTML/CSS, Cross-Functional Collaboration, Team Leadership, UI/UX Design
+
+[Project page](https://joshwright22.github.io/projects/game-dev-club-club/) / [External link](https://gamedevclubclub.com/)
 
 ### 3D Animation Reel
 
-TV quality animation. 3D Animation, September 2025.
+3D animation / September 2025
 
-Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.
+I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.
 
-Skills: 3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
-Page: https://joshwright22.github.io/projects/3d-animation-reel/
-Link: https://vimeo.com/1035906176
+3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation
+
+[Project page](https://joshwright22.github.io/projects/3d-animation-reel/) / [External link](https://vimeo.com/1035906176)
+
+## Skills
+
+- **Machine learning** / PyTorch, Computer vision, LLM evaluation, Reinforcement learning, Forecasting
+- **Systems** / Python, CUDA, C++, Go, MCP, Docker, Azure, Google Cloud
+- **Games and animation** / Unity, Godot, C#, Maya, Blender, Unreal Engine
+
+## Elsewhere
+
+- [YouTube](https://www.youtube.com/@JoshWright_Dev)
+- [Twitter](https://x.com/joshwright_dev)
+- [Instagram](https://www.instagram.com/joshwrightisoninsta/)
+- [GitHub](https://github.com/JoshWright22)
+- [LinkedIn](https://www.linkedin.com/in/joshua-wright-a94143338/)
