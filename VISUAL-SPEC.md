@@ -28,6 +28,7 @@ Josh 12/18: "capitalization needs to be standardized".
 - **Title Case**, Chicago style, is used for display text: the tagline, headlines, project titles, eyebrows, nav, link
   labels, footer headings and stat labels.
 - **Sentence case** is used for body text: summaries, descriptions, About, captions and tooltips.
+- Headings and display text never end in a period (Josh 12/18: "Say Hello. I thought we decided not to copy the dot"). Sentences in body text keep theirs.
 - Names keep their own spelling, such as UNOMi, nanoTSFM, AtOMoC SHeLiS and FIREFIGHTER.
 - The case is written in the data and components, using the `title()` helper in App.tsx. Never use CSS text-transform.
 
@@ -64,8 +65,8 @@ The grid is `repeat(auto-fill, minmax(280px, 1fr))` and all cards are the same h
 
 ## Motion
 
-- **On scroll:** scrubbed to scroll with GSAP ScrollTrigger and Lenis. Blocks fade and rise as they enter, using transform and opacity only.
-- **Project modules:** on landscape screens 735px and wider, each module is exactly one screen tall under the nav with its content centered. Lenis Snap, in proximity mode, settles the page on the nearer module or on More Projects when the wheel stops. It only answers the wheel and touch, never the app's own scrolls. Every link to #work lands on the first module.
+- **On scroll:** plain native scrolling, with no smoothing and no snapping (Josh 12/18: "I like normal scrolling"). Effects are scrubbed to the scroll with GSAP ScrollTrigger. Blocks fade and rise as they enter, using transform and opacity only.
+- **Project modules:** on landscape screens 735px and wider, each module is exactly one screen tall under the nav with its content centered. Nothing snaps or pulls the page onto a module. Every link to #work lands on the first module.
 - **Between pages:** a project opens over the home page with no reload, like an App Store card (web/src/Overlay.tsx).
   - Its video box and title grow from the card or module that was clicked. The card underneath is hidden while its moving copy is out.
   - In the first half, the dark ground covers the home page. In the second half, the project's text fades in and rises 12px.

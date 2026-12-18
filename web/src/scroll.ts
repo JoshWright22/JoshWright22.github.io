@@ -1,12 +1,11 @@
-// All scroll motion runs through GSAP ScrollTrigger, with Lenis smoothing the wheel.
-// Lenis moves the real page scroll and tells ScrollTrigger on every scroll, and gsap.ticker drives Lenis,
-// so every scrubbed value follows the scroll position frame by frame and nothing jumps on a threshold.
+// All scroll motion runs through GSAP ScrollTrigger on the browser's own scroll. The wheel and touch are native, with no
+// smoothing and no snapping (Josh 12/18: "I like normal scrolling"). Lenis tells ScrollTrigger on every scroll and
+// gsap.ticker drives it, so every scrubbed value follows the scroll position frame by frame.
 import { type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
-import Snap from 'lenis/snap';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
@@ -25,35 +24,15 @@ function appleEase(t: number) {
 // The nav is 3rem tall, and rem follows the window on desktops (styles.css).
 const nav = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
 export let lenis: Lenis | null = null;
-export let snap: Snap | null = null;
-
-// Josh 12/18: "we want each project to fill up the page and nothing to get cut off while scrolling". On landscape
-// screens each project module is one screen tall under the nav (styles.css), and when the wheel stops between two
-// of them the page settles on the nearer one, so a project is never left half on screen. More Projects is a stop too,
-// so leaving the last module settles forward instead of pulling back. Snapping only answers the wheel and touch, never
-// a scroll the app makes itself, so links and the project layer land where they aim.
-const LANDSCAPE = '(min-aspect-ratio: 1/1) and (min-width: 735px)';
-const stops = () => [...document.querySelectorAll<HTMLElement>('#work > section, #more')];
-function startSnap(l: Lenis) {
-    snap = new Snap(l, { type: 'proximity', distanceThreshold: '50%', debounce: 150, duration: 0.8, easing: appleEase });
-    let remove: (() => void)[] = [];
-    const place = () => {
-        remove.forEach(r => r()); remove = [];
-        if (!matchMedia(LANDSCAPE).matches) return;
-        for (const el of stops()) remove.push(snap!.add(Math.round(el.getBoundingClientRect().top + scrollY - nav())));
-    };
-    new ResizeObserver(place).observe(document.body);
-    place();
-}
-
 export function startLenis() {
     if (!matchMedia(MOTION_OK).matches) return;
-    // No Lenis anchor handling: the app's own click handler sends every in-page link through scrollToHash.
-    lenis = new Lenis({ lerp: 0.12 });
+    // Josh 12/18: "I like normal scrolling". The wheel and touch scroll natively, with no smoothing and no snapping.
+    // Lenis stays only so the project layer can pause the page and links can glide to their section; the app's own
+    // click handler sends every in-page link through scrollToHash, so Lenis handles no anchors itself.
+    lenis = new Lenis({ smoothWheel: false, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis?.raf(time * 1000));
-    startSnap(lenis);
-    if (document.documentElement.dataset.layer) { lenis.stop(); snap?.stop(); }
+    if (document.documentElement.dataset.layer) lenis.stop();
     gsap.ticker.lagSmoothing(0);
 }
 

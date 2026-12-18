@@ -65,11 +65,11 @@ One sentence per project, about what it is, with no numbers or results. Each is 
 | Line | Where | Source |
 |---|---|---|
 | Josh Wright | hero, nav, every tab title, footer copyright line | his name; once in the footer |
-| AI, Robots, Games and Art. | hero tagline, meta description, llms.txt | Josh 12/18: "AI robots game and art" |
+| AI, Robots, Games and Art | hero tagline; the meta description and llms.txt use it as a sentence with its period | Josh 12/18: "AI robots game and art" |
 | Every project description | project pages, llms-full.txt | word for word from the live site's project text, which Josh approved |
 | Every stat number and label | modules, cards | numbers from each project's live text, reviewed in RANKING.md |
 | The nanoTSFM chart caption | nanoTSFM project page | live caption, made neutral |
-| About. More Projects. Skills. Say Hello. | section headlines | labels |
+| About, Projects, More Projects, Skills, Say Hello | section headlines | labels, no trailing period (Josh 12/18) |
 | See the Projects, About, Learn More, Visit Site, Play on itch.io, View Leaderboard, View Competition, View Repository, Watch on YouTube, Copy Address | links and buttons | labels, Title Case |
 | Site, Elsewhere, For Agents | footer headings | labels |
 | © 2026 Josh Wright | footer | the only place his name is in the footer |

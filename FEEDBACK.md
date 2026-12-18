@@ -5,6 +5,16 @@ milestone against this list. Copy rules for every change are in COPY-AUDIT.md.
 
 ## Latest, newest first
 
+- [x] "I like normal scrolling"
+  - Rule: no scroll snap, normal scrolling. The wheel and touch scroll natively, with no smoothing, no snapping and nothing easing the page onto a project. The softer pull from the next entry is gone too.
+  - Each project is still one screen tall, "Projects" still lands on UNOMi, and opening and closing a project is unchanged.
+  - web/tools/snap_test.py now fails if anything snaps. Every wheel step from each project must rest exactly where the wheel left it, and the whole More Projects grid must come on screen.
+- [x] "Say Hello. I thought we decided not to copy the dot"
+  - Rule: no trailing period on headings or display titles. "Say Hello", "Projects", "More Projects", "About", "Skills", the Skills subhead and the hero tagline "AI, Robots, Games and Art" end without one. Sentences in summaries, descriptions and About keep their periods.
+- [x] "the more projects gets cut off I dont like the magent effect is to ostrong"
+  - Superseded by "I like normal scrolling" above. At first the pull was made much gentler. The page only eases onto a project when the wheel rests within 15% of a screen from that project's start, after a 0.4 second pause. Anywhere else it stays exactly where the wheel left it.
+  - More Projects is no longer a stop, so it and everything below it scroll freely and the whole grid comes on screen. Each project is still one screen tall.
+  - web/tools/snap_test.py checks that a small nudge eases back, a bigger scroll stays put, a steady scroll never moves backwards and the last More Projects card comes fully on screen, at 1366x768, 1440x900, 1600x900 and 1920x1080 in Chromium and Firefox.
 - [x] "we want each project to fill up the page and nothing to get cut off while scrolling especially when I click projects it should go to unomi not the projects text"
   - On computer screens each project is exactly one screen tall under the nav, with its title, video and numbers centered in it.
   - When the wheel stops between two projects, the page settles on the nearer one, so a project is never left half on screen. Past the last project it settles on More Projects. Phones scroll freely as before.

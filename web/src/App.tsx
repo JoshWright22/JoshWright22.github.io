@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
 import { PersonStanding, Cpu, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
-import { lenis, snap, scrollToHash, useScrollMotion } from './scroll';
+import { lenis, scrollToHash, useScrollMotion } from './scroll';
 import { DURATION, EASE, Fade, useOverlayMotion, type How, type Phase } from './Overlay';
 import { animate } from 'motion';
 import { useAutoplayVideo } from './useAutoplayVideo';
@@ -163,7 +163,7 @@ function Hero() {
 function About() {
     return <section id="about" className={CONTAINER + ' ' + SECTION + ' grid content-center text-center md:min-h-[80svh]'} aria-labelledby="about-title">
         <div className="mx-auto grid max-w-[42.5rem] gap-6" data-reveal>
-            <h2 id="about-title" className={HEADLINE}>About.</h2>
+            <h2 id="about-title" className={HEADLINE}>About</h2>
             <p className="text-[1.1875rem]/[1.5] text-soft md:text-[1.3125rem]/[1.5]">{c.about}</p>
         </div>
     </section>;
@@ -219,7 +219,7 @@ function Card({ p }: { p: Project }) {
 }
 function More() {
     return <section className={CONTAINER + ' ' + SECTION} id="more" aria-labelledby="more-title">
-        <h2 id="more-title" className="text-shelf" data-reveal>More Projects.</h2>
+        <h2 id="more-title" className="text-shelf" data-reveal>More Projects</h2>
         <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(17.5rem,1fr))] gap-5">
             {rest.map(p => <li key={p.slug} data-reveal><Card p={p} /></li>)}
         </ul>
@@ -259,8 +259,8 @@ export function Skills() {
     const stack = c.stack as { title: string; tools: string[] }[];
     return <section id="skills" className={CONTAINER + ' ' + SECTION + ' text-center'} aria-labelledby="skills-title">
         <div data-reveal>
-            <h2 id="skills-title" className={HEADLINE}>Skills.</h2>
-            <p className={SUBHEAD + ' mt-3'}>Tools and Methods Across the Projects.</p>
+            <h2 id="skills-title" className={HEADLINE}>Skills</h2>
+            <p className={SUBHEAD + ' mt-3'}>Tools and Methods Across the Projects</p>
         </div>
         <div className="mx-auto mt-14 grid max-w-[62.5rem] gap-12">{stack.map(s =>
             <div key={s.title} data-reveal>
@@ -283,7 +283,7 @@ function Contact() {
     ];
     return <section id="contact" className={CONTAINER + ' ' + SECTION + ' text-center'} aria-labelledby="contact-title">
         <div data-reveal>
-            <h2 id="contact-title" className={HEADLINE}>Say Hello.</h2>
+            <h2 id="contact-title" className={HEADLINE}>Say Hello</h2>
             <a className="group mx-auto mt-12 flex w-fit items-center gap-4 rounded-media bg-panel px-7 py-5 text-fg hover:no-underline" href={link('YouTube')}>
                 <span className="text-[#ff3b30]"><Logo icon={siYoutube} size={44} /></span>
                 <span className="text-left"><span className="block text-label text-grey">YouTube</span><span className="text-[1.3125rem] font-semibold group-hover:text-sky">Watch on YouTube<span aria-hidden="true"> ›</span></span></span>
@@ -406,8 +406,8 @@ export default function App({ route }: { route: Route }) {
     useEffect(() => {
         if (layer?.phase === 'closing') return;
         const html = document.documentElement.dataset, on = !!layer && layer.phase === 'open';
-        if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); snap?.stop(); }
-        else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); snap?.start(); } }
+        if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); }
+        else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); } }
         dispatchEvent(new Event('layerchange'));
     }, [layer]);
 
@@ -450,7 +450,7 @@ export default function App({ route }: { route: Route }) {
         <About />
         <Divider />
         <section id="work" className={SECTION} aria-labelledby="work-title">
-            <h2 id="work-title" className={CONTAINER + ' text-shelf'} data-reveal>Projects.</h2>
+            <h2 id="work-title" className={CONTAINER + ' text-shelf'} data-reveal>Projects</h2>
             {featured.map(p => <Module key={p.slug} p={p} />)}
         </section>
         <Divider />
