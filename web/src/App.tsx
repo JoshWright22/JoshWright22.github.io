@@ -8,7 +8,8 @@ import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGod
 import { ScanEye, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
 import { lenis, scrollToHash, useScrollMotion } from './scroll';
-import { Fade, useOverlayMotion, type How, type Phase } from './Overlay';
+import { DURATION, EASE, Fade, useOverlayMotion, type How, type Phase } from './Overlay';
+import { animate } from 'motion';
 import { useAutoplayVideo } from './useAutoplayVideo';
 
 /* ---------- Data ---------- */
@@ -318,6 +319,7 @@ function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: 
     const i = projects.findIndex(x => x.slug === layer.slug), p = projects[i], next = projects[(i + 1) % projects.length];
     const refs = { layer: useRef<HTMLDivElement>(null), ground: useRef<HTMLDivElement>(null), media: useRef<HTMLElement>(null), title: useRef<HTMLElement>(null) };
     useOverlayMotion(p.slug, layer.how, layer.phase, refs, onClosed);
+    useEffect(() => preload(poster(next.img)), [next.img]);
     return <div ref={refs.layer} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div ref={refs.ground} className="fixed inset-0 bg-ink" aria-hidden="true" />
         <article className="relative pt-nav">
@@ -353,6 +355,9 @@ export function routeOf(pathname: string): Route {
     return { kind: 'home' };
 }
 
+// One id per page load. History entries the app pushed carry it with a count of projects opened since home, so
+// "All Projects" can step back over all of them, and an entry left by an earlier load of the page is never trusted.
+const LOAD = Math.random();
 const slugOf = (pathname: string) => pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/)?.[1] ?? null;
 
 export default function App({ route }: { route: Route }) {
@@ -366,7 +371,10 @@ export default function App({ route }: { route: Route }) {
         const was = current.current;
         if (was && was.slug === slug && was.phase === 'open') return;
         const how: How = was && was.phase === 'open' ? 'swap' : 'morph';
-        setLayer({ slug, how, phase: 'open' });
+        const article = how === 'swap' ? document.querySelector<HTMLElement>('[role=dialog] article') : null;
+        if (!article) { setLayer({ slug, how, phase: 'open' }); return; }
+        animate(1, 0, { duration: DURATION / 2, ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
+            onComplete: () => setLayer({ slug, how, phase: 'open' }) });
     }, []);
     const close = useCallback((how: How = 'morph', hash?: string) => {
         const was = current.current;
@@ -376,7 +384,8 @@ export default function App({ route }: { route: Route }) {
     // "‹ All Projects" and Escape step back through the app's own history when there is some, so the browser's back
     // and forward buttons stay in step; after a direct visit they go home instead.
     const leave = useCallback(() => {
-        if (history.state?.app) history.back();
+        const s = history.state;
+        if (s?.app && s.doc === LOAD) history.go(-s.app);
         else { history.replaceState(null, '', '/'); close('morph'); }
     }, [close]);
     const onClosed = useCallback(() => {
@@ -387,6 +396,7 @@ export default function App({ route }: { route: Route }) {
 
     // Page scrolling pauses while a project is open, and the page under it is inert.
     useEffect(() => {
+        if (layer?.phase === 'closing') return;
         const html = document.documentElement.dataset, on = !!layer && layer.phase === 'open';
         if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); }
         else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); } }
@@ -402,7 +412,8 @@ export default function App({ route }: { route: Route }) {
             const slug = slugOf(a.pathname);
             if (slug) {
                 e.preventDefault();
-                history.pushState({ app: 1 }, '', a.pathname);
+                const s = history.state;
+                history.pushState({ app: (s?.doc === LOAD ? s.app ?? 0 : 0) + 1, doc: LOAD }, '', a.pathname);
                 open(slug);
             } else if (a.pathname === '/' && current.current) {
                 e.preventDefault();

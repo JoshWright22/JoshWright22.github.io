@@ -8,7 +8,14 @@ milestone against this list. Copy rules for every change are in COPY-AUDIT.md.
 - [x] "https://www.youtube.com/@JoshWrightDev is the youtube link"
   - Every YouTube link, in the site, the discovery files and the GitHub profile, points to @JoshWrightDev. The old @JoshWright_Dev is gone. No clip came from YouTube; all are local recordings in assets/.
 - [x] "maybe ask fable or sonnet gpt or gemini?"
-  - An independent Opus reviewer read the transition code and drove the site without seeing these notes. GPT was still at its usage limit.
+  - An independent Opus reviewer read the transition code and drove the site without seeing these notes. GPT was still at its usage limit. All six of its findings are fixed:
+    - "All Projects" and Esc now leave every project opened since home, not just one, so they no longer reopen the previous project after "Next Project".
+    - A project scrolled away from its video closes with a fade instead of a box falling in from off screen.
+    - A card caught halfway through its scroll fade-in keeps its brightness through the morph.
+    - "Next Project" fades the old project out before the new one fades in, and the next poster is preloaded.
+    - Home videos stay paused until the layer is gone, so they don't restart decoding mid-morph.
+    - The still frame stays until the clip really sits at the handed-over time. The test now serves videos with range requests, as GitHub Pages does, so the handoff is judged the way visitors get it.
+  - One more found by the test after that: going back into UNOMi showed an empty video box for one frame, because a video under visibility:hidden stops painting. The card is now hidden with opacity instead.
 - [x] "still non seamless transitions keep working but you can push it after and get the readme working"
   - The card under the moving box is now hidden while it flies, so there is no ghost copy. The two pages no longer blend: the home page goes under the ground in the first half and the project text comes in during the second half. Titles scale evenly instead of stretching.
 - [x] "going back to all projects isnt smooth but to a project is"

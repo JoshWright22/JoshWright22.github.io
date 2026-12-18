@@ -14,6 +14,10 @@ link), this test records a video and samples the moving box on every animation f
 - a flash: a video frame whose brightness leaves both neighbors by more than 12 levels (frames where the
   recorder caught an unpainted white tile are counted apart, see flashes())
 - a video not playing on screen after opening, or after coming back
+- a clip that restarts or freezes instead of carrying on across the handoff (videos are served with Range support,
+  as on GitHub Pages)
+- "All Projects" after "Next Project" not reaching the home page, or a card left hidden
+- going back from a scrolled-down project with the box flying in from off screen
 - a full scroll of the home page with a flash
 
 One run per browser also plays every animation at a tenth of its speed (page clocks slowed), so each step of the morph
@@ -22,7 +26,10 @@ lands on several video frames for a frame-by-frame look. Playwright records at 2
     py -3.12 web/tools/transitions_test.py [base-url] [outdir]
 """
 import json
+import mimetypes
 import os
+import re
+import time
 import shutil
 import subprocess
 import sys
@@ -33,6 +40,53 @@ from playwright.sync_api import sync_playwright
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8802").rstrip("/")
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else r"C:\Users\awsom\Downloads\site-redo-2026-12-18\opus\transitions")
 SIZE = {"width": 1280, "height": 800}
+REPO = Path(__file__).resolve().parents[2]
+
+# Video time of the clip in a box. The handoff must carry it across: the clip may not restart or freeze.
+VTIME = """sel => { const v = document.querySelector(sel + ' video'); return v ? [v.currentTime, v.duration || 0] : null; }"""
+
+
+def serve_ranges(ctx):
+    """GitHub Pages answers Range requests with 206, which lets a video seek straight to a time. A plain local server
+    answers 200 and the seek falls back to 0, which is the server, not the site. Videos are served from the repo with
+    Range support so the test sees what visitors get."""
+    def handle(route):
+        path = REPO / route.request.url.split("://", 1)[1].split("/", 1)[1].split("?")[0]
+        if not path.is_file():
+            return route.continue_()
+        data = path.read_bytes()
+        m = re.match(r"bytes=(\d*)-(\d*)", route.request.headers.get("range", ""))
+        kind = mimetypes.guess_type(path.name)[0] or "video/webm"
+        if not m:
+            return route.fulfill(status=200, body=data, headers={"Content-Type": kind, "Accept-Ranges": "bytes"})
+        a = int(m.group(1) or 0)
+        b = int(m.group(2)) if m.group(2) else len(data) - 1
+        return route.fulfill(status=206, body=data[a:b + 1], headers={
+            "Content-Type": kind, "Accept-Ranges": "bytes", "Content-Range": f"bytes {a}-{b}/{len(data)}"})
+    if BASE.startswith("http://127.0.0.1") or BASE.startswith("http://localhost"):
+        ctx.route(re.compile(r".*\.(webm|mp4)(\?.*)?$"), handle)
+
+
+def finish(ctx, browser):
+    """Closes a run. Playwright's Firefox driver sometimes throws while closing a context ("_maybeDontRestoreTabs"),
+    an error inside the driver, not the page; the browser is closed either way."""
+    try:
+        ctx.close()
+    except Exception as e:
+        print(f"   (driver error while closing, ignored: {str(e)[:80]})", flush=True)
+    try:
+        browser.close()
+    except Exception:
+        pass
+
+
+def clip_jump(before, after, seconds):
+    """How far the clip is from where it should be after `seconds` of play, allowing for the loop. None if unknown."""
+    if not before or not after or not after[1]:
+        return None
+    want = (before[0] + seconds) % after[1]
+    d = abs(after[0] - want)
+    return min(d, after[1] - d)
 # TRANSITIONS_HEADED=firefox runs that browser in a real window with its normal compositor instead of headless;
 # TRANSITIONS_BROWSERS=firefox runs only that browser.
 HEADED = False
@@ -56,7 +110,7 @@ SAMPLE = """slug => { window.__s = []; window.__mo && window.__mo.disconnect();
     const m = document.querySelector('[data-size=detail]'), t = document.querySelector(`[data-src-media="${slug}"]`).getBoundingClientRect();
     const r = m && m.getBoundingClientRect();
     window.__s.push({ at: performance.now(), y: scrollY, m: r ? [r.left, r.top, r.width] : null, t: [t.left, t.top, t.width],
-      ghost: getComputedStyle(document.querySelector(`[data-src-media="${slug}"]`)).visibility !== 'hidden' });
+      ghost: getComputedStyle(document.querySelector(`[data-src-media="${slug}"]`)).opacity !== '0' });
   });
   window.__mo.observe(document.body, { attributes: true, attributeFilter: ['style'], subtree: true }); }"""
 PLAYING = ("[...document.querySelectorAll('video')].filter(v => { const r = v.getBoundingClientRect(); "
@@ -139,6 +193,7 @@ def one_case(pw, kind, slug, src, back, slow=False):
     tmp = OUT / f"_{name}"
     browser = getattr(pw, kind).launch(headless=not HEADED)
     ctx = browser.new_context(viewport=SIZE, record_video_dir=str(tmp), record_video_size=SIZE)
+    serve_ranges(ctx)
     if slow:
         ctx.add_init_script(SLOW)
     page = ctx.new_page()
@@ -152,8 +207,10 @@ def one_case(pw, kind, slug, src, back, slow=False):
     page.evaluate("window.__marker = 1")
     y0 = page.evaluate("scrollY")
     page.evaluate(SAMPLE, slug)
+    v0, t0 = page.evaluate(VTIME, f'[data-src-media="{slug}"]'), time.monotonic()
     link.click()
     page.wait_for_timeout(wait)
+    v1, t1 = page.evaluate(VTIME, "[data-size=detail]"), time.monotonic()
     page.evaluate("window.__mo.disconnect()")
     fwd = page.evaluate("window.__s")
     opened = {"url": page.url, "title": page.title(), "playing": page.evaluate(PLAYING)}
@@ -163,14 +220,16 @@ def one_case(pw, kind, slug, src, back, slow=False):
     else:
         page.locator("[role=dialog] a", has_text="All Projects").click()
     page.wait_for_timeout(wait)
+    v2, t2 = page.evaluate(VTIME, f'[data-src-media="{slug}"]'), time.monotonic()
     page.evaluate("window.__mo.disconnect()")
     rev = page.evaluate("window.__s")
     home = {"url": page.url, "title": page.title(), "playing": page.evaluate(PLAYING), "y": page.evaluate("scrollY"),
             "marker": page.evaluate("window.__marker"), "layer": page.evaluate("!!document.querySelector('[role=dialog]')")}
-    ctx.close()
-    browser.close()
+    finish(ctx, browser)
     video = OUT / f"{name}.webm"
-    shutil.move(str(next(tmp.glob("*.webm"))), video)
+    rec = next(tmp.glob("*.webm"), None)
+    if rec:
+        shutil.move(str(rec), video)
     shutil.rmtree(tmp, ignore_errors=True)
 
     problems = []
@@ -188,13 +247,91 @@ def one_case(pw, kind, slug, src, back, slow=False):
         problems.append(f"videos on the project {opened['playing']}")
     if not home["playing"] or not all(home["playing"]):
         problems.append(f"videos back home {home['playing']}")
+    # Playwright's own calls take time between the reads, so a clip that kept playing can be up to about 0.7 s off.
+    for what, a, b, sec in (("open", v0, v1, t1 - t0), ("back", v1, v2, t2 - t1)):
+        j = clip_jump(a, b, sec)
+        if j is not None and j > 0.7:
+            problems.append(f"{what}: the clip did not carry over, {j:.1f} s from where it should be")
     dur = 4500 if slow else 450
     p_open, d_open = path_problems(fwd, True, dur)
     p_back, d_back = path_problems(rev, False, dur)
     problems += ["open: " + p for p in p_open] + ["back: " + p for p in p_back]
-    real, recorder = flashes(video)
+    real, recorder = flashes(video) if rec else (["no recording was saved"], 0)
     problems += ["flash " + f for f in real]
     return name, problems, {"forward": fwd, "back": rev, "dropped_frames": {"open": d_open, "back": d_back}, "recorder_frames": recorder}
+
+
+def next_then_all(pw, kind):
+    """Opens UNOMi, moves on with Next Project, then leaves with "All Projects": that must reach the home page."""
+    browser = getattr(pw, kind).launch(headless=not HEADED)
+    ctx = browser.new_context(viewport=SIZE)
+    serve_ranges(ctx)
+    page = ctx.new_page()
+    page.goto(BASE + "/", wait_until="load")
+    page.wait_for_timeout(1200)
+    link = page.locator("#unomi a[href='/projects/unomi/']").first
+    link.scroll_into_view_if_needed()
+    page.wait_for_timeout(800)
+    page.evaluate("window.__marker = 1")
+    y0 = page.evaluate("scrollY")
+    link.click()
+    page.wait_for_timeout(1000)
+    page.locator("[role=dialog] a", has_text="Next Project").click()
+    page.wait_for_timeout(1200)
+    second = page.url
+    page.locator("[role=dialog] a", has_text="All Projects").click()
+    page.wait_for_timeout(1200)
+    res = {"url": page.url, "layer": page.evaluate("!!document.querySelector('[role=dialog]')"),
+           "y": page.evaluate("scrollY"), "marker": page.evaluate("window.__marker"),
+           "hidden": page.evaluate("[...document.querySelectorAll('[data-src-media],[data-src-title]')].filter(e => e.style.opacity === '0').length")}
+    finish(ctx, browser)
+    problems = []
+    if not second.endswith("/projects/trust-no-one/"):
+        problems.append(f"Next Project went to {second}")
+    if res["url"].rstrip("/") != BASE or res["layer"]:
+        problems.append(f"All Projects ended at {res['url']} with the layer {'open' if res['layer'] else 'closed'}")
+    if res["marker"] != 1:
+        problems.append("the page reloaded")
+    if abs(res["y"] - y0) > 1:
+        problems.append(f"scroll {y0:.0f} before, {res['y']:.0f} after")
+    if res["hidden"]:
+        problems.append(f"{res['hidden']} cards left hidden")
+    return problems
+
+
+def back_after_scrolling(pw, kind):
+    """Scrolls down a project, then goes back: the box must not fly in from off screen, and the card must show."""
+    browser = getattr(pw, kind).launch(headless=not HEADED)
+    ctx = browser.new_context(viewport=SIZE)
+    serve_ranges(ctx)
+    page = ctx.new_page()
+    page.goto(BASE + "/", wait_until="load")
+    page.wait_for_timeout(1200)
+    link = page.locator("#more a[href='/projects/firefighter/']").first
+    link.scroll_into_view_if_needed()
+    page.wait_for_timeout(800)
+    y0 = page.evaluate("scrollY")
+    link.click()
+    page.wait_for_timeout(1000)
+    page.mouse.move(640, 400)
+    page.mouse.wheel(0, 1600)
+    page.wait_for_timeout(800)
+    page.evaluate(SAMPLE, "firefighter")
+    page.go_back()
+    page.wait_for_timeout(1200)
+    page.evaluate("window.__mo.disconnect()")
+    rev = page.evaluate("window.__s")
+    res = {"y": page.evaluate("scrollY"), "layer": page.evaluate("!!document.querySelector('[role=dialog]')"),
+           "card": page.evaluate("getComputedStyle(document.querySelector('[data-src-media=firefighter]')).opacity")}
+    finish(ctx, browser)
+    problems = []
+    on_screen = [s["m"] for s in rev if s["m"] and s["m"][1] < SIZE["height"] and s["m"][1] + s["m"][2] * 9 / 16 > 0]
+    moved = {tuple(round(v) for v in m) for m in on_screen}
+    if len(moved) > 1:
+        problems.append(f"the video box moved on screen while it was scrolled away: {sorted(moved)[:3]}")
+    if res["layer"] or abs(res["y"] - y0) > 1 or res["card"] == "0":
+        problems.append(f"after back: layer {res['layer']}, scroll {y0:.0f} to {res['y']:.0f}, card {res['card']}")
+    return problems
 
 
 def full_scroll(pw, kind):
@@ -211,8 +348,7 @@ def full_scroll(pw, kind):
         page.evaluate(f"window.scrollTo(0, {y})")
         page.wait_for_timeout(16)
     page.wait_for_timeout(500)
-    ctx.close()
-    browser.close()
+    finish(ctx, browser)
     video = OUT / f"{kind}-full-scroll.webm"
     shutil.move(str(next(tmp.glob("*.webm"))), video)
     shutil.rmtree(tmp, ignore_errors=True)
@@ -235,6 +371,11 @@ def main():
                 dr = frames["dropped_frames"]
                 print(f"{'ok  ' if not problems else 'FAIL'} {name}: {'; '.join(problems) or 'clean'} "
                       f"(frames over 25 ms: open {dr['open']}, back {dr['back']}; unpainted recorder frames {frames['recorder_frames']})", flush=True)
+            for name, check in (("next-project-then-all-projects", next_then_all), ("back-after-scrolling-a-project", back_after_scrolling)):
+                problems = check(pw, kind)
+                log[f"{kind}-{name}"] = {"problems": problems}
+                failed += bool(problems)
+                print(f"{'ok  ' if not problems else 'FAIL'} {kind}-{name}: {'; '.join(problems) or 'clean'}", flush=True)
             problems, recorder = full_scroll(pw, kind)
             log[f"{kind}-full-scroll"] = {"problems": problems, "recorder_frames": recorder}
             failed += bool(problems)

@@ -36,9 +36,14 @@ export function handoff(from: HTMLVideoElement | null | undefined, to: HTMLVideo
     let gone = false;
     const remove = () => { if (!gone) { gone = true; still.remove(); } };
     to.muted = true;
-    to.addEventListener('seeked', () => requestAnimationFrame(() => requestAnimationFrame(remove)), { once: true });
+    const t = from.currentTime;
+    const landed = () => {
+        if (Math.abs(to.currentTime - t) < 0.25) requestAnimationFrame(() => requestAnimationFrame(remove));
+        else to.addEventListener('seeked', landed, { once: true });
+    };
+    to.addEventListener('seeked', landed, { once: true });
     setTimeout(remove, 1500);
-    to.currentTime = from.currentTime;
+    to.currentTime = t;
     to.play().catch(() => {});
 }
 
@@ -58,22 +63,29 @@ function bringIntoView(el: HTMLElement) {
 type Refs = { layer: RefObject<HTMLDivElement | null>; ground: RefObject<HTMLDivElement | null>; media: RefObject<HTMLElement | null>; title: RefObject<HTMLElement | null> };
 
 // Runs one open or close. p goes 0 to 1 when opening and 1 to 0 when closing.
-function run(slug: string, how: How, phase: Phase, refs: Refs, done: () => void) {
+function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void) {
+    let how = how0;
     const layer = refs.layer.current!, ground = refs.ground.current!, media = refs.media.current!, title = refs.title.current!;
     const fades = [...layer.querySelectorAll<HTMLElement>('[data-fade]')];
     const opening = phase === 'open';
     if (how === 'none' || reduced()) { done(); return () => {}; }
 
-    let srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
+    const srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
+    const mb = box(media);
+    if (!opening && how === 'morph' && (mb.top + mb.height < 48 || mb.top > innerHeight)) how = 'fade';
     const morph = how === 'morph' && srcMedia && srcTitle;
+    // A fade back shows the card in its place under the fading project.
+    if (!opening && !morph) for (const el of [srcMedia, srcTitle]) if (el) el.style.opacity = '';
     if (morph && !opening) bringIntoView(srcMedia!);
     const a = morph ? box(srcMedia!) : null, b = morph ? box(media) : null;
     const ta = morph ? box(srcTitle!) : null, tb = morph ? box(title) : null;
     // Text scales by its font size on both axes, so a title never stretches.
     const ts = morph ? parseFloat(getComputedStyle(srcTitle!).fontSize) / parseFloat(getComputedStyle(title).fontSize) : 1;
+    const o0 = morph ? parseFloat(getComputedStyle(srcMedia!.closest('[data-reveal]') ?? srcMedia!).opacity) : 1;
     // The card or module the box came from is hidden while its moving copy is out, so there is never a second,
-    // ghost copy under the fading ground. It shows again in the same commit that removes the layer.
-    if (morph) { srcMedia!.style.visibility = 'hidden'; srcTitle!.style.visibility = 'hidden'; }
+    // ghost copy under the fading ground. It shows again in the same commit that removes the layer. Opacity, not
+    // visibility: a video under visibility:hidden stops painting and shows an empty box for a frame when it returns.
+    if (morph) { srcMedia!.style.opacity = '0'; srcTitle!.style.opacity = '0'; }
 
     const flip = (el: HTMLElement, from: Box, to: Box, p: number, radius: boolean) => {
         const sx = from.width / to.width + (1 - from.width / to.width) * p;
@@ -93,7 +105,11 @@ function run(slug: string, how: How, phase: Phase, refs: Refs, done: () => void)
         ground.style.opacity = how === 'swap' ? '1' : String(half(2 * p));
         const q = half(2 * p - 1);
         for (const f of fades) { f.style.opacity = String(q); f.style.transform = `translateY(${12 * (1 - q)}px)`; }
-        if (morph) { flip(media, a!, b!, p, true); text(title, ta!, tb!, p); }
+        if (morph) {
+            flip(media, a!, b!, p, true); text(title, ta!, tb!, p);
+            const o = String(o0 + (1 - o0) * half(2 * p));
+            media.style.opacity = o; title.style.opacity = o;
+        }
         else { media.style.opacity = String(p); title.style.opacity = String(p); }
     };
     if (morph) handoff(
@@ -102,7 +118,7 @@ function run(slug: string, how: How, phase: Phase, refs: Refs, done: () => void)
     apply(opening ? 0 : 1);
     // A finished close leaves every style in place: the layer unmounts with the box still sitting on the card,
     // so it can never show in its own place for a frame on the way out.
-    const anim = animate(opening ? 0 : 1, opening ? 1 : 0, { duration: DURATION, ease: EASE, onUpdate: apply, onComplete: () => {
+    const anim = animate(opening ? 0 : 1, opening ? 1 : 0, { duration: how === 'swap' ? DURATION / 2 : DURATION, ease: EASE, onUpdate: apply, onComplete: () => {
         if (opening) {
             for (const el of [media, title, ...fades]) { el.style.transform = ''; el.style.opacity = ''; el.style.transformOrigin = ''; }
             media.style.borderRadius = '';
@@ -115,7 +131,7 @@ function run(slug: string, how: How, phase: Phase, refs: Refs, done: () => void)
 export function useOverlayMotion(slug: string, how: How, phase: Phase, refs: Refs, onClosed: () => void) {
     // When the layer goes away, by closing or by moving on to another project, its card shows again.
     useLayoutEffect(() => () => {
-        for (const part of ['media', 'title'] as const) { const el = sourceOf(slug, part); if (el) el.style.visibility = ''; }
+        for (const part of ['media', 'title'] as const) { const el = sourceOf(slug, part); if (el) el.style.opacity = ''; }
     }, [slug]);
     // Opening: before the first paint, so the layer never shows in its final place first.
     useLayoutEffect(() => {
