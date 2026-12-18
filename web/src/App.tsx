@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
 import { PersonStanding, Cpu, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
-import { lenis, scrollToHash, useScrollMotion } from './scroll';
+import { lenis, snap, scrollToHash, useScrollMotion } from './scroll';
 import { DURATION, EASE, Fade, useOverlayMotion, type How, type Phase } from './Overlay';
 import { animate } from 'motion';
 import { useAutoplayVideo } from './useAutoplayVideo';
@@ -178,9 +178,10 @@ function Stats({ list }: { list: Stat[] }) {
 }
 
 // One module per featured project: title, one line, links, the video, then its numbers or a note.
-// On landscape screens the whole module fits one screen under the nav; every module video is the same size (styles.css).
+// On landscape screens each module is exactly one screen under the nav, with its content centered, so scrolling from
+// one project to the next shows one whole project at a time; every module video is the same size (styles.css).
 export function Module({ p }: { p: Project }) {
-    return <section className={CONTAINER + ' mt-[clamp(3rem,10vh,7.5rem)]'} id={p.slug} aria-labelledby={p.slug + '-title'}>
+    return <section className={CONTAINER + ' module'} id={p.slug} aria-labelledby={p.slug + '-title'}>
         <div className="module-in" data-reveal>
             <header className="mx-auto grid max-w-[61.25rem] gap-2.5 text-center">
                 <h2 id={p.slug + '-title'} className={HEADLINE}><span data-src-title={p.slug}>{p.title}</span></h2>
@@ -405,8 +406,8 @@ export default function App({ route }: { route: Route }) {
     useEffect(() => {
         if (layer?.phase === 'closing') return;
         const html = document.documentElement.dataset, on = !!layer && layer.phase === 'open';
-        if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); }
-        else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); } }
+        if (on) { html.layer = ''; html.cover = ''; lenis?.stop(); snap?.stop(); }
+        else { delete html.cover; if (!layer) { delete html.layer; lenis?.start(); snap?.start(); } }
         dispatchEvent(new Event('layerchange'));
     }, [layer]);
 

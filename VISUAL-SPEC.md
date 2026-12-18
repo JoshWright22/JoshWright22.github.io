@@ -65,6 +65,7 @@ The grid is `repeat(auto-fill, minmax(280px, 1fr))` and all cards are the same h
 ## Motion
 
 - **On scroll:** scrubbed to scroll with GSAP ScrollTrigger and Lenis. Blocks fade and rise as they enter, using transform and opacity only.
+- **Project modules:** on landscape screens 735px and wider, each module is exactly one screen tall under the nav with its content centered. Lenis Snap, in proximity mode, settles the page on the nearer module or on More Projects when the wheel stops. It only answers the wheel and touch, never the app's own scrolls. Every link to #work lands on the first module.
 - **Between pages:** a project opens over the home page with no reload, like an App Store card (web/src/Overlay.tsx).
   - Its video box and title grow from the card or module that was clicked. The card underneath is hidden while its moving copy is out.
   - In the first half, the dark ground covers the home page. In the second half, the project's text fades in and rises 12px.

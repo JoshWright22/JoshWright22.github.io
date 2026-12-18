@@ -5,6 +5,11 @@ milestone against this list. Copy rules for every change are in COPY-AUDIT.md.
 
 ## Latest, newest first
 
+- [x] "we want each project to fill up the page and nothing to get cut off while scrolling especially when I click projects it should go to unomi not the projects text"
+  - On computer screens each project is exactly one screen tall under the nav, with its title, video and numbers centered in it.
+  - When the wheel stops between two projects, the page settles on the nearer one, so a project is never left half on screen. Past the last project it settles on More Projects. Phones scroll freely as before.
+  - "Projects" in the nav, "See the Projects" and the footer link all land on UNOMi with nothing cut off, not on the "Projects." headline.
+  - web/tools/snap_test.py checks all of this at 1366x768, 1440x900, 1600x900 and 1920x1080 in Chromium and Firefox.
 - [x] "no need to link github on my github or website on my website"
   - The GitHub profile no longer links to GitHub. It keeps YouTube first, then X, Instagram, LinkedIn, Email and the site.
   - The site had no visible link to itself. Its socials stay YouTube first, then GitHub, X, Instagram, LinkedIn and Email.
