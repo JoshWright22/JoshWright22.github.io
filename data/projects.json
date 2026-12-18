@@ -21,7 +21,12 @@
     "link": "https://getunomi.com/3d-lip-sync/",
     "order": 1,
     "featured": true,
-    "slug": "unomi"
+    "slug": "unomi",
+    "metric": {
+      "value": "2.8x",
+      "label": "faster at the same accuracy"
+    },
+    "layout": "bleed"
   },
   {
     "motif": "/assets/signal.svg",
@@ -41,7 +46,11 @@
     "forecast": true,
     "order": 2,
     "featured": true,
-    "slug": "nanotsfm-forecasting"
+    "slug": "nanotsfm-forecasting",
+    "metric": {
+      "value": "0.5325",
+      "label": "CRPS, leaderboard record 6"
+    }
   },
   {
     "motif": "/assets/scheduler.svg",
@@ -85,7 +94,11 @@
     "img": "/assets/battlecode.webm",
     "order": 4,
     "featured": true,
-    "slug": "cambridge-battlecode-2026"
+    "slug": "cambridge-battlecode-2026",
+    "metric": {
+      "value": "6M",
+      "label": "game turns for the decision trees"
+    }
   },
   {
     "title": "Trust No One",
@@ -105,7 +118,11 @@
     "link": "https://hozer347.itch.io/trust-no-one",
     "order": 5,
     "featured": false,
-    "slug": "trust-no-one"
+    "slug": "trust-no-one",
+    "metric": {
+      "value": "#9",
+      "label": "of 2,253 games"
+    }
   },
   {
     "title": "There's No Place Like 127.0.0.1",
@@ -126,7 +143,11 @@
     "link": "https://joshwright.itch.io/theres-no-place-like-127001",
     "order": 6,
     "featured": false,
-    "slug": "theres-no-place-like-127-0-0-1"
+    "slug": "theres-no-place-like-127-0-0-1",
+    "metric": {
+      "value": "2nd",
+      "label": "at the AZ Game Cup"
+    }
   },
   {
     "title": "AtOMoC SHeLiS",
@@ -146,7 +167,11 @@
     "link": "https://joshwright.itch.io/atomoc-shelis",
     "order": 7,
     "featured": false,
-    "slug": "atomoc-shelis"
+    "slug": "atomoc-shelis",
+    "metric": {
+      "value": "#12",
+      "label": "of 150 games"
+    }
   },
   {
     "title": "Gob Spin",
@@ -166,7 +191,11 @@
     "link": "https://hozer347.itch.io/gobspin",
     "order": 8,
     "featured": false,
-    "slug": "gob-spin"
+    "slug": "gob-spin",
+    "metric": {
+      "value": "#140",
+      "label": "of 3,498 games"
+    }
   },
   {
     "title": "Slush Rush",
@@ -186,7 +215,11 @@
     "link": "https://joshwright.itch.io/slush-rush",
     "order": 9,
     "featured": false,
-    "slug": "slush-rush"
+    "slug": "slush-rush",
+    "metric": {
+      "value": "#69",
+      "label": "of 434 games"
+    }
   },
   {
     "title": "Game Dev Club Club",
@@ -206,7 +239,11 @@
     "link": "https://gamedevclubclub.com/",
     "order": 10,
     "featured": false,
-    "slug": "game-dev-club-club"
+    "slug": "game-dev-club-club",
+    "metric": {
+      "value": "104",
+      "label": "university clubs"
+    }
   },
   {
     "title": "3D Animation Reel",

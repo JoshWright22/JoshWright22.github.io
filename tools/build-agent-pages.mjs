@@ -1,5 +1,8 @@
-// Build every public portfolio view from the same project list. The text and links work without browser JavaScript.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// Builds every page from script.js and data/projects.json. All text and links work without browser JavaScript.
+// The home page is a cutaway of a chip: the lighthouse sits on the surface, and each section below it is a
+// block of the die. A new project is one entry in data/projects.json; this script gives it a block, a page,
+// a mirror for the light path and a trace to the bus. Run: node tools/build-agent-pages.mjs
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import content from '../script.js';
@@ -9,12 +12,14 @@ const SITE = 'https://joshwright22.github.io';
 const EMAIL = 'joshwright0322@gmail.com';
 const resume = '/assets/Josh_Wright_Resume.pdf';
 const today = new Date().toISOString().slice(0, 10);
+const V = 30; // cache version for css and js
 const write = (file, text) => {
     const path = join(ROOT, file);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text.trim() + '\n');
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pad = n => String(n).padStart(2, '0');
 const ids = new Set();
 for (const p of content.projects) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug) || ids.has(p.slug)) {
@@ -37,21 +42,27 @@ const profile = {
     '@type': 'ProfilePage', dateModified: today, mainEntity: person,
     hasPart: projects.map(p => ({ '@type': 'CreativeWork', name: p.title, url: SITE + p.path }))
 };
-const arrow = `<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>`;
-const brand = `<a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>`;
-const nav = `<header class="wrap" id="nav">
-    ${brand}
-    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
-    <a class="button" href="${resume}">Resume ${arrow}</a>
+
+/* ---------- Shared pieces ---------- */
+
+const nav = `<header class="top" id="nav">
+    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="${resume}">Resume</a></nav>
 </header>`;
-const socials = content.links.map(l => `<a href="${l.url}">${l.text} ${arrow}</a>`).join('\n        ');
-const footer = `<footer id="contact">
+
+// A die-shot annotation: a block name, its code and a row of switches the clock flips.
+const dieLabel = (name, code) => `<div class="die-label" aria-hidden="true"><span class="die-code">${esc(code)}</span><span class="die-name">${esc(name)}</span><span class="fets">${'<i class="fet"></i>'.repeat(8)}</span></div>`;
+const mirrors = `<i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>`;
+
+// The contact block is the die's ring of I/O pads, each one bonded to a link.
+const pads = [{ text: EMAIL, url: 'mailto:' + EMAIL, big: true }, { text: 'Resume', url: resume }, ...content.links, { text: 'Profile', url: '/profile/' }, { text: 'Commissions', url: '/commissions/' }];
+const footer = `<footer id="contact" class="block block--io" data-block>
+    ${mirrors}
     <div class="wrap">
-        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
-        <h2>Contact</h2>
-        <a class="email" href="mailto:${EMAIL}">${EMAIL} ${arrow}</a>
-        <div class="socials">${socials}</div>
-        <div class="baseline">${brand}<a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+        ${dieLabel('I/O pads', 'IO.00')}
+        <h2 class="block-title">Contact</h2>
+        <ul class="pads">${pads.map(p => `<li class="pad${p.big ? ' pad--big' : ''}"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="${p.url}">${esc(p.text)}</a></li>`).join('')}</ul>
+        <p class="baseline"><span>Josh Wright, AI Engineer</span><a class="ink-link" href="#top">Back to the surface</a></p>
     </div>
 </footer>`;
 
@@ -65,43 +76,110 @@ function page(path, title, description, body, data = profile) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
+    <meta name="theme-color" content="#0c111c">
     <link rel="canonical" href="${url}">
     <link rel="alternate" type="text/markdown" href="${SITE}/index.md">
     <meta property="og:type" content="${data === profile ? 'profile' : 'website'}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${url}">
-    <meta property="og:image" content="${SITE}/assets/me-hero.jpg">
+    <meta property="og:image" content="${SITE}/assets/hero/lighthouse.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@joshwright_dev">
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="/style.css?v=21">
-    <link rel="stylesheet" href="/curves.css?v=21">
-    <script src="/curves.js?v=21" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="/curves.css?v=${V}">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=${V}">
+    <link rel="stylesheet" href="/style.css?v=${V}">
+    <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
+    <script src="/curves.js?v=${V}" defer></script>
+    <script src="/assets/motifs/motifs.js?v=${V}" defer></script>
+    <script src="/assets/die.js?v=${V}" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=${V}"></script>
     <script type="application/ld+json">${json}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="board" aria-hidden="true"></canvas>
 ${nav}
-<main class="wrap" id="main">
 ${body}
-</main>
 ${footer}
 </body>
 </html>`);
 }
 
-const graph = '<svg class="graph" aria-hidden="true"></svg>';
-const section = name => `<h2 class="divider">${name}${graph}</h2>`;
-const motif = p => `<img class="motif" src="${p.motif || '/assets/mark.svg'}" alt="">`;
-const coverProject = featured[0] || projects[0];
-const rows = list => list.map(p => `<a class="row" href="${p.path}"><strong>${esc(p.title)}</strong><span>${esc(p.result)}</span>${arrow}</a>`).join('\n');
+/* ---------- Project media ---------- */
+
+function forecast(f) {
+    const W = 610, H = 260, L = 20, R = 590, T = 30, B = 220;
+    const all = [...f.history.slice(-48), ...f.actual, ...f.q10, ...f.q90];
+    const lo = Math.min(...all), hi = Math.max(...all);
+    const x = i => (L + (R - L) * i / 95).toFixed(1);
+    const y = v => (B - (B - T) * (v - lo) / (hi - lo)).toFixed(1);
+    const pts = (vals, start) => vals.map((v, i) => `${x(start + i)},${y(v)}`).join(' ');
+    const band = (low, high) => `${pts(high, 48)} ${low.map((v, i) => `${x(48 + low.length - 1 - i)},${y(low[low.length - 1 - i])}`).join(' ')}`;
+    return `<figure class="plot"><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 ${W} ${H}">
+        <path class="plot-grid" d="M${L} 60H${R}M${L} 120H${R}M${L} 180H${R}"/>
+        <polygon class="plot-wide" points="${band(f.q10, f.q90)}"/>
+        <polygon class="plot-mid" points="${band(f.q30, f.q70)}"/>
+        <polyline class="plot-median" points="${pts(f.q50, 48)}"/>
+        <polyline class="plot-actual" points="${pts([...f.history.slice(-48), ...f.actual], 0)}"/>
+        <path class="plot-now" d="M${x(47.5)} 14V${B + 6}"/>
+        <text class="plot-text" x="${L}" y="${H - 14}">PREVIOUS 48 HOURS</text><text class="plot-text" x="${+x(48) + 10}" y="${H - 14}">FORECAST</text>
+    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from my earlier five-model version, and the shaded bands are its range.</figcaption></figure>`;
+}
+
+function media(p) {
+    if (p.forecast) return `<div class="visual">${forecast(p.forecast)}</div>`;
+    if (!p.img) return `<div class="visual visual--drawing"><div class="illustration" data-motif="${p.slug}" data-mode="full"${p.model ? ` data-model="${p.model}"` : ''}></div></div>`;
+    const src = p.img;
+    const poster = src.replace('.webm', '-poster.jpg');
+    const mp4 = src.replace('.webm', '.mp4');
+    return `<div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video${p.fit === 'contain' ? ' is-contained' : ''}" poster="${poster}" aria-label="${esc(p.title)} clip">
+        <source src="${src}" type="video/webm">${existsSync(join(ROOT, mp4.slice(1))) ? `<source src="${mp4}" type="video/mp4">` : ''}
+    </video></div></div>`;
+}
+
+function projectLinks(p) {
+    const label = p.linkText || (p.category === 'Game development' ? 'Play on itch.io' : p.forecast ? 'View leaderboard' : 'Visit site');
+    return `<p class="links"><a class="ink-link" href="${p.path}">Project page</a>${p.link ? `<a class="ink-link" href="${p.link}">${label}</a>` : ''}</p>`;
+}
+
+// Layouts cycle so no two blocks in a row look alike; a project can pick its own with "layout".
+const LAYOUTS = ['split', 'annotated', 'strip', 'bleed'];
+
+function block(p, index, unit, tag = 'h3') {
+    const layout = p.layout || LAYOUTS[(index + 1) % LAYOUTS.length];
+    const code = `${unit}.${pad(index + 1)}`;
+    const metric = p.metric ? `<p class="callout callout--metric"><span class="callout-value">${esc(p.metric.value)}</span><span class="callout-label">${esc(p.metric.label)}</span></p>` : '';
+    const notes = layout === 'annotated' ? `<ul class="notes">${p.expertise.slice(0, 4).map((s, i) => `<li class="note note--${i}">${esc(s)}</li>`).join('')}</ul>` : '';
+    return `<article class="block edition${index === 0 && unit === 'ALU' ? ' block--lead' : ''}" data-block data-layout="${layout}" id="${p.slug}">
+    ${mirrors}
+    ${dieLabel(p.title, code)}
+    <header class="head">
+        <span class="meta">${esc(p.category)} / ${esc(p.date)}</span>
+        <${tag} class="block-title"><a href="${p.path}">${esc(p.title)}</a></${tag}>
+        <p class="result">${esc(p.result)}</p>
+    </header>
+    ${metric}
+    ${media(p)}
+    <div class="component" data-motif="${p.slug}" data-mode="band"${p.model ? ` data-model="${p.model}"` : ''} aria-hidden="true"></div>
+    <div class="copy">
+        <p>${esc(p.desc)}</p>
+        ${notes}
+        <p class="tools">${p.expertise.map(esc).join(' / ')}</p>
+        ${projectLinks(p)}
+    </div>
+</article>`;
+}
+
+/* ---------- Skills: a memory array. Each skill is a word written into a row of cells. ---------- */
+
 const art = {
-        net: '<canvas class="art-net" aria-hidden="true"></canvas>',
-        game: `<svg viewBox="0 0 320 240" aria-hidden="true">
+    net: '<canvas class="art-net" aria-hidden="true"></canvas>',
+    game: `<svg viewBox="0 0 320 240" aria-hidden="true">
             <clipPath id="art-safe"><rect x="26" y="19" width="268" height="202"/></clipPath>
             <g clip-path="url(#art-safe)">
                 <line class="art-floor" x1="26" y1="186" x2="294" y2="186"/>
@@ -110,130 +188,121 @@ const art = {
                 <rect class="art-spike art-spike--late" x="0" y="160" width="26" height="26"/>
                 <rect class="art-hero" x="84" y="154" width="32" height="32"/>
             </g></svg>`,
-        code: `<svg viewBox="0 0 320 240" aria-hidden="true">
+    code: `<svg viewBox="0 0 320 240" aria-hidden="true">
             <path class="art-link" d="M160 72 C160 104 70 100 70 138"/><path class="art-link" d="M160 72 C160 104 160 100 160 138"/><path class="art-link" d="M160 72 C160 104 250 100 250 138"/>
             <g class="art-dispatch"><rect x="122" y="32" width="76" height="40" rx="6"/></g>
             <g class="art-store" style="--slot:2;transform-origin:70px 200px"><ellipse cx="70" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:2;offset-path:path('M160 66 C160 104 70 100 70 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M36 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g><g class="art-store" style="--slot:1;transform-origin:160px 200px"><ellipse cx="160" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:1;offset-path:path('M160 66 C160 104 160 100 160 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M126 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g><g class="art-store" style="--slot:0;transform-origin:250px 200px"><ellipse cx="250" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:0;offset-path:path('M160 66 C160 104 250 100 250 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M216 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g></svg>`
-    };
-const skills = `<section id="stack">
-    ${section('Skills')}
-    <div class="skills stack" id="stack-tags">${content.stack.map((s,i) => `
-        <article class="shot" style="--d:${i*110}ms">
-            <div class="shot-picture"><div class="shot-frame">${art[['net','code','game'][i]]}</div></div>
-            <div class="shot-text"><h3 class="shot-title">${s.title}</h3>
-            <p class="shot-tools">${s.tools.join(' / ')}</p></div>
-        </article>`).join('')}</div>
-</section>`;
-const about = `<div class="bio">
-    <div class="photos">
-        <a href="/assets/IMG_3104.jpg"><img id="profile-img" src="/assets/me-about.jpg" alt="Josh in the redwoods"></a>
-        <a href="/assets/IMG_3110%20(1).jpg"><img src="/assets/me-hero.jpg" alt="Josh by the ocean"></a>
-    </div>
-    <div><p>${content.lead}</p><p>${content.evaluation}</p><p>${content.safety} ${content.robotics}</p></div>
-</div>`;
-page('/', 'Josh Wright | AI Engineering, AI Safety and Robotics', lead, `
-<section class="cover">
-    <div class="intro">
-        <div class="label role">AI Engineer</div>
-        <h1 id="hero-title">Josh<br> Wright</h1>
-    </div>
-    <figure class="lighthouse">
-        <img src="/assets/me.jpg" width="935" height="924" fetchpriority="high" alt="Josh sitting on the bluff next to a lighthouse">
-        <a class="stamp" href="#${coverProject.slug}" aria-label="${esc(coverProject.title)}">${motif(coverProject)}</a>
-    </figure>
-</section>
-<section id="about">
-    ${section('About')}
-    ${about}
-    <div class="actions"><a href="/profile/" class="button">Full profile ${arrow}</a><a href="${resume}" class="plain">Resume ${arrow}</a></div>
-</section>
-<section id="work">
-    ${section('Selected projects')}
-    <div id="projects-container">${featured.map(edition).join('\n')}</div>
-</section>
-<section id="archive">
-    ${section('Games and animation')}
-    ${archive.map(edition).join('\n')}
-</section>
-${skills}`);
-
-page('/profile/', 'Josh Wright | AI Engineer | Profile', lead, `
-<section class="detail">
-    <span class="label">Profile / AI Engineer</span>
-    <h1>Josh Wright</h1>
-    ${about}
-    <p>${content.looking}</p>
-    <div class="actions"><a href="${resume}" class="button salmon">Resume PDF ${arrow}</a><a class="plain" href="#contact">Contact</a></div>
-</section>
-<section>${section('Projects')}${rows(projects)}</section>
-${skills}`);
-
-function forecast(f) {
-    const series = (values, start = 0) => values.map((v,i) => [20 + 6 * (i + start), (243 - v / 9).toFixed(1)]);
-    const points = pairs => pairs.map(p => p.join(',')).join(' ');
-    const band = (low,high) => points([...series(low,48), ...series(high,48).reverse()]);
-    return `<figure><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
-        <path d="M20 40H590M20 100H590M20 160H590M20 220H590" stroke="#C3D2D4"/>
-        <polygon points="${band(f.q10,f.q90)}" fill="#E8C2A7"/>
-        <polygon points="${band(f.q30,f.q70)}" fill="#DC927A"/>
-        <polyline points="${points(series(f.q50,48))}" fill="none" stroke="#5B3F37" stroke-width="3"/>
-        <polyline points="${points(series([...f.history.slice(-48), ...f.actual]))}" fill="none" stroke="#111312" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <path d="M305 13V235" stroke="#111312"/>
-        <g font-size="16" fill="#111312"><text x="18" y="245">Previous 48 hours</text><text x="320" y="245">Forecast</text></g>
-    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line shows what happened. The solid line is the median forecast from my earlier five-model version. The shaded area shows the range of predictions.</figcaption></figure>`;
-}
-
-function media(p) {
-    if (p.forecast) return forecast(p.forecast);
-    if (!p.img) return `<div class="illustration">${motif(p)}</div>`;
-    const src = p.img;
-    return `<div class="project-media"><video muted loop playsinline preload="none" class="project-video${p.fit === 'contain' ? ' is-contained' : ''}" poster="${src.replace('.webm','-poster.jpg')}" aria-label="${esc(p.title)} demo">
-        <source src="${src}" type="video/webm">${src === '/assets/animation.webm' ? '<source src="/assets/animation.mp4" type="video/mp4">' : ''}
-        <a href="${src}">Download clip</a>
-    </video></div>`;
-}
-
-function projectLink(p) {
-    const label = p.linkText || (p.category === 'Game development' ? 'Play on itch.io' : p.forecast ? 'View leaderboard' : 'Visit site');
-    return p.link ? `<a class="plain" href="${p.link}">${label} ${arrow}</a>` : '';
-}
-
-function edition(p, index) {
-    return `<article class="edition" data-layout="${p.layout || ['bleed','reverse','wide','offset'][index % 4]}" id="${p.slug}">
-    <div class="mast">
-        ${motif(p)}
-        <div><span class="label">${esc(p.category)} / ${esc(p.date)}</span>
-        <h3><a href="${p.path}">${esc(p.title)} ${arrow}</a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual">${media(p)}</div>
-        <div class="copy"><h4>${esc(p.result)}</h4>
-            <p>${esc(p.desc)}</p>
-            <p class="tools">${p.expertise.map(esc).join(' / ')}</p>
-            ${projectLink(p)}
+};
+// The bits are the skill's first letter in ASCII, so the array holds real data, not decoration.
+const bits = s => s.charCodeAt(0).toString(2).padStart(8, '0').split('').map((b, i) => `<i class="cell${b === '1' ? ' cell--1' : ''}" style="--c:${i}"></i>`).join('');
+const skills = `<section id="stack" class="block block--memory" data-block>
+    ${mirrors}
+    <div class="wrap">
+        ${dieLabel('Memory array', 'MEM.00')}
+        <h2 class="block-title">Skills</h2>
+        <div class="skills stack banks" id="stack-tags">${content.stack.map((s, i) => `
+            <article class="shot bank" style="--d:${i * 110}ms">
+                <div class="shot-picture"><div class="shot-frame">${art[['net', 'code', 'game'][i]]}</div></div>
+                <div class="shot-text"><h3 class="shot-title"><span class="bank-code" aria-hidden="true">BANK ${i}</span>${esc(s.title)}</h3>
+                <ul class="words">${s.tools.map((t, r) => `<li class="word" style="--r:${r}"><span class="cells" aria-hidden="true">${bits(t)}</span><span class="word-text">${esc(t)}</span></li>`).join('')}</ul></div>
+            </article>`).join('')}
         </div>
     </div>
-</article>`;
-}
+</section>`;
 
-for (const [i,p] of projects.entries()) {
-    const next = projects[(i+1) % projects.length];
-    page(p.path, p.title + ' | Josh Wright', p.desc, `
-<article class="detail">
-    <a class="plain" href="/#work">&larr; Projects</a>
-    <h1>${esc(p.title)}</h1>
-    <div class="mast">${motif(p)}<span class="label">${esc(p.category)} / ${esc(p.date)}</span></div>
-    <div class="story">
-        <div><h2>${esc(p.result)}</h2><p>${esc(p.desc)}</p>
-            ${projectLink(p)}</div>
-        ${media(p)}
+/* ---------- Home ---------- */
+
+const hero = `<section class="cover hero" aria-labelledby="hero-title">
+    <div class="hero-art">
+        <img class="hero-color" src="/assets/hero/color.webp" width="1870" height="1848" fetchpriority="high" alt="Josh in a maroon hoodie sitting on the bluff next to a white lighthouse, drawn in ink">
+        <img class="hero-ink" src="/assets/hero/ink.webp" width="1870" height="1848" alt="">
+        <i class="lamp" aria-hidden="true"><i class="lamp-beam"></i></i>
     </div>
-    <p class="tools">${p.expertise.map(esc).join(' / ')}</p>
-</article>
-<div class="next"><span class="label">Next project</span>${rows([next])}</div>`,
+    <div class="hero-title">
+        <h1 id="hero-title">Josh Wright</h1>
+        <p class="role">AI Engineer</p>
+    </div>
+</section>
+<div class="casing" aria-hidden="true">
+    <svg class="casing-art" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path class="casing-lid" d="M0 40H1440"/>
+        <path class="casing-lid casing-lid--2" d="M0 58H1440"/>
+        <path class="casing-wire" pathLength="1" d="M90 58C140 150 230 170 300 196M260 58C300 140 380 170 430 196M1350 58C1300 150 1210 170 1140 196M1180 58C1140 140 1060 170 1010 196M640 58C660 120 690 160 700 196M800 58C780 120 750 160 740 196"/>
+        <path class="casing-die" d="M0 196H1440"/>
+        <path class="casing-hatch" d="M0 58L60 0M40 58L98 0M80 58L138 0M1300 58L1358 0M1340 58L1398 0M1380 58L1438 0"/>
+    </svg>
+    <p class="casing-note"><span>Package lid</span><span>Bond wires</span><span>Die</span></p>
+</div>`;
+
+const about = `<section id="about" class="block block--control bio" data-block>
+    ${mirrors}
+    <div class="wrap">
+        ${dieLabel('Control unit', 'CU.00')}
+        <h2 class="block-title">About</h2>
+        <div class="about-grid">
+            <p class="about-lead">${esc(content.lead)}</p>
+            <div class="about-more"><p>${esc(content.evaluation)}</p><p>${esc(content.safety)} ${esc(content.robotics)}</p><p>${esc(content.looking)}</p></div>
+            <figure class="about-photo"><img src="/assets/me-hero.jpg" loading="lazy" width="1200" height="1200" alt="Josh sitting on a rock by the ocean"></figure>
+        </div>
+    </div>
+</section>`;
+
+const groupHead = (title, name, code, id) => `<header class="group-head wrap" id="${id}">
+    <span class="die-code" aria-hidden="true">${code} / ${esc(name)}</span>
+    <h2 class="divider">${esc(title)}<svg class="graph" aria-hidden="true"></svg></h2>
+</header>`;
+
+page('/', 'Josh Wright | AI Engineer', lead, `
+${hero}
+<main id="main">
+${about}
+<section id="work" class="array">
+    ${groupHead('Projects', 'Compute array', 'ALU', 'work-head')}
+    ${featured.map((p, i) => block(p, i, 'ALU')).join('\n')}
+</section>
+<section id="archive" class="array">
+    ${groupHead('Games and animation', 'Graphics cores', 'GPU', 'archive-head')}
+    ${archive.map((p, i) => block(p, i, 'GPU')).join('\n')}
+</section>
+${skills}
+</main>`);
+
+/* ---------- Profile and project pages ---------- */
+
+const rows = list => `<ul class="rows">${list.map(p => `<li><a class="row" href="${p.path}"><strong>${esc(p.title)}</strong><span>${esc(p.result)}</span></a></li>`).join('')}</ul>`;
+
+page('/profile/', 'Josh Wright | AI Engineer | Profile', lead, `
+<main id="main" class="sub">
+<section class="block block--control" data-block>
+    ${mirrors}
+    <div class="wrap">
+        ${dieLabel('Profile', 'CU.01')}
+        <h1 class="block-title">Josh Wright</h1>
+        <p class="about-lead">${esc(content.lead)}</p>
+        <div class="about-more"><p>${esc(content.evaluation)}</p><p>${esc(content.safety)} ${esc(content.robotics)}</p><p>${esc(content.looking)}</p></div>
+        <p class="links"><a class="ink-link" href="${resume}">Resume PDF</a><a class="ink-link" href="#contact">Contact</a></p>
+    </div>
+</section>
+<section class="block" data-block>
+    ${mirrors}
+    <div class="wrap">${dieLabel('Projects', 'ALU.00')}<h2 class="block-title">Projects</h2>${rows(projects)}</div>
+</section>
+${skills}
+</main>`);
+
+for (const [i, p] of projects.entries()) {
+    const next = projects[(i + 1) % projects.length];
+    page(p.path, p.title + ' | Josh Wright', p.desc, `
+<main id="main" class="sub">
+<p class="crumb"><a class="ink-link" href="/#${p.slug}">Back to the die</a></p>
+${block({ ...p, layout: 'split' }, i, p.featured ? 'ALU' : 'GPU', 'h1')}
+<section class="next"><span class="die-code">Next block</span>${rows([next])}</section>
+</main>`,
     { '@type': p.category === 'Game development' ? 'VideoGame' : 'CreativeWork',
       name: p.title, description: p.desc, sameAs: p.link, keywords: p.expertise.join(', '), creator: person });
 }
+
+/* ---------- Markdown and discovery files ---------- */
 
 const summary = `# Josh Wright
 
@@ -261,7 +330,7 @@ ${p.desc}
 
 ${p.expertise.join(', ')}
 
-[Project page](${SITE}${p.path}) / [External link](${p.link})`).join('\n\n')}
+[Project page](${SITE}${p.path})${p.link ? ` / [External link](${p.link})` : ''}`).join('\n\n')}
 
 ## Skills
 

@@ -5,60 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>3D Animation Reel | Josh Wright</title>
     <meta name="description" content="I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.">
+    <meta name="theme-color" content="#0c111c">
     <link rel="canonical" href="https://joshwright22.github.io/projects/3d-animation-reel/">
     <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="website">
     <meta property="og:title" content="3D Animation Reel | Josh Wright">
     <meta property="og:description" content="I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.">
     <meta property="og:url" content="https://joshwright22.github.io/projects/3d-animation-reel/">
-    <meta property="og:image" content="https://joshwright22.github.io/assets/me-hero.jpg">
+    <meta property="og:image" content="https://joshwright22.github.io/assets/hero/lighthouse.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@joshwright_dev">
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="/style.css?v=21">
-    <link rel="stylesheet" href="/curves.css?v=21">
-    <script src="/curves.js?v=21" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="/curves.css?v=30">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
+    <link rel="stylesheet" href="/style.css?v=30">
+    <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
+    <script src="/curves.js?v=30" defer></script>
+    <script src="/assets/motifs/motifs.js?v=30" defer></script>
+    <script src="/assets/die.js?v=30" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"3D Animation Reel","description":"I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.","sameAs":"https://vimeo.com/1035906176","keywords":"3D Animation, Keyframe Animation, Character Animation, Maya, Acting, 12 Principles of Animation","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/3d-animation-reel/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap" id="nav">
-    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
-    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
-    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<canvas class="board" aria-hidden="true"></canvas>
+<header class="top" id="nav">
+    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
 </header>
-<main class="wrap" id="main">
 
-<article class="detail">
-    <a class="plain" href="/#work">&larr; Projects</a>
-    <h1>3D Animation Reel</h1>
-    <div class="mast"><img class="motif" src="/assets/mark.svg" alt=""><span class="label">3D animation / September 2025</span></div>
-    <div class="story">
-        <div><h2>Animation by hand</h2><p>I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.</p>
-            <a class="plain" href="https://vimeo.com/1035906176">Visit site <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-        <div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/animation-poster.jpg" aria-label="3D Animation Reel demo">
+<main id="main" class="sub">
+<p class="crumb"><a class="ink-link" href="/#3d-animation-reel">Back to the die</a></p>
+<article class="block edition" data-block data-layout="split" id="3d-animation-reel">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.11</span><span class="die-name">3D Animation Reel</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">3D animation / September 2025</span>
+        <h1 class="block-title"><a href="/projects/3d-animation-reel/">3D Animation Reel</a></h1>
+        <p class="result">Animation by hand</p>
+    </header>
+    
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/animation-poster.jpg" aria-label="3D Animation Reel clip">
         <source src="/assets/animation.webm" type="video/webm"><source src="/assets/animation.mp4" type="video/mp4">
-        <a href="/assets/animation.webm">Download clip</a>
-    </video></div>
+    </video></div></div>
+    <div class="component" data-motif="3d-animation-reel" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.</p>
+        
+        <p class="tools">3D Animation / Keyframe Animation / Character Animation / Maya / Acting / 12 Principles of Animation</p>
+        <p class="links"><a class="ink-link" href="/projects/3d-animation-reel/">Project page</a><a class="ink-link" href="https://vimeo.com/1035906176">Visit site</a></p>
     </div>
-    <p class="tools">3D Animation / Keyframe Animation / Character Animation / Maya / Acting / 12 Principles of Animation</p>
 </article>
-<div class="next"><span class="label">Next project</span><a class="row" href="/projects/unomi/"><strong>UNOMi</strong><span>2.8x faster motion capture at the same accuracy</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+<section class="next"><span class="die-code">Next block</span><ul class="rows"><li><a class="row" href="/projects/unomi/"><strong>UNOMi</strong><span>2.8x faster motion capture at the same accuracy</span></a></li></ul></section>
 </main>
-<footer id="contact">
+<footer id="contact" class="block block--io" data-block>
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">
-        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
-        <h2>Contact</h2>
-        <a class="email" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <div class="socials"><a href="https://www.youtube.com/@JoshWright_Dev">YouTube <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://x.com/joshwright_dev">Twitter <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.instagram.com/joshwrightisoninsta/">Instagram <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://github.com/JoshWright22">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-        <div class="baseline"><a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a><a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+        <div class="die-label" aria-hidden="true"><span class="die-code">IO.00</span><span class="die-name">I/O pads</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+        <h2 class="block-title">Contact</h2>
+        <ul class="pads"><li class="pad pad--big"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.youtube.com/@JoshWright_Dev">YouTube</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://x.com/joshwright_dev">Twitter</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.instagram.com/joshwrightisoninsta/">Instagram</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://github.com/JoshWright22">GitHub</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/profile/">Profile</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/commissions/">Commissions</a></li></ul>
+        <p class="baseline"><span>Josh Wright, AI Engineer</span><a class="ink-link" href="#top">Back to the surface</a></p>
     </div>
 </footer>
 </body>

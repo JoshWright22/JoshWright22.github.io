@@ -1,15 +1,15 @@
 /* Project motifs: ink drawings, project sections, dividers and their motion.
    Colors come only from the site palette variables. Change the mapping here, never in the SVGs. */
 :root {
-    --mo-line: var(--cream, var(--paper));        /* the ink line, light on the dark ground */
-    --mo-ground: var(--ground, var(--ink));       /* hollow shapes and spot blacks */
-    --mo-a: var(--salmon);
-    --mo-b: var(--turquoise);
-    --mo-c: var(--ochre);
-    --mo-d: var(--umber);
-    --mo-e: var(--peach);
-    --mo-f: var(--sky);
-    --mo-glow: var(--peach);
+    --mo-line: var(--cream);                       /* the ink line, light on the dark ground */
+    --mo-ground: var(--ground);                    /* hollow shapes and spot blacks */
+    --mo-a: var(--maroon-lit, var(--salmon));      /* hoodie */
+    --mo-b: var(--sky, var(--turquoise));          /* sky */
+    --mo-c: var(--khaki, var(--ochre));            /* khaki and gold */
+    --mo-d: var(--brown, var(--umber));            /* earth in shadow */
+    --mo-e: var(--stone, var(--peach));            /* stone */
+    --mo-f: var(--sky-hi, var(--sky));             /* lit sky */
+    --mo-glow: var(--sky-hi, var(--peach));        /* powered lights */
     --mo-w: 1.5px;                                 /* line weight, set per mode below */
     --mo-ease: cubic-bezier(.6, .05, .25, 1);
 }

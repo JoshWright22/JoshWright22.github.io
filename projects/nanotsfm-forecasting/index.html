@@ -5,65 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>nanoTSFM Forecasting | Josh Wright</title>
     <meta name="description" content="A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.">
+    <meta name="theme-color" content="#0c111c">
     <link rel="canonical" href="https://joshwright22.github.io/projects/nanotsfm-forecasting/">
     <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="website">
     <meta property="og:title" content="nanoTSFM Forecasting | Josh Wright">
     <meta property="og:description" content="A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.">
     <meta property="og:url" content="https://joshwright22.github.io/projects/nanotsfm-forecasting/">
-    <meta property="og:image" content="https://joshwright22.github.io/assets/me-hero.jpg">
+    <meta property="og:image" content="https://joshwright22.github.io/assets/hero/lighthouse.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@joshwright_dev">
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="/style.css?v=21">
-    <link rel="stylesheet" href="/curves.css?v=21">
-    <script src="/curves.js?v=21" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="/curves.css?v=30">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
+    <link rel="stylesheet" href="/style.css?v=30">
+    <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
+    <script src="/curves.js?v=30" defer></script>
+    <script src="/assets/motifs/motifs.js?v=30" defer></script>
+    <script src="/assets/die.js?v=30" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"nanoTSFM Forecasting","description":"A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.","sameAs":"https://abel-ai-lab.github.io/nanoTSFM/","keywords":"PyTorch, Python, Time-Series Forecasting, Model Training, Evaluation","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/nanotsfm-forecasting/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap" id="nav">
-    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
-    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
-    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<canvas class="board" aria-hidden="true"></canvas>
+<header class="top" id="nav">
+    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
 </header>
-<main class="wrap" id="main">
 
-<article class="detail">
-    <a class="plain" href="/#work">&larr; Projects</a>
-    <h1>nanoTSFM Forecasting</h1>
-    <div class="mast"><img class="motif" src="/assets/signal.svg" alt=""><span class="label">Model evaluation / November 2026</span></div>
-    <div class="story">
-        <div><h2>Two leaderboard records on nanoTSFM</h2><p>A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.</p>
-            <a class="plain" href="https://abel-ai-lab.github.io/nanoTSFM/">View leaderboard <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-        <figure><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
-        <path d="M20 40H590M20 100H590M20 160H590M20 220H590" stroke="#C3D2D4"/>
-        <polygon points="308,164.6 314,178.0 320,178.3 326,181.2 332,172.6 338,154.8 344,143.4 350,127.7 356,104.3 362,83.9 368,72.8 374,70.0 380,70.7 386,73.8 392,74.6 398,69.3 404,64.8 410,58.6 416,56.7 422,57.1 428,62.8 434,74.0 440,92.4 446,121.8 452,159.2 458,179.2 464,179.7 470,181.3 476,176.2 482,160.0 488,146.9 494,135.1 500,108.0 506,86.9 512,77.0 518,73.7 524,76.1 530,81.4 536,81.6 542,78.8 548,74.6 554,71.6 560,72.7 566,78.0 572,85.0 578,92.9 584,111.4 590,138.3 590,103.8 584,70.7 578,51.0 572,47.4 566,39.6 560,29.1 554,27.9 548,32.1 542,39.6 536,41.8 530,42.3 524,40.1 518,38.4 512,29.4 506,38.0 500,65.6 494,109.6 488,120.1 482,136.3 476,160.9 470,168.6 464,166.8 458,163.9 452,142.0 446,102.0 440,67.1 434,51.1 428,49.1 422,43.7 416,35.6 410,38.4 404,46.9 398,51.1 392,54.0 386,54.3 380,54.4 374,49.6 368,45.9 362,55.0 356,83.6 350,110.1 344,122.9 338,137.4 332,161.8 326,169.4 320,167.2 314,164.7 308,148.3" fill="#E8C2A7"/>
-        <polygon points="308,158.4 314,174.0 320,175.7 326,176.6 332,169.9 338,151.3 344,138.6 350,124.3 356,97.2 362,71.7 368,61.7 374,63.3 380,66.0 386,68.8 392,69.3 398,65.4 404,59.2 410,52.0 416,48.7 422,52.8 428,57.1 434,61.6 440,81.4 446,115.2 452,156.0 458,175.4 464,176.8 470,178.3 476,172.2 482,152.9 488,140.0 494,127.8 500,94.4 506,71.0 512,62.9 518,63.1 524,65.3 530,68.3 536,70.8 542,66.1 548,62.3 554,58.9 560,59.0 566,65.0 572,72.1 578,78.6 584,96.4 590,128.8 590,116.8 584,82.6 578,63.1 572,61.2 566,54.3 560,45.3 554,42.4 548,49.4 542,56.0 536,57.1 530,55.9 524,51.0 518,49.1 512,46.7 506,52.6 500,80.8 494,118.0 488,129.4 482,144.2 476,168.3 470,173.8 464,172.4 458,169.0 452,149.2 446,109.7 440,72.2 434,54.0 428,51.6 422,48.0 416,41.8 410,45.9 404,53.9 398,57.2 392,61.9 386,62.3 380,60.8 374,56.8 368,54.0 362,61.9 356,90.8 350,118.8 344,130.1 338,144.4 332,166.0 326,173.6 320,170.6 314,169.7 308,153.1" fill="#DC927A"/>
-        <polyline points="308,155.3 314,171.1 320,173.2 326,175.1 332,167.3 338,148.0 344,134.3 350,121.9 356,93.3 362,66.9 368,58.3 374,60.8 380,62.9 386,65.9 392,66.0 398,62.0 404,56.7 410,48.9 416,45.8 422,50.7 428,54.7 434,59.6 440,76.2 446,112.6 452,152.9 458,172.0 464,174.0 470,176.2 476,170.4 482,149.9 488,135.0 494,123.3 500,88.4 506,59.8 512,54.4 518,55.9 524,57.9 530,62.9 536,64.8 542,61.6 548,55.4 554,51.2 560,50.9 566,59.7 572,65.8 578,70.9 584,88.7 590,121.3" fill="none" stroke="#5B3F37" stroke-width="3"/>
-        <polyline points="20,163.3 26,165.6 32,173.7 38,172.9 44,165.6 50,143.1 56,126.8 62,117.0 68,87.4 74,56.0 80,51.8 86,50.7 92,63.3 98,66.2 104,61.7 110,59.2 116,57.2 122,48.0 128,50.2 134,56.3 140,55.7 146,62.6 152,102.6 158,151.0 164,169.2 170,173.7 176,178.7 182,175.7 188,167.1 194,147.1 200,135.8 206,124.8 212,95.7 218,64.4 224,64.8 230,62.8 236,67.2 242,69.1 248,71.2 254,61.8 260,59.0 266,52.2 272,45.0 278,48.3 284,52.2 290,63.6 296,80.6 302,117.2 308,157.4 314,159.3 320,163.8 326,177.9 332,172.7 338,152.2 344,131.6 350,125.3 356,94.8 362,58.4 368,62.1 374,60.2 380,64.8 386,58.2 392,58.3 398,60.8 404,63.2 410,52.6 416,44.0 422,51.9 428,51.4 434,61.4 440,75.8 446,128.1 452,165.1 458,170.1 464,170.4 470,170.1 476,161.1 482,141.6 488,129.2 494,117.8 500,97.0 506,66.7 512,57.4 518,56.7 524,55.9 530,61.1 536,61.7 542,62.0 548,60.3 554,64.7 560,77.7 566,138.9 572,169.8 578,172.3 584,173.4 590,172.2" fill="none" stroke="#111312" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <path d="M305 13V235" stroke="#111312"/>
-        <g font-size="16" fill="#111312"><text x="18" y="245">Previous 48 hours</text><text x="320" y="245">Forecast</text></g>
-    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line shows what happened. The solid line is the median forecast from my earlier five-model version. The shaded area shows the range of predictions.</figcaption></figure>
+<main id="main" class="sub">
+<p class="crumb"><a class="ink-link" href="/#nanotsfm-forecasting">Back to the die</a></p>
+<article class="block edition" data-block data-layout="split" id="nanotsfm-forecasting">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">ALU.02</span><span class="die-name">nanoTSFM Forecasting</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Model evaluation / November 2026</span>
+        <h1 class="block-title"><a href="/projects/nanotsfm-forecasting/">nanoTSFM Forecasting</a></h1>
+        <p class="result">Two leaderboard records on nanoTSFM</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">0.5325</span><span class="callout-label">CRPS, leaderboard record 6</span></p>
+    <div class="visual"><figure class="plot"><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
+        <path class="plot-grid" d="M20 60H590M20 120H590M20 180H590"/>
+        <polygon class="plot-wide" points="308.0,179.1 314.0,199.4 320.0,202.5 326.0,205.3 332.0,195.8 338.0,165.7 344.0,147.6 350.0,131.8 356.0,98.9 362.0,63.6 368.0,52.3 374.0,56.8 380.0,62.9 386.0,62.7 392.0,62.3 398.0,58.8 404.0,53.5 410.0,43.1 416.0,39.5 422.0,49.5 428.0,56.3 434.0,58.8 440.0,78.6 446.0,121.8 452.0,171.3 458.0,198.4 464.0,202.0 470.0,204.2 476.0,194.7 482.0,164.3 488.0,144.2 494.0,131.1 500.0,76.6 506.0,42.5 512.0,31.9 518.0,43.1 524.0,45.1 530.0,47.9 536.0,47.2 542.0,44.4 548.0,35.2 554.0,30.0 560.0,31.5 566.0,44.4 572.0,54.2 578.0,58.6 584.0,83.0 590.0,124.0 590.0,166.8 584.0,133.5 578.0,110.5 572.0,100.7 566.0,92.0 560.0,85.4 554.0,84.1 548.0,87.8 542.0,93.0 536.0,96.5 530.0,96.3 524.0,89.7 518.0,86.7 512.0,90.8 506.0,103.1 500.0,129.2 494.0,162.8 488.0,177.3 482.0,193.6 476.0,213.7 470.0,220.0 464.0,217.9 458.0,217.4 452.0,192.6 446.0,146.3 440.0,109.9 434.0,87.1 428.0,73.2 422.0,66.2 416.0,65.6 410.0,68.0 404.0,75.7 398.0,81.3 392.0,87.8 386.0,86.8 380.0,83.0 374.0,82.1 368.0,85.6 362.0,99.3 356.0,124.7 350.0,153.5 344.0,173.1 338.0,187.1 332.0,209.1 326.0,219.9 320.0,216.3 314.0,215.9 308.0,199.2"/>
+        <polygon class="plot-mid" points="308.0,185.1 314.0,205.6 320.0,206.7 326.0,210.4 332.0,201.0 338.0,174.3 344.0,156.6 350.0,142.5 356.0,107.9 362.0,72.1 368.0,62.3 374.0,65.8 380.0,70.7 386.0,72.7 392.0,72.1 398.0,66.3 404.0,62.2 410.0,52.3 416.0,47.2 422.0,54.9 428.0,59.3 434.0,62.3 440.0,84.9 446.0,131.3 452.0,180.2 458.0,204.7 464.0,209.0 470.0,210.6 476.0,203.9 482.0,174.0 488.0,155.7 494.0,141.6 500.0,95.5 506.0,60.5 512.0,53.3 518.0,56.3 524.0,58.6 530.0,64.7 536.0,66.2 542.0,64.8 548.0,56.7 554.0,48.0 560.0,51.6 566.0,62.7 572.0,71.3 578.0,73.6 584.0,97.7 590.0,140.1 590.0,154.9 584.0,114.9 578.0,92.7 572.0,84.8 566.0,76.0 560.0,68.5 554.0,68.4 548.0,72.7 542.0,77.3 536.0,83.1 530.0,80.1 524.0,76.4 518.0,73.6 512.0,73.3 506.0,83.4 500.0,112.4 494.0,153.7 488.0,168.8 482.0,184.8 476.0,208.7 470.0,216.3 464.0,214.4 458.0,212.7 452.0,188.6 446.0,138.1 440.0,96.3 434.0,71.7 428.0,66.2 422.0,60.8 416.0,55.7 410.0,59.9 404.0,68.8 398.0,76.5 392.0,81.3 386.0,80.6 380.0,77.2 374.0,73.9 368.0,71.8 362.0,84.2 356.0,115.9 350.0,149.4 344.0,167.0 338.0,182.9 332.0,205.8 326.0,214.1 320.0,213.0 314.0,210.9 308.0,191.7"/>
+        <polyline class="plot-median" points="308.0,187.8 314.0,207.3 320.0,210.0 326.0,212.3 332.0,202.7 338.0,178.7 344.0,161.8 350.0,146.4 356.0,111.0 362.0,78.3 368.0,67.7 374.0,70.7 380.0,73.3 386.0,77.1 392.0,77.2 398.0,72.2 404.0,65.6 410.0,56.0 416.0,52.2 422.0,58.2 428.0,63.2 434.0,69.2 440.0,89.8 446.0,134.8 452.0,184.8 458.0,208.4 464.0,210.9 470.0,213.7 476.0,206.5 482.0,181.1 488.0,162.6 494.0,148.2 500.0,105.0 506.0,69.5 512.0,62.9 518.0,64.7 524.0,67.1 530.0,73.3 536.0,75.7 542.0,71.7 548.0,64.1 554.0,58.9 560.0,58.5 566.0,69.3 572.0,76.9 578.0,83.2 584.0,105.3 590.0,145.7"/>
+        <polyline class="plot-actual" points="20.0,197.7 26.0,200.5 32.0,210.5 38.0,209.5 44.0,200.5 50.0,172.7 56.0,152.4 62.0,140.3 68.0,103.7 74.0,64.8 80.0,59.6 86.0,58.2 92.0,73.9 98.0,77.5 104.0,71.8 110.0,68.8 116.0,66.3 122.0,54.9 128.0,57.7 134.0,65.2 140.0,64.4 146.0,72.9 152.0,122.5 158.0,182.4 164.0,205.0 170.0,210.5 176.0,216.7 182.0,213.0 188.0,202.4 194.0,177.6 200.0,163.6 206.0,150.0 212.0,113.9 218.0,75.3 224.0,75.7 230.0,73.2 236.0,78.7 242.0,81.0 248.0,83.7 254.0,72.0 260.0,68.5 266.0,60.1 272.0,51.2 278.0,55.3 284.0,60.1 290.0,74.2 296.0,95.2 302.0,140.6 308.0,190.4 314.0,192.8 320.0,198.3 326.0,215.7 332.0,209.3 338.0,184.0 344.0,158.4 350.0,150.7 356.0,112.8 362.0,67.8 368.0,72.4 374.0,70.0 380.0,75.7 386.0,67.6 392.0,67.7 398.0,70.7 404.0,73.8 410.0,60.5 416.0,49.9 422.0,59.7 428.0,59.2 434.0,71.5 440.0,89.3 446.0,154.1 452.0,199.9 458.0,206.1 464.0,206.5 470.0,206.1 476.0,195.0 482.0,170.7 488.0,155.5 494.0,141.3 500.0,115.6 506.0,78.0 512.0,66.6 518.0,65.6 524.0,64.7 530.0,71.1 536.0,71.8 542.0,72.2 548.0,70.2 554.0,75.5 560.0,91.6 566.0,167.4 572.0,205.7 578.0,208.9 584.0,210.2 590.0,208.7"/>
+        <path class="plot-now" d="M305.0 14V226"/>
+        <text class="plot-text" x="20" y="246">PREVIOUS 48 HOURS</text><text class="plot-text" x="318" y="246">FORECAST</text>
+    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from my earlier five-model version, and the shaded bands are its range.</figcaption></figure></div>
+    <div class="component" data-motif="nanotsfm-forecasting" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.</p>
+        
+        <p class="tools">PyTorch / Python / Time-Series Forecasting / Model Training / Evaluation</p>
+        <p class="links"><a class="ink-link" href="/projects/nanotsfm-forecasting/">Project page</a><a class="ink-link" href="https://abel-ai-lab.github.io/nanoTSFM/">View leaderboard</a></p>
     </div>
-    <p class="tools">PyTorch / Python / Time-Series Forecasting / Model Training / Evaluation</p>
 </article>
-<div class="next"><span class="label">Next project</span><a class="row" href="/projects/firefighter/"><strong>FIREFIGHTER</strong><span>Sharing a computer with AI agents</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
+<section class="next"><span class="die-code">Next block</span><ul class="rows"><li><a class="row" href="/projects/firefighter/"><strong>FIREFIGHTER</strong><span>Sharing a computer with AI agents</span></a></li></ul></section>
 </main>
-<footer id="contact">
+<footer id="contact" class="block block--io" data-block>
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">
-        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
-        <h2>Contact</h2>
-        <a class="email" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <div class="socials"><a href="https://www.youtube.com/@JoshWright_Dev">YouTube <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://x.com/joshwright_dev">Twitter <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.instagram.com/joshwrightisoninsta/">Instagram <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://github.com/JoshWright22">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-        <div class="baseline"><a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a><a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+        <div class="die-label" aria-hidden="true"><span class="die-code">IO.00</span><span class="die-name">I/O pads</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+        <h2 class="block-title">Contact</h2>
+        <ul class="pads"><li class="pad pad--big"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.youtube.com/@JoshWright_Dev">YouTube</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://x.com/joshwright_dev">Twitter</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.instagram.com/joshwrightisoninsta/">Instagram</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://github.com/JoshWright22">GitHub</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/profile/">Profile</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/commissions/">Commissions</a></li></ul>
+        <p class="baseline"><span>Josh Wright, AI Engineer</span><a class="ink-link" href="#top">Back to the surface</a></p>
     </div>
 </footer>
 </body>

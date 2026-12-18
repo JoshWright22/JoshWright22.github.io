@@ -3,280 +3,331 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Josh Wright | AI Engineering, AI Safety and Robotics</title>
+    <title>Josh Wright | AI Engineer</title>
     <meta name="description" content="Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.">
+    <meta name="theme-color" content="#0c111c">
     <link rel="canonical" href="https://joshwright22.github.io/">
     <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="Josh Wright | AI Engineering, AI Safety and Robotics">
+    <meta property="og:title" content="Josh Wright | AI Engineer">
     <meta property="og:description" content="Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.">
     <meta property="og:url" content="https://joshwright22.github.io/">
-    <meta property="og:image" content="https://joshwright22.github.io/assets/me-hero.jpg">
+    <meta property="og:image" content="https://joshwright22.github.io/assets/hero/lighthouse.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@joshwright_dev">
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="/style.css?v=21">
-    <link rel="stylesheet" href="/curves.css?v=21">
-    <script src="/curves.js?v=21" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="/curves.css?v=30">
+    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=30">
+    <link rel="stylesheet" href="/style.css?v=30">
+    <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
+    <script src="/curves.js?v=30" defer></script>
+    <script src="/assets/motifs/motifs.js?v=30" defer></script>
+    <script src="/assets/die.js?v=30" defer></script>
+    <script type="module" src="/assets/motifs/motif3d.js?v=30"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-18","mainEntity":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"hasPart":[{"@type":"CreativeWork","name":"UNOMi","url":"https://joshwright22.github.io/projects/unomi/"},{"@type":"CreativeWork","name":"nanoTSFM Forecasting","url":"https://joshwright22.github.io/projects/nanotsfm-forecasting/"},{"@type":"CreativeWork","name":"FIREFIGHTER","url":"https://joshwright22.github.io/projects/firefighter/"},{"@type":"CreativeWork","name":"Cambridge Battlecode 2026","url":"https://joshwright22.github.io/projects/cambridge-battlecode-2026/"},{"@type":"CreativeWork","name":"Trust No One","url":"https://joshwright22.github.io/projects/trust-no-one/"},{"@type":"CreativeWork","name":"There's No Place Like 127.0.0.1","url":"https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/"},{"@type":"CreativeWork","name":"AtOMoC SHeLiS","url":"https://joshwright22.github.io/projects/atomoc-shelis/"},{"@type":"CreativeWork","name":"Gob Spin","url":"https://joshwright22.github.io/projects/gob-spin/"},{"@type":"CreativeWork","name":"Slush Rush","url":"https://joshwright22.github.io/projects/slush-rush/"},{"@type":"CreativeWork","name":"Game Dev Club Club","url":"https://joshwright22.github.io/projects/game-dev-club-club/"},{"@type":"CreativeWork","name":"3D Animation Reel","url":"https://joshwright22.github.io/projects/3d-animation-reel/"}],"url":"https://joshwright22.github.io/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap" id="nav">
-    <a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a>
-    <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#about">About</a><a href="/#stack">Skills</a><a href="/#contact">Contact</a></nav>
-    <a class="button" href="/assets/Josh_Wright_Resume.pdf">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+<canvas class="board" aria-hidden="true"></canvas>
+<header class="top" id="nav">
+    <a class="mark" href="/" aria-label="Josh Wright, home"><span>JW</span></a>
+    <nav aria-label="Main"><a class="ink-link" href="/#work">Projects</a><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></nav>
 </header>
-<main class="wrap" id="main">
 
-<section class="cover">
-    <div class="intro">
-        <div class="label role">AI Engineer</div>
-        <h1 id="hero-title">Josh<br> Wright</h1>
+<section class="cover hero" aria-labelledby="hero-title">
+    <div class="hero-art">
+        <img class="hero-color" src="/assets/hero/color.webp" width="1870" height="1848" fetchpriority="high" alt="Josh in a maroon hoodie sitting on the bluff next to a white lighthouse, drawn in ink">
+        <img class="hero-ink" src="/assets/hero/ink.webp" width="1870" height="1848" alt="">
+        <i class="lamp" aria-hidden="true"><i class="lamp-beam"></i></i>
     </div>
-    <figure class="lighthouse">
-        <img src="/assets/me.jpg" width="935" height="924" fetchpriority="high" alt="Josh sitting on the bluff next to a lighthouse">
-        <a class="stamp" href="#unomi" aria-label="UNOMi"><img class="motif" src="/assets/motion.svg" alt=""></a>
-    </figure>
+    <div class="hero-title">
+        <h1 id="hero-title">Josh Wright</h1>
+        <p class="role">AI Engineer</p>
+    </div>
 </section>
-<section id="about">
-    <h2 class="divider">About<svg class="graph" aria-hidden="true"></svg></h2>
-    <div class="bio">
-    <div class="photos">
-        <a href="/assets/IMG_3104.jpg"><img id="profile-img" src="/assets/me-about.jpg" alt="Josh in the redwoods"></a>
-        <a href="/assets/IMG_3110%20(1).jpg"><img src="/assets/me-hero.jpg" alt="Josh by the ocean"></a>
-    </div>
-    <div><p>I'm Josh Wright. I study computer science at Arizona State University and graduate in May 2027.</p><p>At DataAnnotation I check code written by language models for bugs and logic errors.</p><p>I want to work on AI safety, especially model evaluation and red teaming. I'm working on humanoid motion tracking and testing robot controllers.</p></div>
+<div class="casing" aria-hidden="true">
+    <svg class="casing-art" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path class="casing-lid" d="M0 40H1440"/>
+        <path class="casing-lid casing-lid--2" d="M0 58H1440"/>
+        <path class="casing-wire" pathLength="1" d="M90 58C140 150 230 170 300 196M260 58C300 140 380 170 430 196M1350 58C1300 150 1210 170 1140 196M1180 58C1140 140 1060 170 1010 196M640 58C660 120 690 160 700 196M800 58C780 120 750 160 740 196"/>
+        <path class="casing-die" d="M0 196H1440"/>
+        <path class="casing-hatch" d="M0 58L60 0M40 58L98 0M80 58L138 0M1300 58L1358 0M1340 58L1398 0M1380 58L1438 0"/>
+    </svg>
+    <p class="casing-note"><span>Package lid</span><span>Bond wires</span><span>Die</span></p>
 </div>
-    <div class="actions"><a href="/profile/" class="button">Full profile <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a><a href="/assets/Josh_Wright_Resume.pdf" class="plain">Resume <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-</section>
-<section id="work">
-    <h2 class="divider">Selected projects<svg class="graph" aria-hidden="true"></svg></h2>
-    <div id="projects-container"><article class="edition" data-layout="bleed" id="unomi">
-    <div class="mast">
-        <img class="motif" src="/assets/motion.svg" alt="">
-        <div><span class="label">Computer vision / Since August 2026</span>
-        <h3><a href="/projects/unomi/">UNOMi <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
+<main id="main">
+<section id="about" class="block block--control bio" data-block>
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="wrap">
+        <div class="die-label" aria-hidden="true"><span class="die-code">CU.00</span><span class="die-name">Control unit</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+        <h2 class="block-title">About</h2>
+        <div class="about-grid">
+            <p class="about-lead">I'm Josh Wright. I study computer science at Arizona State University and graduate in May 2027.</p>
+            <div class="about-more"><p>At DataAnnotation I check code written by language models for bugs and logic errors.</p><p>I want to work on AI safety, especially model evaluation and red teaming. I'm working on humanoid motion tracking and testing robot controllers.</p><p>I'm looking for AI engineering roles in model evaluation, red teaming and robotics.</p></div>
+            <figure class="about-photo"><img src="/assets/me-hero.jpg" loading="lazy" width="1200" height="1200" alt="Josh sitting on a rock by the ocean"></figure>
+        </div>
     </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/unomi-tracking-poster.jpg" aria-label="UNOMi demo">
+</section>
+<section id="work" class="array">
+    <header class="group-head wrap" id="work-head">
+    <span class="die-code" aria-hidden="true">ALU / Compute array</span>
+    <h2 class="divider">Projects<svg class="graph" aria-hidden="true"></svg></h2>
+</header>
+    <article class="block edition block--lead" data-block data-layout="bleed" id="unomi">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">ALU.01</span><span class="die-name">UNOMi</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Computer vision / Since August 2026</span>
+        <h3 class="block-title"><a href="/projects/unomi/">UNOMi</a></h3>
+        <p class="result">2.8x faster motion capture at the same accuracy</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">2.8x</span><span class="callout-label">faster at the same accuracy</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/unomi-tracking-poster.jpg" aria-label="UNOMi clip">
         <source src="/assets/unomi-tracking.webm" type="video/webm">
-        <a href="/assets/unomi-tracking.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>2.8x faster motion capture at the same accuracy</h4>
-            <p>For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.</p>
-            <p class="tools">Computer Vision / Motion Capture / Model Fine-Tuning / Benchmarking / GPU Optimization / Microsoft Azure / Python / CI / Animation Tools</p>
-            <a class="plain" href="https://getunomi.com/3d-lip-sync/">Visit site <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="unomi" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.</p>
+        
+        <p class="tools">Computer Vision / Motion Capture / Model Fine-Tuning / Benchmarking / GPU Optimization / Microsoft Azure / Python / CI / Animation Tools</p>
+        <p class="links"><a class="ink-link" href="/projects/unomi/">Project page</a><a class="ink-link" href="https://getunomi.com/3d-lip-sync/">Visit site</a></p>
     </div>
 </article>
-<article class="edition" data-layout="reverse" id="nanotsfm-forecasting">
-    <div class="mast">
-        <img class="motif" src="/assets/signal.svg" alt="">
-        <div><span class="label">Model evaluation / November 2026</span>
-        <h3><a href="/projects/nanotsfm-forecasting/">nanoTSFM Forecasting <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><figure><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
-        <path d="M20 40H590M20 100H590M20 160H590M20 220H590" stroke="#C3D2D4"/>
-        <polygon points="308,164.6 314,178.0 320,178.3 326,181.2 332,172.6 338,154.8 344,143.4 350,127.7 356,104.3 362,83.9 368,72.8 374,70.0 380,70.7 386,73.8 392,74.6 398,69.3 404,64.8 410,58.6 416,56.7 422,57.1 428,62.8 434,74.0 440,92.4 446,121.8 452,159.2 458,179.2 464,179.7 470,181.3 476,176.2 482,160.0 488,146.9 494,135.1 500,108.0 506,86.9 512,77.0 518,73.7 524,76.1 530,81.4 536,81.6 542,78.8 548,74.6 554,71.6 560,72.7 566,78.0 572,85.0 578,92.9 584,111.4 590,138.3 590,103.8 584,70.7 578,51.0 572,47.4 566,39.6 560,29.1 554,27.9 548,32.1 542,39.6 536,41.8 530,42.3 524,40.1 518,38.4 512,29.4 506,38.0 500,65.6 494,109.6 488,120.1 482,136.3 476,160.9 470,168.6 464,166.8 458,163.9 452,142.0 446,102.0 440,67.1 434,51.1 428,49.1 422,43.7 416,35.6 410,38.4 404,46.9 398,51.1 392,54.0 386,54.3 380,54.4 374,49.6 368,45.9 362,55.0 356,83.6 350,110.1 344,122.9 338,137.4 332,161.8 326,169.4 320,167.2 314,164.7 308,148.3" fill="#E8C2A7"/>
-        <polygon points="308,158.4 314,174.0 320,175.7 326,176.6 332,169.9 338,151.3 344,138.6 350,124.3 356,97.2 362,71.7 368,61.7 374,63.3 380,66.0 386,68.8 392,69.3 398,65.4 404,59.2 410,52.0 416,48.7 422,52.8 428,57.1 434,61.6 440,81.4 446,115.2 452,156.0 458,175.4 464,176.8 470,178.3 476,172.2 482,152.9 488,140.0 494,127.8 500,94.4 506,71.0 512,62.9 518,63.1 524,65.3 530,68.3 536,70.8 542,66.1 548,62.3 554,58.9 560,59.0 566,65.0 572,72.1 578,78.6 584,96.4 590,128.8 590,116.8 584,82.6 578,63.1 572,61.2 566,54.3 560,45.3 554,42.4 548,49.4 542,56.0 536,57.1 530,55.9 524,51.0 518,49.1 512,46.7 506,52.6 500,80.8 494,118.0 488,129.4 482,144.2 476,168.3 470,173.8 464,172.4 458,169.0 452,149.2 446,109.7 440,72.2 434,54.0 428,51.6 422,48.0 416,41.8 410,45.9 404,53.9 398,57.2 392,61.9 386,62.3 380,60.8 374,56.8 368,54.0 362,61.9 356,90.8 350,118.8 344,130.1 338,144.4 332,166.0 326,173.6 320,170.6 314,169.7 308,153.1" fill="#DC927A"/>
-        <polyline points="308,155.3 314,171.1 320,173.2 326,175.1 332,167.3 338,148.0 344,134.3 350,121.9 356,93.3 362,66.9 368,58.3 374,60.8 380,62.9 386,65.9 392,66.0 398,62.0 404,56.7 410,48.9 416,45.8 422,50.7 428,54.7 434,59.6 440,76.2 446,112.6 452,152.9 458,172.0 464,174.0 470,176.2 476,170.4 482,149.9 488,135.0 494,123.3 500,88.4 506,59.8 512,54.4 518,55.9 524,57.9 530,62.9 536,64.8 542,61.6 548,55.4 554,51.2 560,50.9 566,59.7 572,65.8 578,70.9 584,88.7 590,121.3" fill="none" stroke="#5B3F37" stroke-width="3"/>
-        <polyline points="20,163.3 26,165.6 32,173.7 38,172.9 44,165.6 50,143.1 56,126.8 62,117.0 68,87.4 74,56.0 80,51.8 86,50.7 92,63.3 98,66.2 104,61.7 110,59.2 116,57.2 122,48.0 128,50.2 134,56.3 140,55.7 146,62.6 152,102.6 158,151.0 164,169.2 170,173.7 176,178.7 182,175.7 188,167.1 194,147.1 200,135.8 206,124.8 212,95.7 218,64.4 224,64.8 230,62.8 236,67.2 242,69.1 248,71.2 254,61.8 260,59.0 266,52.2 272,45.0 278,48.3 284,52.2 290,63.6 296,80.6 302,117.2 308,157.4 314,159.3 320,163.8 326,177.9 332,172.7 338,152.2 344,131.6 350,125.3 356,94.8 362,58.4 368,62.1 374,60.2 380,64.8 386,58.2 392,58.3 398,60.8 404,63.2 410,52.6 416,44.0 422,51.9 428,51.4 434,61.4 440,75.8 446,128.1 452,165.1 458,170.1 464,170.4 470,170.1 476,161.1 482,141.6 488,129.2 494,117.8 500,97.0 506,66.7 512,57.4 518,56.7 524,55.9 530,61.1 536,61.7 542,62.0 548,60.3 554,64.7 560,77.7 566,138.9 572,169.8 578,172.3 584,173.4 590,172.2" fill="none" stroke="#111312" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <path d="M305 13V235" stroke="#111312"/>
-        <g font-size="16" fill="#111312"><text x="18" y="245">Previous 48 hours</text><text x="320" y="245">Forecast</text></g>
-    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line shows what happened. The solid line is the median forecast from my earlier five-model version. The shaded area shows the range of predictions.</figcaption></figure></div>
-        <div class="copy"><h4>Two leaderboard records on nanoTSFM</h4>
-            <p>A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.</p>
-            <p class="tools">PyTorch / Python / Time-Series Forecasting / Model Training / Evaluation</p>
-            <a class="plain" href="https://abel-ai-lab.github.io/nanoTSFM/">View leaderboard <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
-    </div>
-</article>
-<article class="edition" data-layout="wide" id="firefighter">
-    <div class="mast">
-        <img class="motif" src="/assets/scheduler.svg" alt="">
-        <div><span class="label">Agent tools / November 2026</span>
-        <h3><a href="/projects/firefighter/">FIREFIGHTER <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="illustration"><img class="motif" src="/assets/scheduler.svg" alt=""></div></div>
-        <div class="copy"><h4>Sharing a computer with AI agents</h4>
-            <p>I built FIREFIGHTER so I could use my computer while several AI agents run jobs on it. It looks at how much GPU, CPU and RAM the same command used before and starts each job when it fits. If I start a game or join a call it pauses jobs or saves their progress. They pick up where they left off when I'm done.</p>
-            <p class="tools">Go / MCP / Job Scheduling / GPU Resource Management</p>
-            <a class="plain" href="https://github.com/JoshWright22/FIREFIGHTER">View repository <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+<article class="block edition" data-block data-layout="strip" id="nanotsfm-forecasting">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">ALU.02</span><span class="die-name">nanoTSFM Forecasting</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Model evaluation / November 2026</span>
+        <h3 class="block-title"><a href="/projects/nanotsfm-forecasting/">nanoTSFM Forecasting</a></h3>
+        <p class="result">Two leaderboard records on nanoTSFM</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">0.5325</span><span class="callout-label">CRPS, leaderboard record 6</span></p>
+    <div class="visual"><figure class="plot"><svg role="img" aria-label="Hourly electricity data and the next 48 hours of forecasts" viewBox="0 0 610 260">
+        <path class="plot-grid" d="M20 60H590M20 120H590M20 180H590"/>
+        <polygon class="plot-wide" points="308.0,179.1 314.0,199.4 320.0,202.5 326.0,205.3 332.0,195.8 338.0,165.7 344.0,147.6 350.0,131.8 356.0,98.9 362.0,63.6 368.0,52.3 374.0,56.8 380.0,62.9 386.0,62.7 392.0,62.3 398.0,58.8 404.0,53.5 410.0,43.1 416.0,39.5 422.0,49.5 428.0,56.3 434.0,58.8 440.0,78.6 446.0,121.8 452.0,171.3 458.0,198.4 464.0,202.0 470.0,204.2 476.0,194.7 482.0,164.3 488.0,144.2 494.0,131.1 500.0,76.6 506.0,42.5 512.0,31.9 518.0,43.1 524.0,45.1 530.0,47.9 536.0,47.2 542.0,44.4 548.0,35.2 554.0,30.0 560.0,31.5 566.0,44.4 572.0,54.2 578.0,58.6 584.0,83.0 590.0,124.0 590.0,166.8 584.0,133.5 578.0,110.5 572.0,100.7 566.0,92.0 560.0,85.4 554.0,84.1 548.0,87.8 542.0,93.0 536.0,96.5 530.0,96.3 524.0,89.7 518.0,86.7 512.0,90.8 506.0,103.1 500.0,129.2 494.0,162.8 488.0,177.3 482.0,193.6 476.0,213.7 470.0,220.0 464.0,217.9 458.0,217.4 452.0,192.6 446.0,146.3 440.0,109.9 434.0,87.1 428.0,73.2 422.0,66.2 416.0,65.6 410.0,68.0 404.0,75.7 398.0,81.3 392.0,87.8 386.0,86.8 380.0,83.0 374.0,82.1 368.0,85.6 362.0,99.3 356.0,124.7 350.0,153.5 344.0,173.1 338.0,187.1 332.0,209.1 326.0,219.9 320.0,216.3 314.0,215.9 308.0,199.2"/>
+        <polygon class="plot-mid" points="308.0,185.1 314.0,205.6 320.0,206.7 326.0,210.4 332.0,201.0 338.0,174.3 344.0,156.6 350.0,142.5 356.0,107.9 362.0,72.1 368.0,62.3 374.0,65.8 380.0,70.7 386.0,72.7 392.0,72.1 398.0,66.3 404.0,62.2 410.0,52.3 416.0,47.2 422.0,54.9 428.0,59.3 434.0,62.3 440.0,84.9 446.0,131.3 452.0,180.2 458.0,204.7 464.0,209.0 470.0,210.6 476.0,203.9 482.0,174.0 488.0,155.7 494.0,141.6 500.0,95.5 506.0,60.5 512.0,53.3 518.0,56.3 524.0,58.6 530.0,64.7 536.0,66.2 542.0,64.8 548.0,56.7 554.0,48.0 560.0,51.6 566.0,62.7 572.0,71.3 578.0,73.6 584.0,97.7 590.0,140.1 590.0,154.9 584.0,114.9 578.0,92.7 572.0,84.8 566.0,76.0 560.0,68.5 554.0,68.4 548.0,72.7 542.0,77.3 536.0,83.1 530.0,80.1 524.0,76.4 518.0,73.6 512.0,73.3 506.0,83.4 500.0,112.4 494.0,153.7 488.0,168.8 482.0,184.8 476.0,208.7 470.0,216.3 464.0,214.4 458.0,212.7 452.0,188.6 446.0,138.1 440.0,96.3 434.0,71.7 428.0,66.2 422.0,60.8 416.0,55.7 410.0,59.9 404.0,68.8 398.0,76.5 392.0,81.3 386.0,80.6 380.0,77.2 374.0,73.9 368.0,71.8 362.0,84.2 356.0,115.9 350.0,149.4 344.0,167.0 338.0,182.9 332.0,205.8 326.0,214.1 320.0,213.0 314.0,210.9 308.0,191.7"/>
+        <polyline class="plot-median" points="308.0,187.8 314.0,207.3 320.0,210.0 326.0,212.3 332.0,202.7 338.0,178.7 344.0,161.8 350.0,146.4 356.0,111.0 362.0,78.3 368.0,67.7 374.0,70.7 380.0,73.3 386.0,77.1 392.0,77.2 398.0,72.2 404.0,65.6 410.0,56.0 416.0,52.2 422.0,58.2 428.0,63.2 434.0,69.2 440.0,89.8 446.0,134.8 452.0,184.8 458.0,208.4 464.0,210.9 470.0,213.7 476.0,206.5 482.0,181.1 488.0,162.6 494.0,148.2 500.0,105.0 506.0,69.5 512.0,62.9 518.0,64.7 524.0,67.1 530.0,73.3 536.0,75.7 542.0,71.7 548.0,64.1 554.0,58.9 560.0,58.5 566.0,69.3 572.0,76.9 578.0,83.2 584.0,105.3 590.0,145.7"/>
+        <polyline class="plot-actual" points="20.0,197.7 26.0,200.5 32.0,210.5 38.0,209.5 44.0,200.5 50.0,172.7 56.0,152.4 62.0,140.3 68.0,103.7 74.0,64.8 80.0,59.6 86.0,58.2 92.0,73.9 98.0,77.5 104.0,71.8 110.0,68.8 116.0,66.3 122.0,54.9 128.0,57.7 134.0,65.2 140.0,64.4 146.0,72.9 152.0,122.5 158.0,182.4 164.0,205.0 170.0,210.5 176.0,216.7 182.0,213.0 188.0,202.4 194.0,177.6 200.0,163.6 206.0,150.0 212.0,113.9 218.0,75.3 224.0,75.7 230.0,73.2 236.0,78.7 242.0,81.0 248.0,83.7 254.0,72.0 260.0,68.5 266.0,60.1 272.0,51.2 278.0,55.3 284.0,60.1 290.0,74.2 296.0,95.2 302.0,140.6 308.0,190.4 314.0,192.8 320.0,198.3 326.0,215.7 332.0,209.3 338.0,184.0 344.0,158.4 350.0,150.7 356.0,112.8 362.0,67.8 368.0,72.4 374.0,70.0 380.0,75.7 386.0,67.6 392.0,67.7 398.0,70.7 404.0,73.8 410.0,60.5 416.0,49.9 422.0,59.7 428.0,59.2 434.0,71.5 440.0,89.3 446.0,154.1 452.0,199.9 458.0,206.1 464.0,206.5 470.0,206.1 476.0,195.0 482.0,170.7 488.0,155.5 494.0,141.3 500.0,115.6 506.0,78.0 512.0,66.6 518.0,65.6 524.0,64.7 530.0,71.1 536.0,71.8 542.0,72.2 548.0,70.2 554.0,75.5 560.0,91.6 566.0,167.4 572.0,205.7 578.0,208.9 584.0,210.2 590.0,208.7"/>
+        <path class="plot-now" d="M305.0 14V226"/>
+        <text class="plot-text" x="20" y="246">PREVIOUS 48 HOURS</text><text class="plot-text" x="318" y="246">FORECAST</text>
+    </svg><figcaption>Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from my earlier five-model version, and the shaded bands are its range.</figcaption></figure></div>
+    <div class="component" data-motif="nanotsfm-forecasting" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.</p>
+        
+        <p class="tools">PyTorch / Python / Time-Series Forecasting / Model Training / Evaluation</p>
+        <p class="links"><a class="ink-link" href="/projects/nanotsfm-forecasting/">Project page</a><a class="ink-link" href="https://abel-ai-lab.github.io/nanoTSFM/">View leaderboard</a></p>
     </div>
 </article>
-<article class="edition" data-layout="offset" id="cambridge-battlecode-2026">
-    <div class="mast">
-        <img class="motif" src="/assets/bot.svg" alt="">
-        <div><span class="label">Reinforcement learning / October 2026</span>
-        <h3><a href="/projects/cambridge-battlecode-2026/">Cambridge Battlecode 2026 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
+<article class="block edition" data-block data-layout="bleed" id="firefighter">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">ALU.03</span><span class="die-name">FIREFIGHTER</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Agent tools / November 2026</span>
+        <h3 class="block-title"><a href="/projects/firefighter/">FIREFIGHTER</a></h3>
+        <p class="result">Sharing a computer with AI agents</p>
+    </header>
+    
+    <div class="visual visual--drawing"><div class="illustration" data-motif="firefighter" data-mode="full"></div></div>
+    <div class="component" data-motif="firefighter" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I built FIREFIGHTER so I could use my computer while several AI agents run jobs on it. It looks at how much GPU, CPU and RAM the same command used before and starts each job when it fits. If I start a game or join a call it pauses jobs or saves their progress. They pick up where they left off when I'm done.</p>
+        
+        <p class="tools">Go / MCP / Job Scheduling / GPU Resource Management</p>
+        <p class="links"><a class="ink-link" href="/projects/firefighter/">Project page</a><a class="ink-link" href="https://github.com/JoshWright22/FIREFIGHTER">View repository</a></p>
     </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/battlecode-poster.jpg" aria-label="Cambridge Battlecode 2026 demo">
+</article>
+<article class="block edition" data-block data-layout="split" id="cambridge-battlecode-2026">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">ALU.04</span><span class="die-name">Cambridge Battlecode 2026</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Reinforcement learning / October 2026</span>
+        <h3 class="block-title"><a href="/projects/cambridge-battlecode-2026/">Cambridge Battlecode 2026</a></h3>
+        <p class="result">Training a game bot through self-play</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">6M</span><span class="callout-label">game turns for the decision trees</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/battlecode-poster.jpg" aria-label="Cambridge Battlecode 2026 clip">
         <source src="/assets/battlecode.webm" type="video/webm">
-        <a href="/assets/battlecode.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>Training a game bot through self-play</h4>
-            <p>I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.</p>
-            <p class="tools">CUDA / C++ / Python / Reinforcement Learning / PPO / Self-Play / GPU Simulation / Data Pipelines / Decision Trees</p>
-            <a class="plain" href="https://2026a.battlecode.co.uk/">View competition <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="cambridge-battlecode-2026" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.</p>
+        
+        <p class="tools">CUDA / C++ / Python / Reinforcement Learning / PPO / Self-Play / GPU Simulation / Data Pipelines / Decision Trees</p>
+        <p class="links"><a class="ink-link" href="/projects/cambridge-battlecode-2026/">Project page</a><a class="ink-link" href="https://2026a.battlecode.co.uk/">View competition</a></p>
     </div>
-</article></div>
+</article>
 </section>
-<section id="archive">
+<section id="archive" class="array">
+    <header class="group-head wrap" id="archive-head">
+    <span class="die-code" aria-hidden="true">GPU / Graphics cores</span>
     <h2 class="divider">Games and animation<svg class="graph" aria-hidden="true"></svg></h2>
-    <article class="edition" data-layout="bleed" id="trust-no-one">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Game development / August 2026</span>
-        <h3><a href="/projects/trust-no-one/">Trust No One <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/trust-no-one-poster.jpg" aria-label="Trust No One demo">
+</header>
+    <article class="block edition" data-block data-layout="annotated" id="trust-no-one">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.01</span><span class="die-name">Trust No One</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Game development / August 2026</span>
+        <h3 class="block-title"><a href="/projects/trust-no-one/">Trust No One</a></h3>
+        <p class="result">9th out of 2,253 games</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">#9</span><span class="callout-label">of 2,253 games</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/trust-no-one-poster.jpg" aria-label="Trust No One clip">
         <source src="/assets/trust-no-one.webm" type="video/webm">
-        <a href="/assets/trust-no-one.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>9th out of 2,253 games</h4>
-            <p>I put together a team of six for the Brackeys Game Jam. We made Trust No One in Unity in a week. I designed the combat and programmed the party members and upgrades in C#.</p>
-            <p class="tools">Team Leadership / Project Planning / C# / Unity / Gameplay Programming / Systems Design</p>
-            <a class="plain" href="https://hozer347.itch.io/trust-no-one">Play on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="trust-no-one" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I put together a team of six for the Brackeys Game Jam. We made Trust No One in Unity in a week. I designed the combat and programmed the party members and upgrades in C#.</p>
+        <ul class="notes"><li class="note note--0">Team Leadership</li><li class="note note--1">Project Planning</li><li class="note note--2">C#</li><li class="note note--3">Unity</li></ul>
+        <p class="tools">Team Leadership / Project Planning / C# / Unity / Gameplay Programming / Systems Design</p>
+        <p class="links"><a class="ink-link" href="/projects/trust-no-one/">Project page</a><a class="ink-link" href="https://hozer347.itch.io/trust-no-one">Play on itch.io</a></p>
     </div>
 </article>
-<article class="edition" data-layout="reverse" id="theres-no-place-like-127-0-0-1">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Game development / September 2026</span>
-        <h3><a href="/projects/theres-no-place-like-127-0-0-1/">There's No Place Like 127.0.0.1 <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video is-contained" poster="/assets/codee-poster.jpg" aria-label="There's No Place Like 127.0.0.1 demo">
+<article class="block edition" data-block data-layout="strip" id="theres-no-place-like-127-0-0-1">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.02</span><span class="die-name">There's No Place Like 127.0.0.1</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Game development / September 2026</span>
+        <h3 class="block-title"><a href="/projects/theres-no-place-like-127-0-0-1/">There's No Place Like 127.0.0.1</a></h3>
+        <p class="result">2nd place at the AZ Game Cup</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">2nd</span><span class="callout-label">at the AZ Game Cup</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video is-contained" poster="/assets/codee-poster.jpg" aria-label="There's No Place Like 127.0.0.1 clip">
         <source src="/assets/codee.webm" type="video/webm">
-        <a href="/assets/codee.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>2nd place at the AZ Game Cup</h4>
-            <p>I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.</p>
-            <p class="tools">Team Leadership / Project Planning / Pitching &amp; Presenting / C# / Unity / Procedural Generation</p>
-            <a class="plain" href="https://joshwright.itch.io/theres-no-place-like-127001">Play on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="theres-no-place-like-127-0-0-1" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.</p>
+        
+        <p class="tools">Team Leadership / Project Planning / Pitching &amp; Presenting / C# / Unity / Procedural Generation</p>
+        <p class="links"><a class="ink-link" href="/projects/theres-no-place-like-127-0-0-1/">Project page</a><a class="ink-link" href="https://joshwright.itch.io/theres-no-place-like-127001">Play on itch.io</a></p>
     </div>
 </article>
-<article class="edition" data-layout="wide" id="atomoc-shelis">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Game development / August 2026</span>
-        <h3><a href="/projects/atomoc-shelis/">AtOMoC SHeLiS <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/atomoc-shelis-poster.jpg" aria-label="AtOMoC SHeLiS demo">
+<article class="block edition" data-block data-layout="bleed" id="atomoc-shelis">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.03</span><span class="die-name">AtOMoC SHeLiS</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Game development / August 2026</span>
+        <h3 class="block-title"><a href="/projects/atomoc-shelis/">AtOMoC SHeLiS</a></h3>
+        <p class="result">12th out of 150 games</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">#12</span><span class="callout-label">of 150 games</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/atomoc-shelis-poster.jpg" aria-label="AtOMoC SHeLiS clip">
         <source src="/assets/atomoc-shelis.webm" type="video/webm">
-        <a href="/assets/atomoc-shelis.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>12th out of 150 games</h4>
-            <p>I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.</p>
-            <p class="tools">Godot / GDScript / Systems Design / Procedural Generation / Roadmapping / Playtesting &amp; Iteration</p>
-            <a class="plain" href="https://joshwright.itch.io/atomoc-shelis">Play on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="atomoc-shelis" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.</p>
+        
+        <p class="tools">Godot / GDScript / Systems Design / Procedural Generation / Roadmapping / Playtesting &amp; Iteration</p>
+        <p class="links"><a class="ink-link" href="/projects/atomoc-shelis/">Project page</a><a class="ink-link" href="https://joshwright.itch.io/atomoc-shelis">Play on itch.io</a></p>
     </div>
 </article>
-<article class="edition" data-layout="offset" id="gob-spin">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Game development / June 2026</span>
-        <h3><a href="/projects/gob-spin/">Gob Spin <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/gobspin-poster.jpg" aria-label="Gob Spin demo">
+<article class="block edition" data-block data-layout="split" id="gob-spin">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.04</span><span class="die-name">Gob Spin</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Game development / June 2026</span>
+        <h3 class="block-title"><a href="/projects/gob-spin/">Gob Spin</a></h3>
+        <p class="result">140th out of 3,498 games</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">#140</span><span class="callout-label">of 3,498 games</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/gobspin-poster.jpg" aria-label="Gob Spin clip">
         <source src="/assets/gobspin.webm" type="video/webm">
-        <a href="/assets/gobspin.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>140th out of 3,498 games</h4>
-            <p>You play as a goblin who spins. I led a small team and helped program the game in Unity for The Very Serious Juniper Dev Game Jam.</p>
-            <p class="tools">Team Leadership / C# / Unity / Physics Systems / Gameplay Programming / Game Design</p>
-            <a class="plain" href="https://hozer347.itch.io/gobspin">Play on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="gob-spin" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>You play as a goblin who spins. I led a small team and helped program the game in Unity for The Very Serious Juniper Dev Game Jam.</p>
+        
+        <p class="tools">Team Leadership / C# / Unity / Physics Systems / Gameplay Programming / Game Design</p>
+        <p class="links"><a class="ink-link" href="/projects/gob-spin/">Project page</a><a class="ink-link" href="https://hozer347.itch.io/gobspin">Play on itch.io</a></p>
     </div>
 </article>
-<article class="edition" data-layout="bleed" id="slush-rush">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Game development / June 2026</span>
-        <h3><a href="/projects/slush-rush/">Slush Rush <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/slush-rush-poster.jpg" aria-label="Slush Rush demo">
+<article class="block edition" data-block data-layout="annotated" id="slush-rush">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.05</span><span class="die-name">Slush Rush</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Game development / June 2026</span>
+        <h3 class="block-title"><a href="/projects/slush-rush/">Slush Rush</a></h3>
+        <p class="result">69th out of 434 games</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">#69</span><span class="callout-label">of 434 games</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/slush-rush-poster.jpg" aria-label="Slush Rush clip">
         <source src="/assets/slush-rush.webm" type="video/webm">
-        <a href="/assets/slush-rush.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>69th out of 434 games</h4>
-            <p>I led a small team for the summer Comfy Jam. I designed and programmed the main mechanics in Godot. We had a week to finish the game.</p>
-            <p class="tools">Team Leadership / Project Planning / Python / Godot / Gameplay Programming / Systems Design</p>
-            <a class="plain" href="https://joshwright.itch.io/slush-rush">Play on itch.io <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="slush-rush" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I led a small team for the summer Comfy Jam. I designed and programmed the main mechanics in Godot. We had a week to finish the game.</p>
+        <ul class="notes"><li class="note note--0">Team Leadership</li><li class="note note--1">Project Planning</li><li class="note note--2">Python</li><li class="note note--3">Godot</li></ul>
+        <p class="tools">Team Leadership / Project Planning / Python / Godot / Gameplay Programming / Systems Design</p>
+        <p class="links"><a class="ink-link" href="/projects/slush-rush/">Project page</a><a class="ink-link" href="https://joshwright.itch.io/slush-rush">Play on itch.io</a></p>
     </div>
 </article>
-<article class="edition" data-layout="reverse" id="game-dev-club-club">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">Web development / 2026</span>
-        <h3><a href="/projects/game-dev-club-club/">Game Dev Club Club <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/gdcc-map-poster.jpg" aria-label="Game Dev Club Club demo">
+<article class="block edition" data-block data-layout="strip" id="game-dev-club-club">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.06</span><span class="die-name">Game Dev Club Club</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">Web development / 2026</span>
+        <h3 class="block-title"><a href="/projects/game-dev-club-club/">Game Dev Club Club</a></h3>
+        <p class="result">A network of 104 university clubs</p>
+    </header>
+    <p class="callout callout--metric"><span class="callout-value">104</span><span class="callout-label">university clubs</span></p>
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/gdcc-map-poster.jpg" aria-label="Game Dev Club Club clip">
         <source src="/assets/gdcc-map.webm" type="video/webm">
-        <a href="/assets/gdcc-map.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>A network of 104 university clubs</h4>
-            <p>I helped start Game Dev Club Club and plan events with the other organizers. I built the contact page in React. Each planet links to a different platform and the sun opens a message form.</p>
-            <p class="tools">React / JavaScript / HTML/CSS / Cross-Functional Collaboration / Team Leadership / UI/UX Design</p>
-            <a class="plain" href="https://gamedevclubclub.com/">Visit site <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="game-dev-club-club" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I helped start Game Dev Club Club and plan events with the other organizers. I built the contact page in React. Each planet links to a different platform and the sun opens a message form.</p>
+        
+        <p class="tools">React / JavaScript / HTML/CSS / Cross-Functional Collaboration / Team Leadership / UI/UX Design</p>
+        <p class="links"><a class="ink-link" href="/projects/game-dev-club-club/">Project page</a><a class="ink-link" href="https://gamedevclubclub.com/">Visit site</a></p>
     </div>
 </article>
-<article class="edition" data-layout="wide" id="3d-animation-reel">
-    <div class="mast">
-        <img class="motif" src="/assets/mark.svg" alt="">
-        <div><span class="label">3D animation / September 2025</span>
-        <h3><a href="/projects/3d-animation-reel/">3D Animation Reel <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></h3></div>
-    </div>
-    <div class="spread">
-        <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/animation-poster.jpg" aria-label="3D Animation Reel demo">
+<article class="block edition" data-block data-layout="bleed" id="3d-animation-reel">
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.07</span><span class="die-name">3D Animation Reel</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+    <header class="head">
+        <span class="meta">3D animation / September 2025</span>
+        <h3 class="block-title"><a href="/projects/3d-animation-reel/">3D Animation Reel</a></h3>
+        <p class="result">Animation by hand</p>
+    </header>
+    
+    <div class="visual"><div class="project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/animation-poster.jpg" aria-label="3D Animation Reel clip">
         <source src="/assets/animation.webm" type="video/webm"><source src="/assets/animation.mp4" type="video/mp4">
-        <a href="/assets/animation.webm">Download clip</a>
     </video></div></div>
-        <div class="copy"><h4>Animation by hand</h4>
-            <p>I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.</p>
-            <p class="tools">3D Animation / Keyframe Animation / Character Animation / Maya / Acting / 12 Principles of Animation</p>
-            <a class="plain" href="https://vimeo.com/1035906176">Visit site <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        </div>
+    <div class="component" data-motif="3d-animation-reel" data-mode="band" aria-hidden="true"></div>
+    <div class="copy">
+        <p>I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.</p>
+        
+        <p class="tools">3D Animation / Keyframe Animation / Character Animation / Maya / Acting / 12 Principles of Animation</p>
+        <p class="links"><a class="ink-link" href="/projects/3d-animation-reel/">Project page</a><a class="ink-link" href="https://vimeo.com/1035906176">Visit site</a></p>
     </div>
 </article>
 </section>
-<section id="stack">
-    <h2 class="divider">Skills<svg class="graph" aria-hidden="true"></svg></h2>
-    <div class="skills stack" id="stack-tags">
-        <article class="shot" style="--d:0ms">
-            <div class="shot-picture"><div class="shot-frame"><canvas class="art-net" aria-hidden="true"></canvas></div></div>
-            <div class="shot-text"><h3 class="shot-title">Machine learning</h3>
-            <p class="shot-tools">PyTorch / Computer vision / LLM evaluation / Reinforcement learning / Forecasting</p></div>
-        </article>
-        <article class="shot" style="--d:110ms">
-            <div class="shot-picture"><div class="shot-frame"><svg viewBox="0 0 320 240" aria-hidden="true">
+<section id="stack" class="block block--memory" data-block>
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
+    <div class="wrap">
+        <div class="die-label" aria-hidden="true"><span class="die-code">MEM.00</span><span class="die-name">Memory array</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+        <h2 class="block-title">Skills</h2>
+        <div class="skills stack banks" id="stack-tags">
+            <article class="shot bank" style="--d:0ms">
+                <div class="shot-picture"><div class="shot-frame"><canvas class="art-net" aria-hidden="true"></canvas></div></div>
+                <div class="shot-text"><h3 class="shot-title"><span class="bank-code" aria-hidden="true">BANK 0</span>Machine learning</h3>
+                <ul class="words"><li class="word" style="--r:0"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell cell--1" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">PyTorch</span></li><li class="word" style="--r:1"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Computer vision</span></li><li class="word" style="--r:2"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell cell--1" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">LLM evaluation</span></li><li class="word" style="--r:3"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell cell--1" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">Reinforcement learning</span></li><li class="word" style="--r:4"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">Forecasting</span></li></ul></div>
+            </article>
+            <article class="shot bank" style="--d:110ms">
+                <div class="shot-picture"><div class="shot-frame"><svg viewBox="0 0 320 240" aria-hidden="true">
             <path class="art-link" d="M160 72 C160 104 70 100 70 138"/><path class="art-link" d="M160 72 C160 104 160 100 160 138"/><path class="art-link" d="M160 72 C160 104 250 100 250 138"/>
             <g class="art-dispatch"><rect x="122" y="32" width="76" height="40" rx="6"/></g>
             <g class="art-store" style="--slot:2;transform-origin:70px 200px"><ellipse cx="70" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:2;offset-path:path('M160 66 C160 104 70 100 70 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M36 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g><g class="art-store" style="--slot:1;transform-origin:160px 200px"><ellipse cx="160" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:1;offset-path:path('M160 66 C160 104 160 100 160 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M126 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g><g class="art-store" style="--slot:0;transform-origin:250px 200px"><ellipse cx="250" cy="150" rx="34" ry="10"/><rect class="art-job" style="--slot:0;offset-path:path('M160 66 C160 104 250 100 250 172')" x="-8" y="-8" width="16" height="16" rx="2"/><path d="M216 150 a34 10 0 0 0 68 0 v40 a34 10 0 0 1 -68 0 z"/></g></svg></div></div>
-            <div class="shot-text"><h3 class="shot-title">Systems</h3>
-            <p class="shot-tools">Python / CUDA / C++ / Go / MCP / Docker / Azure / Google Cloud</p></div>
-        </article>
-        <article class="shot" style="--d:220ms">
-            <div class="shot-picture"><div class="shot-frame"><svg viewBox="0 0 320 240" aria-hidden="true">
+                <div class="shot-text"><h3 class="shot-title"><span class="bank-code" aria-hidden="true">BANK 1</span>Systems</h3>
+                <ul class="words"><li class="word" style="--r:0"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell cell--1" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">Python</span></li><li class="word" style="--r:1"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">CUDA</span></li><li class="word" style="--r:2"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">C++</span></li><li class="word" style="--r:3"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Go</span></li><li class="word" style="--r:4"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell cell--1" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">MCP</span></li><li class="word" style="--r:5"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">Docker</span></li><li class="word" style="--r:6"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Azure</span></li><li class="word" style="--r:7"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Google Cloud</span></li></ul></div>
+            </article>
+            <article class="shot bank" style="--d:220ms">
+                <div class="shot-picture"><div class="shot-frame"><svg viewBox="0 0 320 240" aria-hidden="true">
             <clipPath id="art-safe"><rect x="26" y="19" width="268" height="202"/></clipPath>
             <g clip-path="url(#art-safe)">
                 <line class="art-floor" x1="26" y1="186" x2="294" y2="186"/>
@@ -285,22 +336,20 @@
                 <rect class="art-spike art-spike--late" x="0" y="160" width="26" height="26"/>
                 <rect class="art-hero" x="84" y="154" width="32" height="32"/>
             </g></svg></div></div>
-            <div class="shot-text"><h3 class="shot-title">Games and animation</h3>
-            <p class="shot-tools">Unity / Godot / C# / Maya / Blender / Unreal Engine</p></div>
-        </article></div>
+                <div class="shot-text"><h3 class="shot-title"><span class="bank-code" aria-hidden="true">BANK 2</span>Games and animation</h3>
+                <ul class="words"><li class="word" style="--r:0"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell cell--1" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Unity</span></li><li class="word" style="--r:1"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Godot</span></li><li class="word" style="--r:2"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">C#</span></li><li class="word" style="--r:3"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell cell--1" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Maya</span></li><li class="word" style="--r:4"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell" style="--c:5"></i><i class="cell cell--1" style="--c:6"></i><i class="cell" style="--c:7"></i></span><span class="word-text">Blender</span></li><li class="word" style="--r:5"><span class="cells" aria-hidden="true"><i class="cell" style="--c:0"></i><i class="cell cell--1" style="--c:1"></i><i class="cell" style="--c:2"></i><i class="cell cell--1" style="--c:3"></i><i class="cell" style="--c:4"></i><i class="cell cell--1" style="--c:5"></i><i class="cell" style="--c:6"></i><i class="cell cell--1" style="--c:7"></i></span><span class="word-text">Unreal Engine</span></li></ul></div>
+            </article>
+        </div>
+    </div>
 </section>
 </main>
-<footer id="contact">
+<footer id="contact" class="block block--io" data-block>
+    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
     <div class="wrap">
-        <div class="pilot"><img src="/assets/scout.svg" loading="lazy" alt=""></div>
-        <h2>Contact</h2>
-        <a class="email" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <div class="socials"><a href="https://www.youtube.com/@JoshWright_Dev">YouTube <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://x.com/joshwright_dev">Twitter <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.instagram.com/joshwrightisoninsta/">Instagram <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://github.com/JoshWright22">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
-        <a href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a></div>
-        <div class="baseline"><a class="brand" href="/"><img src="/assets/mark.svg" width="47" height="39" alt="">Josh Wright</a><a href="/profile/">Profile</a><a href="/commissions/">Commissions</a><a href="#top">Back to top &uarr;</a></div>
+        <div class="die-label" aria-hidden="true"><span class="die-code">IO.00</span><span class="die-name">I/O pads</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
+        <h2 class="block-title">Contact</h2>
+        <ul class="pads"><li class="pad pad--big"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.youtube.com/@JoshWright_Dev">YouTube</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://x.com/joshwright_dev">Twitter</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.instagram.com/joshwrightisoninsta/">Instagram</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://github.com/JoshWright22">GitHub</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/profile/">Profile</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/commissions/">Commissions</a></li></ul>
+        <p class="baseline"><span>Josh Wright, AI Engineer</span><a class="ink-link" href="#top">Back to the surface</a></p>
     </div>
 </footer>
 </body>
