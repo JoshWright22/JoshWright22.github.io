@@ -1,0 +1,362 @@
+// The whole site as React components, rendered from data/projects.json and script.js.
+// Josh 12/18: "need simple design inspired by apple", a brand for AI, robots, games and art, every project on video,
+// real numbers for every project, one corner radius, and no first-person lines he did not write (COPY-AUDIT.md).
+// Home: nav, hero, About, one module per featured project, a grid for the rest, a logo wall for Skills, contact, footer.
+// Everything sits on one 1200px container. Scroll motion is GSAP ScrollTrigger with Lenis (scroll.ts).
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGodotengine, siGooglecloud, siInstagram, siModelcontextprotocol, siNvidia, siPython, siPytorch, siUnity, siUnrealengine, siX, siYoutube, type SimpleIcon } from 'simple-icons';
+import { ScanEye, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
+import content from './content.json';
+import { useScrollMotion } from './scroll';
+import { useAutoplayVideo } from './useAutoplayVideo';
+
+/* ---------- Data ---------- */
+type Stat = { value: string; label: string };
+export type Project = {
+    slug: string; title: string; category: string; date: string; desc: string; expertise: string[];
+    summary: string; img: string; link?: string; linkText?: string; featured?: boolean; note?: string; stats?: Stat[];
+};
+const c = content as any;
+export const EMAIL = 'joshwright0322@gmail.com';
+export const RESUME = '/assets/Josh_Wright_Resume.pdf';
+export const projects: Project[] = c.projects;
+const featured = projects.filter(p => p.featured);
+const rest = projects.filter(p => !p.featured);
+export const path = (p: Project) => `/projects/${p.slug}/`;
+const poster = (src: string) => src.replace(/\.webm$/, '-poster.jpg');
+const preload = (href: string) => {
+    if (document.head.querySelector(`link[rel=preload][href="${href}"]`)) return;
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href }));
+};
+const link = (name: string) => (c.links as { text: string; url: string }[]).find(l => l.text === name)?.url;
+
+/* ---------- Capitalization (VISUAL-SPEC.md) ---------- */
+// Display text (headlines, taglines, titles, categories, nav, link labels, footer headings, stat labels) is Title Case,
+// Chicago style; body text (descriptions, About facts, captions, tooltips) stays sentence case. Names keep their own
+// spelling: any word with a capital after its first letter or a dot inside (UNOMi, nanoTSFM, itch.io, 2.8x) is left alone.
+const SMALL = new Set('a an and as at but by for if in nor of on or per the to vs via'.split(' '));
+export const title = (s: string) => s.split(' ').map((w, i, all) => {
+    if (/[A-Z]/.test(w.slice(1)) || /\.\S/.test(w)) return w;
+    if (i > 0 && i < all.length - 1 && SMALL.has(w.toLowerCase())) return w.toLowerCase();
+    return w.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('-');
+}).join(' ');
+
+/* ---------- Shared styles ---------- */
+export const CONTAINER = 'mx-auto w-full max-w-[1200px] px-[22px]';
+// Every top-level section (About, Projects, More Projects, Skills, Contact) has the same padding above and below and
+// a hairline between it and the one before (Josh 12/18: "about still bleeds into unomi").
+const SECTION = 'py-[clamp(96px,14vh,160px)]';
+const Divider = () => <div className={CONTAINER} aria-hidden="true"><hr className="border-0 border-t border-line" /></div>;
+const HEADLINE = 'text-headline-sm md:text-headline-md lg:text-headline';
+const SUBHEAD = 'text-sub-sm lg:text-sub text-soft';
+const LINK = 'decoration-transparent underline-offset-4 hover:underline hover:decoration-current';
+
+/* ---------- Lightbox for the photo ---------- */
+const LightboxCtx = createContext<(src: string, label: string) => void>(() => {});
+function Lightbox({ children }: { children: ReactNode }) {
+    const [shot, setShot] = useState<{ src: string; label: string } | null>(null);
+    useEffect(() => {
+        if (!shot) return;
+        const key = (e: KeyboardEvent) => e.key === 'Escape' && setShot(null);
+        document.addEventListener('keydown', key);
+        return () => document.removeEventListener('keydown', key);
+    }, [shot]);
+    return <LightboxCtx.Provider value={(src, label) => setShot({ src, label })}>
+        {children}
+        {shot && <div className="fixed inset-0 z-90 grid cursor-zoom-out place-items-center content-center gap-3.5 bg-black/95 p-6"
+            role="dialog" aria-modal="true" aria-label={shot.label} onClick={() => setShot(null)}>
+            <img className="max-h-[82vh] max-w-[min(92vw,900px)] rounded-media" src={shot.src} alt={shot.label} />
+            <p className="text-label text-grey">Esc or tap to close</p>
+        </div>}
+    </LightboxCtx.Provider>;
+}
+
+/* ---------- Video: two sizes only, no controls bar, plays on scroll (useAutoplayVideo.ts) ---------- */
+// Every clip is the same 1280x720 file shape (web/tools/encode_clips.py), so it fills both boxes with no bars:
+// the module box, 16:9 at the container width or shorter on short screens, and the grid card box, 16:9 at the card width.
+function Clip({ p }: { p: Project }) {
+    const ref = useRef<HTMLVideoElement>(null);
+    useAutoplayVideo(ref);
+    return <video ref={ref} muted loop playsInline preload="metadata" poster={poster(p.img)} aria-label={`${p.title}, a short clip`}
+        className="absolute inset-0 h-full w-full object-cover" data-clip={p.slug}>
+        <source src={p.img} type="video/webm" />
+        <source src={p.img.replace(/\.webm$/, '.mp4')} type="video/mp4" />
+    </video>;
+}
+
+/* ---------- Small pieces ---------- */
+const linkLabel = (p: Project) => title(p.linkText || (p.category === 'Game development' ? 'Play on itch.io' : p.slug === 'nanotsfm-forecasting' ? 'View leaderboard' : 'Visit site'));
+function Links({ children, align = 'center' }: { children: ReactNode; align?: 'center' | 'start' }) {
+    return <p className={'flex flex-wrap gap-x-8 gap-y-2.5 text-[17px] lg:text-[21px] ' + (align === 'center' ? 'justify-center' : 'justify-start')}>{children}</p>;
+}
+const Go = ({ href, children }: { href: string; children: ReactNode }) =>
+    <a className={LINK} href={href}>{children}<span aria-hidden="true"> ›</span></a>;
+
+// A Simple Icons logo, or a line icon where no logo exists, drawn at one size in the current text color.
+type Icon = SimpleIcon | LucideIcon | 'linkedin';
+function Logo({ icon, size = 40 }: { icon: Icon; size?: number }) {
+    if (icon !== 'linkedin' && !('path' in icon)) { const I = icon; return <I width={size} height={size} strokeWidth={1.5} aria-hidden="true" />; }
+    if (icon === 'linkedin') return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" /><text x="12" y="16.6" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" fontFamily="Inter, sans-serif">in</text></svg>;
+    return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} fill="currentColor" /></svg>;
+}
+
+/* ---------- Nav ---------- */
+const NAV = [['About', '#about'], ['Projects', '#work'], ['Skills', '#skills'], ['Contact', '#contact']];
+// On the home page the nav links are in-page anchors, which Lenis scrolls smoothly; elsewhere they lead home.
+function Nav({ home }: { home: boolean }) {
+    const to = (h: string) => (home ? '' : '/') + h;
+    const [open, setOpen] = useState(false);
+    return <header className="vt-nav fixed inset-x-0 top-0 z-50 h-nav bg-ink/80 backdrop-blur-[18px] backdrop-saturate-[1.8]">
+        <div className={CONTAINER + ' flex h-full items-center justify-between'}>
+            <a className="flex items-center gap-2.5 text-[14px] font-medium tracking-[-0.01em] text-fg hover:no-underline" href="/">
+                <img className="size-[26px] rounded-icon object-cover" src="/assets/pfp-square.jpg" width={512} height={512} alt="" />
+                <span>Josh Wright</span>
+            </a>
+            <nav aria-label="Main" className="hidden gap-9 md:flex">
+                {NAV.map(([t, h]) => <a key={t} className="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href={to(h)}>{t}</a>)}
+            </nav>
+            <button type="button" className="-mr-3 grid size-11 place-content-center gap-[6px] md:hidden" aria-expanded={open} aria-controls="menu"
+                aria-label={open ? 'Close menu' : 'Menu'} onClick={() => setOpen(o => !o)}>
+                <span className={'block h-px w-[17px] bg-fg transition-transform duration-300 ' + (open ? 'translate-y-[3.5px] rotate-45' : '')} />
+                <span className={'block h-px w-[17px] bg-fg transition-transform duration-300 ' + (open ? '-translate-y-[3.5px] -rotate-45' : '')} />
+            </button>
+        </div>
+        <nav id="menu" aria-label="Main, small screens" inert={!open}
+            className={'fixed inset-x-0 top-nav grid bg-ink/97 px-11 pt-3 pb-8 transition duration-200 md:hidden ' + (open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0')}>
+            {NAV.map(([t, h]) => <a key={t} className="py-2 text-[24px] font-semibold text-fg" href={to(h)} onClick={() => setOpen(false)}>{t}</a>)}
+        </nav>
+    </header>;
+}
+
+/* ---------- Hero: name and tagline beside the lighthouse photo, centered against it ---------- */
+function Hero() {
+    const open = useContext(LightboxCtx);
+    const alt = "Josh Wright's lighthouse photo";
+    return <section className={CONTAINER + ' mt-nav grid items-center py-10 md:min-h-[calc(100svh-var(--spacing-nav))] md:py-12'} aria-labelledby="hero-title">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+            <div>
+                <h1 id="hero-title" className="text-hero-sm md:text-hero-md lg:text-hero">Josh Wright</h1>
+                <p className="mt-3 text-sub-sm text-soft lg:text-sub">{c.tagline}</p>
+                <div className="mt-8"><Links align="start"><Go href="/#work">See the Projects</Go><Go href="/#about">About</Go></Links></div>
+            </div>
+            <button type="button" className="block aspect-photo w-full cursor-zoom-in overflow-hidden rounded-media bg-panel"
+                onClick={() => open('/assets/hero-924.jpg', alt)} aria-label={`Open the photo, ${alt}`}>
+                <img className="size-full object-cover" src="/assets/hero-560.jpg" srcSet="/assets/hero-560.jpg 560w, /assets/hero-924.jpg 924w"
+                    sizes="(min-width: 1200px) 560px, (min-width: 735px) 50vw, 100vw" width={924} height={924} alt={alt} fetchPriority="high" />
+            </button>
+        </div>
+    </section>;
+}
+
+/* ---------- About: a few plain facts, on the home page ---------- */
+// Josh 12/18: "maybe have the about page as part of the same page as everything else" and "have this be an actual easy
+// to read about". One short paragraph from script.js `about`, neutral third person; sources in COPY-AUDIT.md.
+function About() {
+    return <section id="about" className={CONTAINER + ' ' + SECTION + ' grid content-center text-center md:min-h-[80svh]'} aria-labelledby="about-title">
+        <div className="mx-auto grid max-w-[680px] gap-6" data-reveal>
+            <h2 id="about-title" className={HEADLINE}>About.</h2>
+            <p className="text-[19px]/[1.5] text-soft md:text-[21px]/[1.5]">{c.about}</p>
+        </div>
+    </section>;
+}
+
+/* ---------- Project modules ---------- */
+function Stats({ list }: { list: Stat[] }) {
+    const cols = ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'][list.length];
+    return <div className={'mx-auto grid w-full max-w-[960px] gap-4 text-center md:gap-10 ' + cols}>
+        {list.map(s => <p key={s.value + s.label} className="grid content-start gap-1"><strong className="text-stat">{s.value}</strong><span className="text-[13px]/[1.35] text-grey md:text-[17px]">{title(s.label)}</span></p>)}
+    </div>;
+}
+
+// One module per featured project: title, one line, links, the video, then its numbers or a note.
+// On landscape screens the whole module fits one screen under the nav; every module video is the same size (styles.css).
+export function Module({ p, h1 }: { p: Project; h1?: boolean }) {
+    const H = h1 ? 'h1' : 'h2';
+    return <section className={CONTAINER + (h1 ? '' : ' mt-[clamp(48px,10vh,120px)]')} id={p.slug} aria-labelledby={p.slug + '-title'}>
+        <div className="module-in" data-reveal>
+            <header className="mx-auto grid max-w-[980px] gap-2.5 text-center">
+                <H id={p.slug + '-title'} className={HEADLINE} style={{ viewTransitionName: 'title-' + p.slug }}>{p.title}</H>
+                <p className={SUBHEAD + ' mx-auto max-w-[760px]'}>{p.summary}</p>
+                <div className="mt-1"><Links>
+                    {!h1 && <Go href={path(p)}>Learn More</Go>}
+                    {p.link && <Go href={p.link}>{linkLabel(p)}</Go>}
+                </Links></div>
+            </header>
+            <figure data-size="module" style={{ viewTransitionName: 'media-' + p.slug }} className="module-frame relative overflow-hidden rounded-media bg-panel"><Clip p={p} /></figure>
+            {p.stats && p.stats.length > 0 && <Stats list={p.stats} />}
+            {h1 && p.note && <p className="mx-auto max-w-[680px] text-center text-[13px]/[1.4] text-grey md:text-sm/[1.43]">{p.note}</p>}
+        </div>
+    </section>;
+}
+
+// The other projects. One card template for every project, so the grid scales to any number of them
+// (Josh 12/18: "have something to say standardize it so it can scale better with more projects"):
+// the 16:9 video, the category, the title in two lines, the summary in two lines, then a stat slot of one fixed height
+// that stays empty when a project has no number. Every card is the same height at a given width.
+// The grid fills the page container with as many 280px-or-wider columns as fit.
+function Card({ p }: { p: Project }) {
+    const s = p.stats?.[0];
+    return <a className="flex h-full flex-col overflow-hidden rounded-media bg-panel text-fg transition-transform duration-300 ease-out hover:scale-[1.015] hover:no-underline" href={path(p)}
+        onPointerEnter={() => preload(poster(p.img))} onFocus={() => preload(poster(p.img))}>
+        <span data-size="card" style={{ viewTransitionName: 'media-' + p.slug }} className="relative block aspect-media overflow-hidden rounded-media bg-panel"><Clip p={p} /></span>
+        <span className="grid gap-1.5 px-6 pt-5 pb-6">
+            <span className="text-label/[1.4] font-semibold text-grey">{title(p.category)}</span>
+            <span className="line-clamp-2 min-h-[2lh] text-tile"><span style={{ viewTransitionName: 'title-' + p.slug }}>{p.title}</span></span>
+            <span className="line-clamp-2 min-h-[2lh] text-[15px]/[1.4] text-soft">{p.summary}</span>
+            <span className="mt-2 flex h-[34px] items-baseline gap-2 overflow-hidden">{s && <>
+                <strong className="text-[28px]/[34px] font-semibold tracking-[-0.01em]">{s.value}</strong>
+                <span className="truncate text-[14px] text-grey">{title(s.label)}</span></>}</span>
+        </span>
+    </a>;
+}
+function More() {
+    return <section className={CONTAINER + ' ' + SECTION} id="more" aria-labelledby="more-title">
+        <h2 id="more-title" className="text-shelf" data-reveal>More Projects.</h2>
+        <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5">
+            {rest.map(p => <li key={p.slug} data-reveal><Card p={p} /></li>)}
+        </ul>
+    </section>;
+}
+
+/* ---------- Skills: a logo wall ---------- */
+const ICONS: Record<string, Icon> = {
+    'PyTorch': siPytorch, 'Computer vision': ScanEye, 'LLM evaluation': ListChecks, 'Reinforcement learning': Repeat2, 'Forecasting': ChartSpline,
+    'Python': siPython, 'CUDA': siNvidia, 'C++': siCplusplus, 'Go': siGo, 'MCP': siModelcontextprotocol, 'Docker': siDocker,
+    'Azure': Cloud, 'Google Cloud': siGooglecloud,
+    'Unity': siUnity, 'Godot': siGodotengine, 'C#': Hash, 'Maya': siAutodeskmaya, 'Blender': siBlender, 'Unreal Engine': siUnrealengine
+};
+// A skill matches a project when it appears as a whole word in one of the project's expertise entries.
+const usedIn = (skill: string) => {
+    const k = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(^|[^a-z0-9+#])${k}($|[^a-z0-9+#])`);
+    return projects.filter(p => p.expertise.some(e => re.test(e.toLowerCase())));
+};
+const short = (p: Project) => p.title.replace(/ Forecasting$/, '').replace(/^Cambridge /, '');
+function Skill({ name }: { name: string }) {
+    const used = usedIn(name);
+    const id = 'used-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return <li className="group md:relative">
+        <button type="button" className="grid w-full justify-items-center gap-2.5 rounded-media py-3 text-fg/55 transition-colors duration-200 hover:text-fg focus-visible:text-fg"
+            aria-describedby={used.length ? id : undefined}>
+            <Logo icon={ICONS[name]} />
+            <span className="text-[13px] text-grey">{title(name)}</span>
+        </button>
+        {used.length > 0 && <span id={id} role="tooltip"
+            className="invisible absolute inset-x-0 top-full z-10 mx-auto w-fit max-w-full rounded-media bg-panel px-3 py-1.5 text-[12px] text-soft md:inset-x-auto md:left-1/2 md:max-w-none md:-translate-x-1/2 md:whitespace-nowrap opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            Used in {used.map((p, i) => <span key={p.slug}>{i > 0 && ', '}<a className="text-fg hover:text-sky" href={p.featured ? `/#${p.slug}` : path(p)}>{short(p)}</a></span>)}
+        </span>}
+    </li>;
+}
+export function Skills() {
+    const stack = c.stack as { title: string; tools: string[] }[];
+    return <section id="skills" className={CONTAINER + ' ' + SECTION + ' text-center'} aria-labelledby="skills-title">
+        <div data-reveal>
+            <h2 id="skills-title" className={HEADLINE}>Skills.</h2>
+            <p className={SUBHEAD + ' mt-3'}>Tools and Methods Across the Projects.</p>
+        </div>
+        <div className="mx-auto mt-14 grid max-w-[1000px] gap-12">{stack.map(s =>
+            <div key={s.title} data-reveal>
+                <h3 className="text-label font-semibold text-grey">{title(s.title)}</h3>
+                <ul className="relative mt-4 grid grid-cols-3 gap-x-2 gap-y-4 min-[480px]:grid-cols-4 md:flex md:flex-wrap md:justify-center md:gap-x-6 md:[&>li]:w-[104px]">
+                    {s.tools.map(t => <Skill key={t} name={t} />)}
+                </ul>
+            </div>)}
+        </div>
+    </section>;
+}
+
+/* ---------- Contact: YouTube first and largest, then every other social at one size ---------- */
+function Contact() {
+    const [copied, setCopied] = useState(false);
+    const copy = () => navigator.clipboard?.writeText(EMAIL).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
+    const socials: [string, Icon | 'mail', string | undefined][] = [
+        ['GitHub', siGithub, link('GitHub')], ['X', siX, link('X')], ['Instagram', siInstagram, link('Instagram')],
+        ['LinkedIn', 'linkedin', link('LinkedIn')], ['Email', 'mail', `mailto:${EMAIL}`]
+    ];
+    return <section id="contact" className={CONTAINER + ' ' + SECTION + ' text-center'} aria-labelledby="contact-title">
+        <div data-reveal>
+            <h2 id="contact-title" className={HEADLINE}>Say Hello.</h2>
+            <a className="group mx-auto mt-12 flex w-fit items-center gap-4 rounded-media bg-panel px-7 py-5 text-fg hover:no-underline" href={link('YouTube')}>
+                <span className="text-[#ff3b30]"><Logo icon={siYoutube} size={44} /></span>
+                <span className="text-left"><span className="block text-label text-grey">YouTube</span><span className="text-[21px] font-semibold group-hover:text-sky">Watch on YouTube<span aria-hidden="true"> ›</span></span></span>
+            </a>
+        </div>
+        <ul className="mx-auto mt-10 grid max-w-[640px] grid-cols-3 gap-y-6 min-[480px]:grid-cols-5" data-reveal>
+            {socials.map(([name, icon, url]) => url && <li key={name}>
+                <a className="grid justify-items-center gap-2 text-fg/60 transition-colors duration-200 hover:text-fg hover:no-underline" href={url}>
+                    {icon === 'mail' ? <Mail width={32} height={32} strokeWidth={1.5} aria-hidden="true" /> : <Logo icon={icon} size={32} />}
+                    <span className="text-[13px] text-grey">{title(name)}</span>
+                </a>
+            </li>)}
+        </ul>
+        <p className="mt-10 text-[17px]" data-reveal>
+            <a className={LINK} href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button type="button" onClick={copy} className="ml-4 text-[15px] text-grey hover:text-fg" aria-live="polite">{copied ? 'Copied' : 'Copy Address'}</button>
+        </p>
+    </section>;
+}
+
+/* ---------- Footer: small and grey. The résumé link lives only here. ---------- */
+function Footer() {
+    const col = 'text-label/[2]';
+    const a = 'text-grey hover:text-fg';
+    return <footer className="pb-10">
+        <div className={CONTAINER}><div className="grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-3">
+            <div><h3 className="mb-2 text-label font-semibold text-[#d2d2d7]">Site</h3><ul className={col}><li><a className={a} href="/#about">About</a></li><li><a className={a} href="/#work">Projects</a></li><li><a className={a} href={RESUME}>Résumé</a></li></ul></div>
+            <div><h3 className="mb-2 text-label font-semibold text-[#d2d2d7]">Elsewhere</h3><ul className={col}>{c.links.map((l: any) => <li key={l.url}><a className={a} href={l.url}>{l.text}</a></li>)}</ul></div>
+            <div><h3 className="mb-2 text-label font-semibold text-[#d2d2d7]">For Agents</h3><ul className={col}><li><a className={a} href="/llms.txt">llms.txt</a></li><li><a className={a} href="/index.md">index.md</a></li></ul></div>
+        </div></div>
+        <p className={CONTAINER + ' pt-7 text-label text-grey'}>© 2026 Josh Wright</p>
+    </footer>;
+}
+
+/* ---------- Pages ---------- */
+export type Route = { kind: 'home' } | { kind: 'project'; slug: string };
+export function routeOf(pathname: string): Route {
+    const m = pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/);
+    if (m) return { kind: 'project', slug: m[1] };
+    return { kind: 'home' };
+}
+
+export default function App({ route }: { route: Route }) {
+    const root = useRef<HTMLDivElement>(null);
+    useScrollMotion(root);
+    let body: ReactNode;
+    if (route.kind === 'project') {
+        const i = projects.findIndex(p => p.slug === route.slug), p = projects[i], next = projects[(i + 1) % projects.length];
+        body = <main id="main" className="pt-nav">
+            <p className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href={`/#${p.featured ? p.slug : 'more'}`}>‹ All Projects</a></p>
+            <Module p={p} h1 />
+            <section className={CONTAINER + ' mt-16 grid max-w-[728px]! gap-5 text-[19px]/[1.42]'}>
+                <p>{p.desc}</p>
+                <p className="text-[15px] text-grey">{p.expertise.join(' · ')}</p>
+            </section>
+            <section className={CONTAINER + ' pt-24 pb-24'}><Links><Go href={path(next)}>Next Project, {next.title}</Go></Links></section>
+        </main>;
+    } else {
+        body = <main id="main">
+            <Hero />
+            <Divider />
+            <About />
+            <Divider />
+            <section id="work" className={SECTION} aria-labelledby="work-title">
+                <h2 id="work-title" className={CONTAINER + ' text-shelf'} data-reveal>Projects.</h2>
+                {featured.map(p => <Module key={p.slug} p={p} />)}
+            </section>
+            <Divider />
+            <More />
+            <Divider />
+            <Skills />
+            <Divider />
+            <Contact />
+        </main>;
+    }
+    return <Lightbox>
+        <div ref={root}>
+            <a className="sr-only z-100 rounded-media bg-fg px-3.5 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-3" href="#main">Skip to Content</a>
+            <Nav home={route.kind === 'home'} />
+            {body}
+            <Footer />
+        </div>
+    </Lightbox>;
+}

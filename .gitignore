@@ -1,1 +1,5 @@
 *.mkv
+web/node_modules/
+web/dist/
+web/dist-ssr/
+web/src/content.json

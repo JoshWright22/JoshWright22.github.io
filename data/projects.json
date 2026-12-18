@@ -2,10 +2,9 @@
   {
     "motif": "/assets/motion.svg",
     "title": "UNOMi",
-    "result": "2.8x faster motion capture at the same accuracy",
     "category": "Computer vision",
     "date": "Since August 2026",
-    "desc": "For my ASU capstone I work on UNOMi at Pixel Pirate Studio. I tested how well the motion capture software could turn real footage into 3D animation and picked the version our team uses. I made it 2.8x faster at the same accuracy. That cut the estimated GPU cost per minute of video by 64%.",
+    "desc": "I'm an AI engineer at Pixel Pirate Studio, a two-time Emmy-nominated animation studio in Los Angeles. The studio makes UNOMi, which uses machine learning to generate 3D character animation. I own the markerless motion capture coming in UNOMi 3D, which turns camera footage of a performer into animation, and I run sprints for the 5-person team. I benchmarked markerless motion capture pipelines on real clips and picked the one the team now uses by default. Then I made it 2.8x faster at the same accuracy, which cut its estimated cloud GPU cost per video minute by 64%. I fine-tune the vision-to-motion models, which I run in production on Microsoft Azure GPUs. When Azure had no A100s, I went to other GPU providers myself and built a router that sends each video to the cheapest available GPU across Azure and Google Cloud. I also merged the 4 UNOMi plugins for Maya, Blender, Unreal Engine and Cinema 4D into one repo with CI.",
     "expertise": [
       "Computer Vision",
       "Motion Capture",
@@ -17,28 +16,68 @@
       "CI",
       "Animation Tools"
     ],
-    "img": "/assets/unomi-tracking.webm",
+    "img": "/assets/clips/unomi.webm",
     "link": "https://getunomi.com/3d-lip-sync/",
     "order": 1,
     "featured": true,
     "slug": "unomi",
-    "metric": {
-      "value": "2.8x",
-      "label": "faster at the same accuracy"
-    },
-    "layout": "bleed",
     "hardware": [
       "cmos",
       "gpu"
-    ]
+    ],
+    "stats": [
+      {
+        "value": "2.8x",
+        "label": "faster at the same accuracy"
+      },
+      {
+        "value": "64%",
+        "label": "lower estimated GPU cost per video minute"
+      }
+    ],
+    "src": "/assets/unomi-tracking.webm",
+    "summary": "Markerless motion capture that turns camera footage of a performer into 3D animation."
+  },
+  {
+    "title": "Trust No One",
+    "category": "Game development",
+    "date": "August 2026",
+    "desc": "I recruited a team of six for the Brackeys Game Jam 2026.2 and we shipped this Unity game in one week. I led design and decided what made the cut. I also designed the core combat, programmed the party members and their upgrade systems in C#, drew some of the items and built the game's promo website. It placed #9 out of 2,253 entries and was the 14th most popular, and Brackeys mentioned it in their jam video.",
+    "expertise": [
+      "Team Leadership",
+      "Project Planning",
+      "C#",
+      "Unity",
+      "Gameplay Programming",
+      "Systems Design"
+    ],
+    "img": "/assets/clips/trust-no-one.webm",
+    "link": "https://hozer347.itch.io/trust-no-one",
+    "order": 2,
+    "featured": true,
+    "slug": "trust-no-one",
+    "hardware": [
+      "gpu"
+    ],
+    "stats": [
+      {
+        "value": "#9",
+        "label": "of 2,253 entries"
+      },
+      {
+        "value": "14th",
+        "label": "most popular"
+      }
+    ],
+    "src": "/assets/trust-no-one.webm",
+    "summary": "A Unity game made by a team of six in one week for the Brackeys Game Jam."
   },
   {
     "motif": "/assets/signal.svg",
     "title": "nanoTSFM Forecasting",
-    "result": "Two leaderboard records on nanoTSFM",
     "category": "Model evaluation",
     "date": "November 2026",
-    "desc": "A teammate and I set records 4 and 6 on the nanoTSFM leaderboard. The first scored 0.5811 CRPS on 97 unseen GIFT-Eval tasks. For record 6 I trained a single transformer with 13 million parameters in PyTorch. It scored 0.5325. A lower score means a better forecast.",
+    "desc": "I worked on a team to train two models for the open nanoTSFM leaderboard. The first set record 4 at 0.5811 CRPS on GIFT-Eval's 97 unseen tasks, and the second set record 6 at 0.5325, the current world record and 16% lower error than the 0.632 record we started from. The plot is a forecast from my earlier five-model version. It shows the next 48 hours of a GIFT-Eval electricity series, with its quantile bands, against what actually happened.",
     "expertise": [
       "PyTorch",
       "Python",
@@ -48,48 +87,34 @@
     ],
     "link": "https://abel-ai-lab.github.io/nanoTSFM/",
     "forecast": true,
-    "order": 2,
+    "order": 3,
     "featured": true,
     "slug": "nanotsfm-forecasting",
-    "metric": {
-      "value": "0.5325",
-      "label": "CRPS, leaderboard record 6"
-    },
     "hardware": [
       "tpu",
       "hbm"
-    ]
-  },
-  {
-    "motif": "/assets/scheduler.svg",
-    "title": "FIREFIGHTER",
-    "result": "Sharing a computer with AI agents",
-    "category": "Agent tools",
-    "date": "November 2026",
-    "desc": "I built FIREFIGHTER so I could use my computer while several AI agents run jobs on it. It looks at how much GPU, CPU and RAM the same command used before and starts each job when it fits. If I start a game or join a call it pauses jobs or saves their progress. They pick up where they left off when I'm done.",
-    "expertise": [
-      "Go",
-      "MCP",
-      "Job Scheduling",
-      "GPU Resource Management"
     ],
-    "link": "https://github.com/JoshWright22/FIREFIGHTER",
-    "linkText": "View repository",
-    "order": 3,
-    "featured": true,
-    "slug": "firefighter",
-    "hardware": [
-      "scheduler",
-      "pcb"
-    ]
+    "stats": [
+      {
+        "value": "0.5325",
+        "label": "CRPS, the current leaderboard record"
+      },
+      {
+        "value": "2",
+        "label": "leaderboard records"
+      }
+    ],
+    "img": "/assets/clips/nanotsfm-forecasting.webm",
+    "note": "Hourly electricity use from GIFT-Eval. The dashed line is what happened. The solid line is the median forecast from an earlier five-model version, and the shaded bands are its range.",
+    "src": "/assets/nanotsfm.webm",
+    "summary": "Forecasting models trained for the open nanoTSFM leaderboard."
   },
   {
     "motif": "/assets/bot.svg",
     "title": "Cambridge Battlecode 2026",
-    "result": "Training a game bot through self-play",
     "category": "Reinforcement learning",
     "date": "October 2026",
-    "desc": "I wrote the game rules in CUDA so I could run matches in parallel on one GPU. I trained a recurrent PPO agent by having it play against itself. I also trained decision trees on 6 million turns from 110,000 ranked matches. My bot is blue in the clip.",
+    "desc": "I wrote a CUDA game simulator for Cambridge Battlecode 2026 and trained a recurrent PPO reinforcement learning agent on it by self-play. I also built a data pipeline over the 110,000 matches on the public ladder that pulls out the 20,000 strongest replays in 15 minutes, and trained GPU decision-tree models on 6 million game turns to drive the bot's choices. The clip is my submitted bot (blue) winning a local match 1,044 gems to 216, in the official visualiser.",
     "expertise": [
       "CUDA",
       "C++",
@@ -103,79 +128,27 @@
     ],
     "link": "https://2026a.battlecode.co.uk/",
     "linkText": "View competition",
-    "img": "/assets/battlecode.webm",
+    "img": "/assets/clips/cambridge-battlecode-2026.webm",
     "order": 4,
     "featured": true,
     "slug": "cambridge-battlecode-2026",
-    "metric": {
-      "value": "6M",
-      "label": "game turns for the decision trees"
-    },
     "hardware": [
-      "fpga"
-    ]
-  },
-  {
-    "title": "Trust No One",
-    "result": "9th out of 2,253 games",
-    "category": "Game development",
-    "date": "August 2026",
-    "desc": "I put together a team of six for the Brackeys Game Jam. We made Trust No One in Unity in a week. I designed the combat and programmed the party members and upgrades in C#.",
-    "expertise": [
-      "Team Leadership",
-      "Project Planning",
-      "C#",
-      "Unity",
-      "Gameplay Programming",
-      "Systems Design"
+      "gpu"
     ],
-    "img": "/assets/trust-no-one.webm",
-    "link": "https://hozer347.itch.io/trust-no-one",
-    "order": 5,
-    "featured": false,
-    "slug": "trust-no-one",
-    "metric": {
-      "value": "#9",
-      "label": "of 2,253 games"
-    },
-    "hardware": [
-      "tube"
-    ]
-  },
-  {
-    "title": "There's No Place Like 127.0.0.1",
-    "result": "2nd place at the AZ Game Cup",
-    "category": "Game development",
-    "date": "September 2026",
-    "desc": "I led the team that represented ASU at the AZ Game Cup. I programmed the procedural level generation so the upgrade floors change every run. The judges gave our pitch the highest score.",
-    "expertise": [
-      "Team Leadership",
-      "Project Planning",
-      "Pitching & Presenting",
-      "C#",
-      "Unity",
-      "Procedural Generation"
+    "stats": [
+      {
+        "value": "110,000",
+        "label": "ladder matches analyzed"
+      }
     ],
-    "img": "/assets/codee.webm",
-    "fit": "contain",
-    "link": "https://joshwright.itch.io/theres-no-place-like-127001",
-    "order": 6,
-    "featured": false,
-    "slug": "theres-no-place-like-127-0-0-1",
-    "metric": {
-      "value": "2nd",
-      "label": "at the AZ Game Cup"
-    },
-    "hardware": [
-      "photonics"
-    ]
+    "src": "/assets/battlecode.webm",
+    "summary": "A CUDA game simulator and a PPO agent trained on it by self-play."
   },
   {
     "title": "AtOMoC SHeLiS",
-    "result": "12th out of 150 games",
     "category": "Game development",
     "date": "August 2026",
-    "desc": "I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.",
+    "desc": "I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.",
     "expertise": [
       "Godot",
       "GDScript",
@@ -184,25 +157,83 @@
       "Roadmapping",
       "Playtesting & Iteration"
     ],
-    "img": "/assets/atomoc-shelis.webm",
+    "img": "/assets/clips/atomoc-shelis.webm",
     "link": "https://joshwright.itch.io/atomoc-shelis",
+    "order": 5,
+    "featured": true,
+    "slug": "atomoc-shelis",
+    "hardware": [
+      "gpu"
+    ],
+    "stats": [
+      {
+        "value": "#12",
+        "label": "of 150 entries"
+      }
+    ],
+    "src": "/assets/atomoc-shelis.webm",
+    "summary": "A roguelike auto battler where the elements you buy join into a molecule that fights."
+  },
+  {
+    "title": "There's No Place Like 127.0.0.1",
+    "category": "Game development",
+    "date": "September 2026",
+    "desc": "I created and led the six person team that represented ASU at the AZ Game Cup 2026, directed the project, and gave the pitch that judges scored highest. We took 2nd place and $150 per team member, and this is an expanded version of what we built. I scoped the work so six people could actually finish in 48 hours, and I programmed the procedural generation that lays out a new set of upgrade floors every run.",
+    "expertise": [
+      "Team Leadership",
+      "Project Planning",
+      "Pitching & Presenting",
+      "C#",
+      "Unity",
+      "Procedural Generation"
+    ],
+    "img": "/assets/clips/theres-no-place-like-127-0-0-1.webm",
+    "link": "https://joshwright.itch.io/theres-no-place-like-127001",
+    "order": 6,
+    "featured": false,
+    "slug": "theres-no-place-like-127-0-0-1",
+    "hardware": [
+      "gpu"
+    ],
+    "stats": [
+      {
+        "value": "2nd",
+        "label": "at the AZ Game Cup 2026"
+      }
+    ],
+    "src": "/assets/codee.webm",
+    "summary": "The ASU team's AZ Game Cup entry, with new upgrade floors generated every run."
+  },
+  {
+    "motif": "/assets/scheduler.svg",
+    "title": "FIREFIGHTER",
+    "category": "Agent tools",
+    "date": "November 2026",
+    "desc": "I built FIREFIGHTER so several AI agents can share the GPU, CPU and RAM of one computer without crashing each other, and the person using the PC always comes first. Agents hand it their heavy jobs, which wait in one line and start when they fit, judged by what the agent asked for and what the same command used before. Part of the machine is always kept free for you, and when you start typing, open a game or join a call, that share grows and the jobs pause or save their progress, then continue when you are done. Claude Code, Codex, Gemini CLI, Cursor and other agents queue jobs through its MCP server on Windows, macOS and Linux.",
+    "expertise": [
+      "Go",
+      "MCP",
+      "Job Scheduling",
+      "GPU Resource Management"
+    ],
+    "link": "https://github.com/JoshWright22/FIREFIGHTER",
+    "linkText": "View repository",
     "order": 7,
     "featured": false,
-    "slug": "atomoc-shelis",
-    "metric": {
-      "value": "#12",
-      "label": "of 150 games"
-    },
+    "slug": "firefighter",
     "hardware": [
-      "quantum"
-    ]
+      "scheduler"
+    ],
+    "stats": [],
+    "img": "/assets/clips/firefighter.webm",
+    "src": "/assets/firefighter.webm",
+    "summary": "Lets several AI agents share one PC's GPU, CPU and RAM, with the person at the PC first."
   },
   {
     "title": "Gob Spin",
-    "result": "140th out of 3,498 games",
     "category": "Game development",
     "date": "June 2026",
-    "desc": "You play as a goblin who spins. I led a small team and helped program the game in Unity for The Very Serious Juniper Dev Game Jam.",
+    "desc": "I led a small team through this one week build, a physics based action game where you play as a goblin who spins. I directed the design, split the work across the team, and implemented core systems alongside them. We placed #140 out of 3,498 entries in The Very Serious Juniper Dev Game Jam.",
     "expertise": [
       "Team Leadership",
       "C#",
@@ -211,25 +242,28 @@
       "Gameplay Programming",
       "Game Design"
     ],
-    "img": "/assets/gobspin.webm",
+    "img": "/assets/clips/gob-spin.webm",
     "link": "https://hozer347.itch.io/gobspin",
     "order": 8,
     "featured": false,
     "slug": "gob-spin",
-    "metric": {
-      "value": "#140",
-      "label": "of 3,498 games"
-    },
     "hardware": [
-      "core"
-    ]
+      "gpu"
+    ],
+    "stats": [
+      {
+        "value": "Top 4%",
+        "label": "of 3,498 entries"
+      }
+    ],
+    "src": "/assets/gobspin.webm",
+    "summary": "A physics based action game where you play as a goblin who spins."
   },
   {
     "title": "Slush Rush",
-    "result": "69th out of 434 games",
     "category": "Game development",
     "date": "June 2026",
-    "desc": "I led a small team for the summer Comfy Jam. I designed and programmed the main mechanics in Godot. We had a week to finish the game.",
+    "desc": "I designed and implemented the core mechanics while directing a small team through a one week build. I set the scope, decided early what to leave out, and shipped polished systems under a tight deadline. We placed #69 out of 434 entries in Comfy Jam: Summer.",
     "expertise": [
       "Team Leadership",
       "Project Planning",
@@ -238,25 +272,23 @@
       "Gameplay Programming",
       "Systems Design"
     ],
-    "img": "/assets/slush-rush.webm",
+    "img": "/assets/clips/slush-rush.webm",
     "link": "https://joshwright.itch.io/slush-rush",
     "order": 9,
     "featured": false,
     "slug": "slush-rush",
-    "metric": {
-      "value": "#69",
-      "label": "of 434 games"
-    },
     "hardware": [
-      "pcb"
-    ]
+      "gpu"
+    ],
+    "stats": [],
+    "src": "/assets/slush-rush.webm",
+    "summary": "A one week jam game about blending fruit into slushies."
   },
   {
     "title": "Game Dev Club Club",
-    "result": "A network of 104 university clubs",
     "category": "Web development",
     "date": "2026",
-    "desc": "I helped start Game Dev Club Club and plan events with the other organizers. I built the contact page in React. Each planet links to a different platform and the sun opens a message form.",
+    "desc": "I helped create Game Dev Club Club, a network of student developers from 104 university clubs, and I help run its events by planning what each one covers and coordinating organizers across schools. On the website I worked between the design and engineering teams and built the Contact Us page in React, an interactive solar system where the sun opens a message form and each orbiting planet links to a platform.",
     "expertise": [
       "React",
       "JavaScript",
@@ -265,25 +297,28 @@
       "Team Leadership",
       "UI/UX Design"
     ],
-    "img": "/assets/gdcc-map.webm",
+    "img": "/assets/clips/game-dev-club-club.webm",
     "link": "https://gamedevclubclub.com/",
     "order": 10,
     "featured": false,
     "slug": "game-dev-club-club",
-    "metric": {
-      "value": "104",
-      "label": "university clubs"
-    },
     "hardware": [
       "io"
-    ]
+    ],
+    "stats": [
+      {
+        "value": "104",
+        "label": "university clubs in the network"
+      }
+    ],
+    "src": "/assets/gdcc-map.webm",
+    "summary": "A network of university game dev clubs, and its React website."
   },
   {
     "title": "3D Animation Reel",
-    "result": "Animation by hand",
     "category": "3D animation",
     "date": "September 2025",
-    "desc": "I keyframed each shot by hand on existing rigs. I made the reel to practice posing, timing and weight.",
+    "desc": "Every shot in this reel is hand keyframed on existing rigs. I made them to practice the 12 principles of animation, mostly posing, timing and weight. Doing this by hand is why I care how animation tools feel to use.",
     "expertise": [
       "3D Animation",
       "Keyframe Animation",
@@ -292,13 +327,16 @@
       "Acting",
       "12 Principles of Animation"
     ],
-    "img": "/assets/animation.webm",
+    "img": "/assets/clips/3d-animation-reel.webm",
     "link": "https://vimeo.com/1035906176",
     "order": 11,
     "featured": false,
     "slug": "3d-animation-reel",
     "hardware": [
       "actuator"
-    ]
+    ],
+    "stats": [],
+    "src": "/assets/animation.webm",
+    "summary": "Hand keyframed 3D animation on existing rigs, made in Maya."
   }
 ]

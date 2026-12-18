@@ -2,40 +2,7 @@
 .curve-handle { stroke:var(--salmon) }
 .curve-handle-end { fill:var(--ground); stroke:var(--salmon) }
 .curve-key { fill:var(--cream) }
-@media (prefers-reduced-motion:no-preference) {
-    html { scroll-behavior:smooth }
-    .animated :is(.edition,.divider,.bio,.cover,.skills,footer):not(.seen) { opacity:0 }
-    .animated .seen { animation:enter .55s both }
-    .animated .seen :is(.visual,.photos,.lighthouse,.intro) { animation:enter .68s .09s both }
-    .animated .seen :is(.copy,.bio>div:last-child,.actions) { animation:enter .7s .18s both }
-    .animated .seen .curve-line { stroke-dasharray:1; animation:trace 1.5s both }
-    .seen .graph { animation:tide 7s ease-in-out infinite alternate }
-    .seen .graph rect { transform-box:fill-box; transform-origin:center; animation:turn 9s linear infinite }
-    .seen .graph rect:nth-of-type(2) { animation-delay:-2s }
-    .seen .mast::after { animation:pulse 5s ease-in-out infinite alternate }
-    .seen .motif,.brand img,.seen .pilot img,.field .f { animation:drift 6s ease-in-out infinite alternate }
-    .lighthouse>img { transform:translateY(var(--shift,0px)) scale(1.02) }
-    .stamp { translate:0 calc(-.4 * var(--shift,0px)) }
-    .stamp::before { animation:turn 36s linear infinite; outline:2px dashed var(--cream) }
-    .seen figure polyline { animation:pulse 5s ease-in-out infinite alternate }
-    .photos img { animation:pan 11s ease-in-out infinite alternate }
-    .photos a+ a img { animation-delay:-5s }
-    a,.arrow,video,.visual figure,.photos a,.button { transition:transform .22s,color .22s }
-    @media (hover:hover) {
-        a:not(.button):hover .arrow { transform:translate(2px,-2px) }
-        .button:hover,.photos a:hover { transform:translate(-2px,-2px) }
-        .visual figure:hover { transform:translateY(-3px) }
-    }
-    body::after { animation:grain 6s ease-in-out infinite alternate-reverse }
-    @keyframes enter { from { opacity:0; transform:translateY(18px) } }
-    @keyframes trace { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
-    @keyframes tide { from { transform:scaleY(.83) } to { transform:scaleY(1.07) } }
-    @keyframes turn { to { transform:rotate(360deg) } }
-    @keyframes drift { from { transform:translateY(2px) rotate(-1deg) } to { transform:translateY(-3px) rotate(1deg) } }
-    @keyframes grain { to { opacity:.035 } }
-    @keyframes pulse { to { opacity:.7 } }
-    @keyframes pan { from { transform:scale(1) } to { transform:scale(1.05) } }
-}
+/* The generic fades, slides and drifts that lived here are gone: every animation now runs off the board clock in assets/die.js. */
 @media print {
     .animated * { opacity:1!important; animation:none!important }
 }

@@ -1,78 +1,35 @@
 <!doctype html>
 <html lang="en" id="top">
 <head>
-    <meta charset="utf-8">
+<meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AtOMoC SHeLiS | Josh Wright</title>
-    <meta name="description" content="I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.">
-    <meta name="theme-color" content="#0c111c">
+    <title>Josh Wright</title>
+    <meta name="description" content="I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.">
+    <meta name="theme-color" content="#0a0b0e">
     <link rel="canonical" href="https://joshwright22.github.io/projects/atomoc-shelis/">
     <link rel="alternate" type="text/markdown" href="https://joshwright22.github.io/index.md">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="AtOMoC SHeLiS | Josh Wright">
-    <meta property="og:description" content="I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.">
+    <meta property="og:title" content="Josh Wright">
+    <meta property="og:description" content="I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.">
     <meta property="og:url" content="https://joshwright22.github.io/projects/atomoc-shelis/">
-    <meta property="og:image" content="https://joshwright22.github.io/assets/hero/lighthouse.jpg">
+    <meta property="og:image" content="https://joshwright22.github.io/assets/me.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@joshwright_dev">
-    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+    <meta name="twitter:title" content="Josh Wright">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/pfp-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/pfp-16.png">
+    <link rel="apple-touch-icon" href="/assets/pfp-180.png">
+    <link rel="preload" as="image" href="/assets/clips/atomoc-shelis-poster.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
-    <link rel="stylesheet" href="/curves.css?v=32">
-    <link rel="stylesheet" href="/assets/motifs/motifs.css?v=32">
-    <link rel="stylesheet" href="/style.css?v=32">
-    <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.__die)document.documentElement.classList.remove('js')},3000)</script>
-    <script src="/curves.js?v=32" defer></script>
-    <script src="/assets/motifs/motifs.js?v=32" defer></script>
-    <script src="/assets/lightbox.js?v=32" defer></script>
-    <script src="/assets/hardware.js?v=32" defer></script>
-    <script src="/assets/die.js?v=32" defer></script>
-    <script type="module" src="/assets/motifs/motif3d.js?v=32"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"AtOMoC SHeLiS","description":"I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.","sameAs":"https://joshwright.itch.io/atomoc-shelis","keywords":"Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/atomoc-shelis/"}</script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"AtOMoC SHeLiS","description":"I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.","sameAs":"https://joshwright.itch.io/atomoc-shelis","keywords":"Godot, GDScript, Systems Design, Procedural Generation, Roadmapping, Playtesting & Iteration","creator":{"@type":"Person","@id":"https://joshwright22.github.io/#josh","name":"Josh Wright","alternateName":"Joshua Wright","url":"https://joshwright22.github.io/","image":"https://joshwright22.github.io/assets/me-hero.jpg","email":"mailto:joshwright0322@gmail.com","description":"Josh Wright. AI, Robots, Games and Art. Computer science at Arizona State University, graduating May 2027.","jobTitle":"AI Engineer","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona State University"},"knowsAbout":["PyTorch","Computer vision","LLM evaluation","Reinforcement learning","Forecasting","Python","CUDA","C++","Go","MCP","Docker","Azure","Google Cloud","Unity","Godot","C#","Maya","Blender","Unreal Engine"],"sameAs":["https://www.youtube.com/@JoshWright_Dev","https://x.com/joshwright_dev","https://www.instagram.com/joshwrightisoninsta/","https://github.com/JoshWright22","https://www.linkedin.com/in/joshua-wright-a94143338/"]},"url":"https://joshwright22.github.io/projects/atomoc-shelis/"}</script>
+<script>if (!('onpagereveal' in window)) document.documentElement.classList.add('vt-fallback');
+else addEventListener('pagereveal', e => { if (e.viewTransition) window.__vtDone = e.viewTransition.finished.catch(() => {}); });</script>
+  <script type="module" crossorigin src="/app/index-Vq04Yorm.js"></script>
+  <link rel="stylesheet" crossorigin href="/app/index-Z87jWQNf.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<canvas class="board" aria-hidden="true"></canvas>
-<header class="top" id="nav">
-    <a class="mark" href="/" aria-label="Josh Wright, home"><img class="avatar" src="/assets/me.jpg" width="64" height="64" alt=""><span>Josh Wright</span></a>
-    <nav aria-label="Main"><a class="ink-link" href="/#about">About</a><a class="ink-link" href="/#stack">Skills</a><a class="ink-link" href="/#contact">Contact</a></nav>
-</header>
-
-<main id="main" class="sub">
-<p class="crumb"><a class="ink-link" href="/#atomoc-shelis">Back to the die</a></p>
-<div class="strip" data-hw="quantum" role="img" aria-label="Drawing of superconducting qubits"></div>
-
-<article class="block edition" data-block data-layout="split" id="atomoc-shelis">
-    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
-    <div class="die-label" aria-hidden="true"><span class="die-code">GPU.07</span><span class="die-name">AtOMoC SHeLiS</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
-    <header class="head">
-        <span class="meta">Game development / August 2026</span>
-        <h1 class="block-title"><a href="/projects/atomoc-shelis/">AtOMoC SHeLiS</a></h1>
-        <p class="result">12th out of 150 games</p>
-    </header>
-    <p class="callout callout--metric"><span class="callout-value">#12</span><span class="callout-label">of 150 games</span></p>
-    <figure class="visual"><div class="frame project-media"><video muted loop playsinline preload="none" class="project-video" poster="/assets/atomoc-shelis-poster.jpg" aria-label="AtOMoC SHeLiS clip">
-        <source src="/assets/atomoc-shelis.webm" type="video/webm">
-    </video></div><figcaption class="media-cap"><span class="die-code">FIG. GPU.07</span> AtOMoC SHeLiS</figcaption></figure>
-    <div class="copy">
-        <p>I made this game by myself for the Club Club Jam Jam. Each round you buy elements and connect them to make a molecule that fights for you.</p>
-        
-        <p class="tools">Godot / GDScript / Systems Design / Procedural Generation / Roadmapping / Playtesting &amp; Iteration</p>
-        <p class="links"><a class="ink-link" href="/projects/atomoc-shelis/">Project page</a><a class="ink-link" href="https://joshwright.itch.io/atomoc-shelis">Play on itch.io</a></p>
-    </div>
-</article>
-<section class="next"><span class="die-code">Next block</span><ul class="rows"><li><a class="row" href="/projects/gob-spin/"><strong>Gob Spin</strong><span>140th out of 3,498 games</span></a></li></ul></section>
-</main>
-<div class="strip" data-hw="io photonics" role="img" aria-label="Drawing of an optical transceiver and photonic ring resonators"></div>
-<footer id="contact" class="block block--io" data-block>
-    <i class="mirror mirror--r" aria-hidden="true"></i><i class="mirror mirror--l" aria-hidden="true"></i>
-    <div class="wrap">
-        <div class="die-label" aria-hidden="true"><span class="die-code">IO.00</span><span class="die-name">I/O pads</span><span class="fets"><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i><i class="fet"></i></span></div>
-        <h2 class="block-title">Contact</h2>
-        <ul class="pads"><li class="pad pad--big"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="mailto:joshwright0322@gmail.com">joshwright0322@gmail.com</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/assets/Josh_Wright_Resume.pdf">Resume</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.youtube.com/@JoshWright_Dev">YouTube</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://x.com/joshwright_dev">Twitter</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.instagram.com/joshwrightisoninsta/">Instagram</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://github.com/JoshWright22">GitHub</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/profile/">Profile</a></li><li class="pad"><i class="bond" aria-hidden="true"></i><a class="ink-link" href="/commissions/">Commissions</a></li></ul>
-        <p class="baseline"><span>Josh Wright, AI Engineer</span><a class="ink-link" href="#top">Back to the surface</a></p>
-    </div>
-</footer>
+<div id="root"><link rel="preload" as="image" href="/assets/pfp-square.jpg"/><div><a class="sr-only z-100 rounded-media bg-fg px-3.5 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-3" href="#main">Skip to Content</a><header class="vt-nav fixed inset-x-0 top-0 z-50 h-nav bg-ink/80 backdrop-blur-[18px] backdrop-saturate-[1.8]"><div class="mx-auto w-full max-w-[1200px] px-[22px] flex h-full items-center justify-between"><a class="flex items-center gap-2.5 text-[14px] font-medium tracking-[-0.01em] text-fg hover:no-underline" href="/"><img class="size-[26px] rounded-icon object-cover" src="/assets/pfp-square.jpg" width="512" height="512" alt=""/><span>Josh Wright</span></a><nav aria-label="Main" class="hidden gap-9 md:flex"><a class="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href="/#about">About</a><a class="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href="/#work">Projects</a><a class="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href="/#skills">Skills</a><a class="text-label text-[#d2d2d7] hover:text-fg hover:no-underline" href="/#contact">Contact</a></nav><button type="button" class="-mr-3 grid size-11 place-content-center gap-[6px] md:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="block h-px w-[17px] bg-fg transition-transform duration-300 "></span><span class="block h-px w-[17px] bg-fg transition-transform duration-300 "></span></button></div><nav id="menu" aria-label="Main, small screens" inert="" class="fixed inset-x-0 top-nav grid bg-ink/97 px-11 pt-3 pb-8 transition duration-200 md:hidden invisible -translate-y-2 opacity-0"><a class="py-2 text-[24px] font-semibold text-fg" href="/#about">About</a><a class="py-2 text-[24px] font-semibold text-fg" href="/#work">Projects</a><a class="py-2 text-[24px] font-semibold text-fg" href="/#skills">Skills</a><a class="py-2 text-[24px] font-semibold text-fg" href="/#contact">Contact</a></nav></header><main id="main" class="pt-nav"><p class="mx-auto w-full max-w-[1200px] px-[22px] pt-7 text-sm"><a class="decoration-transparent underline-offset-4 hover:underline hover:decoration-current" href="/#atomoc-shelis">‹ All Projects</a></p><section class="mx-auto w-full max-w-[1200px] px-[22px]" id="atomoc-shelis" aria-labelledby="atomoc-shelis-title"><div class="module-in" data-reveal="true"><header class="mx-auto grid max-w-[980px] gap-2.5 text-center"><h1 id="atomoc-shelis-title" class="text-headline-sm md:text-headline-md lg:text-headline" style="view-transition-name:title-atomoc-shelis">AtOMoC SHeLiS</h1><p class="text-sub-sm lg:text-sub text-soft mx-auto max-w-[760px]">A roguelike auto battler where the elements you buy join into a molecule that fights.</p><div class="mt-1"><p class="flex flex-wrap gap-x-8 gap-y-2.5 text-[17px] lg:text-[21px] justify-center"><a class="decoration-transparent underline-offset-4 hover:underline hover:decoration-current" href="https://joshwright.itch.io/atomoc-shelis">Play on itch.io<span aria-hidden="true"> ›</span></a></p></div></header><figure data-size="module" style="view-transition-name:media-atomoc-shelis" class="module-frame relative overflow-hidden rounded-media bg-panel"><video muted="" loop="" playsInline="" preload="metadata" poster="/assets/clips/atomoc-shelis-poster.jpg" aria-label="AtOMoC SHeLiS, a short clip" class="absolute inset-0 h-full w-full object-cover" data-clip="atomoc-shelis"><source src="/assets/clips/atomoc-shelis.webm" type="video/webm"/><source src="/assets/clips/atomoc-shelis.mp4" type="video/mp4"/></video></figure><div class="mx-auto grid w-full max-w-[960px] gap-4 text-center md:gap-10 grid-cols-1"><p class="grid content-start gap-1"><strong class="text-stat">#12</strong><span class="text-[13px]/[1.35] text-grey md:text-[17px]">Of 150 Entries</span></p></div></div></section><section class="mx-auto w-full max-w-[1200px] px-[22px] mt-16 grid max-w-[728px]! gap-5 text-[19px]/[1.42]"><p>I designed and built this chemistry themed roguelike auto battler solo, where you buy elements each round and connect them into a growing molecule that fights for you. I made it for the Club Club Jam Jam, which I also helped organize and run, and it placed #12 out of 150 entries. Since the jam I have been turning playtest feedback into a roadmap and expanding it into a Steam release covering all 118 elements.</p><p class="text-[15px] text-grey">Godot · GDScript · Systems Design · Procedural Generation · Roadmapping · Playtesting &amp; Iteration</p></section><section class="mx-auto w-full max-w-[1200px] px-[22px] pt-24 pb-24"><p class="flex flex-wrap gap-x-8 gap-y-2.5 text-[17px] lg:text-[21px] justify-center"><a class="decoration-transparent underline-offset-4 hover:underline hover:decoration-current" href="/projects/theres-no-place-like-127-0-0-1/">Next Project, <!-- -->There&#x27;s No Place Like 127.0.0.1<span aria-hidden="true"> ›</span></a></p></section></main><footer class="pb-10"><div class="mx-auto w-full max-w-[1200px] px-[22px]"><div class="grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-3"><div><h3 class="mb-2 text-label font-semibold text-[#d2d2d7]">Site</h3><ul class="text-label/[2]"><li><a class="text-grey hover:text-fg" href="/#about">About</a></li><li><a class="text-grey hover:text-fg" href="/#work">Projects</a></li><li><a class="text-grey hover:text-fg" href="/assets/Josh_Wright_Resume.pdf">Résumé</a></li></ul></div><div><h3 class="mb-2 text-label font-semibold text-[#d2d2d7]">Elsewhere</h3><ul class="text-label/[2]"><li><a class="text-grey hover:text-fg" href="https://www.youtube.com/@JoshWright_Dev">YouTube</a></li><li><a class="text-grey hover:text-fg" href="https://x.com/joshwright_dev">X</a></li><li><a class="text-grey hover:text-fg" href="https://www.instagram.com/joshwrightisoninsta/">Instagram</a></li><li><a class="text-grey hover:text-fg" href="https://github.com/JoshWright22">GitHub</a></li><li><a class="text-grey hover:text-fg" href="https://www.linkedin.com/in/joshua-wright-a94143338/">LinkedIn</a></li></ul></div><div><h3 class="mb-2 text-label font-semibold text-[#d2d2d7]">For Agents</h3><ul class="text-label/[2]"><li><a class="text-grey hover:text-fg" href="/llms.txt">llms.txt</a></li><li><a class="text-grey hover:text-fg" href="/index.md">index.md</a></li></ul></div></div></div><p class="mx-auto w-full max-w-[1200px] px-[22px] pt-7 text-label text-grey">© 2026 Josh Wright</p></footer></div></div>
 </body>
 </html>

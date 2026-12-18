@@ -1,30 +1,30 @@
 # Josh Wright
 
-> Josh Wright studies computer science at Arizona State University and graduates in May 2027. He works on AI evaluation, motion capture and robotics. He is interested in AI safety and red teaming.
+> Josh Wright. AI, Robots, Games and Art. Computer science at Arizona State University, graduating May 2027.
 
-I'm looking for AI engineering roles in model evaluation, red teaming and robotics.
+AI, Robots, Games and Art.
 
-[Email Josh](mailto:joshwright0322@gmail.com) / [Resume](https://joshwright22.github.io/assets/Josh_Wright_Resume.pdf) / [Profile](https://joshwright22.github.io/profile/)
+[Email Josh](mailto:joshwright0322@gmail.com) / [About](https://joshwright22.github.io/#about)
 
 ## Projects
 
-- [UNOMi](https://joshwright22.github.io/projects/unomi/) / 2.8x faster motion capture at the same accuracy
-- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/) / Two leaderboard records on nanoTSFM
-- [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/) / Sharing a computer with AI agents
-- [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/) / Training a game bot through self-play
-- [Trust No One](https://joshwright22.github.io/projects/trust-no-one/) / 9th out of 2,253 games
-- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/) / 2nd place at the AZ Game Cup
-- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/) / 12th out of 150 games
-- [Gob Spin](https://joshwright22.github.io/projects/gob-spin/) / 140th out of 3,498 games
-- [Slush Rush](https://joshwright22.github.io/projects/slush-rush/) / 69th out of 434 games
-- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/) / A network of 104 university clubs
-- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/) / Animation by hand
+- [UNOMi](https://joshwright22.github.io/projects/unomi/) / Markerless motion capture that turns camera footage of a performer into 3D animation.
+- [Trust No One](https://joshwright22.github.io/projects/trust-no-one/) / A Unity game made by a team of six in one week for the Brackeys Game Jam.
+- [nanoTSFM Forecasting](https://joshwright22.github.io/projects/nanotsfm-forecasting/) / Forecasting models trained for the open nanoTSFM leaderboard.
+- [Cambridge Battlecode 2026](https://joshwright22.github.io/projects/cambridge-battlecode-2026/) / A CUDA game simulator and a PPO agent trained on it by self-play.
+- [AtOMoC SHeLiS](https://joshwright22.github.io/projects/atomoc-shelis/) / A roguelike auto battler where the elements you buy join into a molecule that fights.
+- [There's No Place Like 127.0.0.1](https://joshwright22.github.io/projects/theres-no-place-like-127-0-0-1/) / The ASU team's AZ Game Cup entry, with new upgrade floors generated every run.
+- [FIREFIGHTER](https://joshwright22.github.io/projects/firefighter/) / Lets several AI agents share one PC's GPU, CPU and RAM, with the person at the PC first.
+- [Gob Spin](https://joshwright22.github.io/projects/gob-spin/) / A physics based action game where you play as a goblin who spins.
+- [Slush Rush](https://joshwright22.github.io/projects/slush-rush/) / A one week jam game about blending fruit into slushies.
+- [Game Dev Club Club](https://joshwright22.github.io/projects/game-dev-club-club/) / A network of university game dev clubs, and its React website.
+- [3D Animation Reel](https://joshwright22.github.io/projects/3d-animation-reel/) / Hand keyframed 3D animation on existing rigs, made in Maya.
 
 ## Elsewhere
 
 - [Full profile](https://joshwright22.github.io/index.md)
 - [YouTube](https://www.youtube.com/@JoshWright_Dev)
-- [Twitter](https://x.com/joshwright_dev)
+- [X](https://x.com/joshwright_dev)
 - [Instagram](https://www.instagram.com/joshwrightisoninsta/)
 - [GitHub](https://github.com/JoshWright22)
 - [LinkedIn](https://www.linkedin.com/in/joshua-wright-a94143338/)

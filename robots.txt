@@ -1,4 +1,4 @@
-# Agents are welcome here. Start with /profile/ or /index.md.
+# Agents are welcome here. Start with / or /index.md.
 User-agent: *
 Allow: /
 

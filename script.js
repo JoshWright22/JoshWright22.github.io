@@ -1,13 +1,11 @@
 // Data for tools/build-agent-pages.mjs. Only the generated HTML goes to the browser.
 const content = {
-    lead: "I'm Josh Wright. I study computer science at Arizona State University and graduate in May 2027.",
-    looking: "I'm looking for AI engineering roles in model evaluation, red teaming and robotics.",
-    evaluation: "At DataAnnotation I check code written by language models for bugs and logic errors.",
-    robotics: "I'm working on humanoid motion tracking and testing robot controllers.",
-    safety: "I want to work on AI safety, especially model evaluation and red teaming.",
+    // Neutral brand copy, no first-person lines Josh did not write (COPY-AUDIT.md). Facts from the live site's text.
+    tagline: "AI, Robots, Games and Art.",
+    about: "His work covers AI, robots, games and art. At UNOMi he works on motion capture that turns camera footage into 3D animation, and outside work he trains AI agents by self-play and works on humanoid motion tracking. He still makes games with a team on jam deadlines, keyframes 3D animation by hand and studies computer science at Arizona State University, graduating in May 2027.",
     links: [
         { text: 'YouTube', url: 'https://www.youtube.com/@JoshWright_Dev' },
-        { text: 'Twitter', url: 'https://x.com/joshwright_dev' },
+        { text: 'X', url: 'https://x.com/joshwright_dev' },
         { text: 'Instagram', url: 'https://www.instagram.com/joshwrightisoninsta/' },
         { text: 'GitHub', url: 'https://github.com/JoshWright22' },
         { text: 'LinkedIn', url: 'https://www.linkedin.com/in/joshua-wright-a94143338/' }

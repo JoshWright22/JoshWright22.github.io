@@ -1,0 +1,144 @@
+/* Josh Wright. One typeface (Inter), near-black ground, white type, one sky-blue accent, lots of empty space.
+   Type values follow Apple's published CSS, with Inter in place of SF Pro. Motion is transform and opacity only,
+   and every media box has a fixed aspect ratio, so nothing shifts while the page loads or scrolls. */
+@import "tailwindcss";
+
+@theme {
+    /* The two media shapes. Every video is 16:9; the lighthouse photo is square. Both use --radius-media. */
+    --aspect-media: 16 / 9;
+    --aspect-photo: 1 / 1;
+    /* The small square photo in the top bar, and the tab icons (corners baked into the PNGs at the same 22%). */
+    --radius-icon: 22%;
+    --breakpoint-sm: 480px;
+    --breakpoint-md: 735px;
+    --breakpoint-lg: 1069px;
+
+    --color-ink: #0a0b0e;
+    --color-panel: #15171c;
+    --color-line: #26292f;
+    --color-fg: #f5f5f7;
+    --color-grey: #86868b;
+    --color-soft: #a1a1a6;
+    --color-sky: #4cb2ff;
+
+    --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --spacing-nav: 48px;
+    /* One corner radius for every photo, video and card. Only the nav avatar is a circle. */
+    --radius-media: 18px;
+
+    /* Type scale. Headlines are weight 600 and get tighter as they grow. */
+    --text-label: 12px;
+    --text-label--line-height: 1.33;
+    --text-label--letter-spacing: -0.01em;
+    --text-body: 17px;
+    --text-body--line-height: 1.47;
+    --text-body--letter-spacing: -0.022em;
+    --text-tile: 21px;
+    --text-tile--line-height: 1.19;
+    --text-tile--letter-spacing: 0.011em;
+    --text-tile--font-weight: 600;
+    --text-sub-sm: 21px;
+    --text-sub-sm--line-height: 1.19;
+    --text-sub-sm--letter-spacing: 0.011em;
+    --text-sub: 28px;
+    --text-sub--line-height: 1.14;
+    --text-sub--letter-spacing: 0.007em;
+    --text-shelf: clamp(28px, 3.4vw, 40px);
+    --text-shelf--line-height: 1.1;
+    --text-shelf--letter-spacing: -0.005em;
+    --text-shelf--font-weight: 600;
+    --text-headline-sm: 40px;
+    --text-headline-sm--line-height: 1.1;
+    --text-headline-sm--letter-spacing: -0.003em;
+    --text-headline-sm--font-weight: 600;
+    --text-headline-md: 48px;
+    --text-headline-md--line-height: 1.08;
+    --text-headline-md--letter-spacing: -0.005em;
+    --text-headline-md--font-weight: 600;
+    --text-headline: 64px;
+    --text-headline--line-height: 1.0625;
+    --text-headline--letter-spacing: -0.009em;
+    --text-headline--font-weight: 600;
+    --text-hero-sm: 56px;
+    --text-hero-sm--line-height: 1.07;
+    --text-hero-sm--letter-spacing: -0.005em;
+    --text-hero-sm--font-weight: 600;
+    --text-hero-md: 80px;
+    --text-hero-md--line-height: 1.05;
+    --text-hero-md--letter-spacing: -0.015em;
+    --text-hero-md--font-weight: 600;
+    --text-hero: 96px;
+    --text-hero--line-height: 1.04;
+    --text-hero--letter-spacing: -0.015em;
+    --text-hero--font-weight: 600;
+    --text-stat: clamp(32px, 4vw, 56px);
+    --text-stat--line-height: 1;
+    --text-stat--letter-spacing: -0.015em;
+    --text-stat--font-weight: 600;
+}
+
+@layer base {
+    html { background: var(--color-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: var(--spacing-nav); color-scheme: dark; }
+    body {
+        background: var(--color-ink); color: var(--color-fg);
+        font-size: var(--text-body); line-height: var(--text-body--line-height); letter-spacing: var(--text-body--letter-spacing);
+        -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip;
+    }
+    a { color: var(--color-sky); }
+    :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Project modules. On landscape screens a module is one screen tall under the nav: the header, stats and note keep
+   their natural height and the media box takes what is left, sized by a container query so it stays 16:9.
+   On portrait screens the media is full width, which already fits with the rest. */
+.module-in { display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 28px); padding-block: clamp(16px, 3.5vh, 40px); }
+/* Every module video is one size at a given window size (Josh 12/18: "standardize the size of the videos"): the full
+   container width at 16:9, made shorter only when the window is too short to show the title, the video and the numbers
+   together. The space kept for the title block and the numbers is the same fixed budget for every module, measured
+   for the tallest one by web/tools/fit_test.py, so the video never depends on how long one project's text is. */
+:root { --module-text: 200px; }
+@media (min-width: 735px) { :root { --module-text: 200px; } }
+@media (min-width: 1069px) { :root { --module-text: 245px; } }
+.module-frame { aspect-ratio: var(--aspect-media); width: 100%; margin: 0 auto; }
+@media (min-aspect-ratio: 1 / 1) {
+    .module-frame {
+        width: min(100%, (100svh - var(--spacing-nav) - 2 * clamp(16px, 3.5vh, 40px) - 2 * clamp(14px, 2.6vh, 28px) - var(--module-text)) * 16 / 9);
+        min-width: min(100%, 480px);
+    }
+}
+
+/* The forecast chart. */
+.plot-grid { stroke: var(--color-line); stroke-width: 1; fill: none; }
+.plot-wide { fill: rgb(76 178 255 / .12); }
+.plot-mid { fill: rgb(76 178 255 / .22); }
+.plot-median { fill: none; stroke: var(--color-sky); stroke-width: 3; stroke-linejoin: round; }
+.plot-actual { fill: none; stroke: var(--color-fg); stroke-width: 2; stroke-dasharray: 8 7; stroke-linejoin: round; }
+.plot-now { stroke: var(--color-grey); stroke-width: 1; }
+.plot-text { fill: var(--color-grey); font: 500 22px var(--font-sans); }
+
+/* Page transitions (Josh 12/18: "create apple style transitions for pages"). Cross-document View Transitions: the
+   project's video box and title morph between its card or module on the home page and its project page; the rest
+   crossfades with a slight rise. The nav keeps still. Browsers without cross-document transitions get a short fade-in
+   on load instead (the vt-fallback class is set in <head> before first paint). Reduced motion swaps instantly. */
+@view-transition { navigation: auto; }
+.vt-nav { view-transition-name: nav; }
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+::view-transition-group(nav) { animation: none; }
+/* Both ends of a morph have the same 16:9 shape and radius; cover keeps the picture from stretching in between. */
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; animation-duration: 420ms; animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1); }
+::view-transition-old(nav), ::view-transition-new(nav) { animation: none; }
+::view-transition-old(root) { animation: 420ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-out; }
+::view-transition-new(root) { animation: 420ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+.vt-fallback body { animation: 320ms cubic-bezier(0.25, 0.1, 0.25, 1) both vt-fade; }
+@keyframes vt-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .vt-fallback body { animation: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+

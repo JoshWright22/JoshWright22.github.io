@@ -72,6 +72,8 @@
 
     function watch(host) {
         host.classList.add('mo-host');
+        // On pages with the board clock, die.js decides when a drawing draws in and when it may move.
+        if (document.documentElement.dataset.clock === 'die') return;
         if (watcher) watcher.observe(host);
         else { host.classList.add('mo-live'); host.querySelectorAll('svg').forEach(draw); }
     }
@@ -96,7 +98,7 @@
         svg.setAttribute('focusable', 'false');
         svg.setAttribute('preserveAspectRatio', mode === 'full' ? 'xMidYMid meet' : 'xMidYMid slice');
         if (preset) svg.dataset.preset = preset;
-        else if (!svg.querySelector('[data-a]')) svg.dataset.preset = 'breathe'; // a drawing with no loops of its own still moves
+        
         prime(svg);
         const host = el.closest('[data-mo-host]') || el;
         if (!host.classList.contains('mo-host')) watch(host);
@@ -246,7 +248,7 @@
         mountAll(document);
     }
 
-    window.Motifs = { mount, mountAll, charts, render: renderList };
+    window.Motifs = { draw, mount, mountAll, charts, render: renderList };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 })();
