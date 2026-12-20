@@ -159,7 +159,7 @@ function Hero() {
 
 /* ---------- About: a few plain facts, on the home page ---------- */
 // Josh 12/18: "maybe have the about page as part of the same page as everything else" and "have this be an actual easy
-// to read about". One short paragraph from script.js `about`, neutral third person; sources in COPY-AUDIT.md.
+// to read about". One short paragraph from script.js `about`, first person; sources in COPY-AUDIT.md.
 function About() {
     return <section id="about" className={CONTAINER + ' ' + SECTION + ' grid content-center text-center md:min-h-[80svh]'} aria-labelledby="about-title">
         <div className="mx-auto grid max-w-[42.5rem] gap-6" data-reveal>
