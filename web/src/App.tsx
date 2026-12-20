@@ -500,7 +500,8 @@ export default function App({ route }: { route: Route }) {
             <a className="sr-only z-100 rounded-media bg-fg px-3.5 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-3" href="#main">Skip to Content</a>
             <Nav />
             {body}
-            <Footer />
+            {/* The footer goes inert with the page, so Shift+Tab can't leave the open project for it. */}
+            <div inert={!!layer && layer.phase === 'open'}><Footer /></div>
             {layer && <Detail key={layer.slug} layer={layer} close={leave} onClosed={onClosed} />}
         </div>
     </Lightbox>;

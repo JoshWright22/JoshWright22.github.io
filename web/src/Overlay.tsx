@@ -150,8 +150,10 @@ export function useOverlayMotion(slug: string, how: How, phase: Phase, refs: Ref
         // the inert page, does not keep it.
         refs.layer.current!.focus({ preventScroll: true });
         return run(slug, how, 'open', refs, () => {});
+        // phase is a dependency too: Forward during a close reopens the same project, and the stopped close would
+        // otherwise leave the layer half faded.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [slug]);
+    }, [slug, phase]);
     useLayoutEffect(() => {
         if (phase !== 'closing') return;
         return run(slug, how, 'closing', refs, onClosed);
