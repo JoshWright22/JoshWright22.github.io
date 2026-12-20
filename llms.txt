@@ -1,8 +1,8 @@
 # Josh Wright
 
-> Josh Wright. Art and machines. Computer science at Arizona State University, graduating May 2027.
+> Josh Wright. Art and Machines. Computer science at Arizona State University, graduating May 2027.
 
-Art and machines.
+Art and Machines
 
 [Email Josh](mailto:joshwright0322@gmail.com) / [About](https://joshwright22.github.io/#about)
 
