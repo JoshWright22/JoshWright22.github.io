@@ -8,7 +8,7 @@ import { siAutodeskmaya, siBlender, siCplusplus, siDocker, siGithub, siGo, siGod
 import { PersonStanding, Cpu, ListChecks, Repeat2, ChartSpline, Cloud, Hash, Mail, type LucideIcon } from 'lucide-react';
 import content from './content.json';
 import { lenis, scrollToHash, useScrollMotion } from './scroll';
-import { DURATION, EASE, Fade, useOverlayMotion, type How, type Phase } from './Overlay';
+import { DURATION, EASE, Fade, GROUND, useOverlayMotion, type How, type Phase } from './Overlay';
 import { animate } from 'motion';
 import { useAutoplayVideo } from './useAutoplayVideo';
 
@@ -329,7 +329,7 @@ function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: 
     useOverlayMotion(p.slug, layer.how, layer.phase, refs, onClosed);
     useEffect(() => preload(poster(next.img)), [next.img]);
     return <div ref={refs.layer} tabIndex={-1} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain outline-none" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <div ref={refs.ground} className="fixed inset-0 bg-ink" aria-hidden="true" />
+        <div ref={refs.ground} className="fixed inset-0 bg-ink" style={{ opacity: GROUND }} aria-hidden="true" />
         <article className="relative pt-nav">
             <Fade className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href="/" onClick={e => { e.preventDefault(); close(); }}>‹ All Projects</a></Fade>
             <section className={CONTAINER}>
@@ -377,19 +377,34 @@ export default function App({ route }: { route: Route }) {
 
     // Next Project fades the old project out before the new one mounts. Only one such fade runs at a time, and a close
     // that starts during it cancels it, so a late fade can never reopen a project that is already closing.
+    // A fade that is cut off stays where it was, and whatever comes next carries on from that opacity instead of
+    // snapping the page back to full first (Josh 12/20: every route smooth): another Next fades on from there,
+    // Back to the same project eases it back in, and a close brings it back up as the box shrinks (Overlay.tsx).
     const swap = useRef<{ stop: () => void; article: HTMLElement } | null>(null);
-    const stopSwap = () => { if (swap.current) { swap.current.stop(); swap.current.article.style.opacity = ''; swap.current = null; } };
+    const stopSwap = () => {
+        const s = swap.current;
+        if (!s) return null;
+        s.stop(); swap.current = null;
+        return { article: s.article, o: parseFloat(s.article.style.opacity || '1') };
+    };
+    const fade = (article: HTMLElement, from: number, to: number, then: () => void) => {
+        const anim = animate(from, to, { duration: DURATION / 2 * Math.abs(to - from), ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
+            onComplete: () => { swap.current = null; then(); } });
+        swap.current = { stop: () => anim.stop(), article };
+    };
     const open = useCallback((slug: string) => {
-        stopSwap();
+        const cut = stopSwap();
         const was = current.current;
-        if (was && was.slug === slug && was.phase === 'open') return;
+        if (was && was.slug === slug && was.phase === 'open') {
+            if (cut && cut.article.isConnected) fade(cut.article, cut.o, 1, () => { cut.article.style.opacity = ''; });
+            return;
+        }
         const how: How = was && was.phase === 'open' ? 'swap' : 'morph';
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const article = how === 'swap' && !reduced ? document.querySelector<HTMLElement>('[role=dialog] article') : null;
         if (!article) { setLayer({ slug, how, phase: 'open' }); return; }
-        const anim = animate(1, 0, { duration: DURATION / 2, ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
-            onComplete: () => { swap.current = null; setLayer({ slug, how, phase: 'open' }); } });
-        swap.current = { stop: () => anim.stop(), article };
+        fade(article, cut && cut.article === article ? cut.o : 1, 0, () => setLayer({ slug, how, phase: 'open' }));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     const close = useCallback((how: How = 'morph', hash?: string) => {
         stopSwap();

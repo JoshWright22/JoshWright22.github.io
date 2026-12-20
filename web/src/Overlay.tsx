@@ -17,6 +17,12 @@ export const EASE: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 // The corner radius and nav height are read from the page, since both scale with the root size.
 const NAV = () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 3;
 
+// The dark ground over the home page stops just short of opaque. Chromium culls the videos under a fully opaque
+// layer and, when it lifts, shows every home video as an empty box for one frame (Josh 12/20: found on every close
+// under reduced motion, where the layer goes at once). At 0.999 nothing shows through (under half a color level),
+// and the videos stay drawn.
+export const GROUND = 0.999;
+
 export type Phase = 'open' | 'closing';
 export type How = 'morph' | 'fade' | 'swap' | 'none';
 
@@ -38,8 +44,11 @@ export function handoff(from: HTMLVideoElement | null | undefined, to: HTMLVideo
     const remove = () => { if (!gone) { gone = true; still.remove(); } };
     to.muted = true;
     const t = from.currentTime;
+    // Clips loop, so a seek to near the end may already have wrapped to the start by the time it lands: the distance
+    // is measured around the loop, or the still would stay frozen over the playing clip for 1.5 s (Josh 12/20).
+    const off = () => { const d = Math.abs(to.currentTime - t), n = to.duration; return n > 0 ? Math.min(d, n - d) : d; };
     const landed = () => {
-        if (Math.abs(to.currentTime - t) < 0.25) requestAnimationFrame(() => requestAnimationFrame(remove));
+        if (off() < 0.25) requestAnimationFrame(() => requestAnimationFrame(remove));
         else to.addEventListener('seeked', landed, { once: true });
     };
     to.addEventListener('seeked', landed, { once: true });
@@ -67,6 +76,12 @@ function bringIntoView(el: HTMLElement) {
 
 type Refs = { layer: RefObject<HTMLDivElement | null>; ground: RefObject<HTMLDivElement | null>; media: RefObject<HTMLElement | null>; title: RefObject<HTMLElement | null> };
 
+// Where each layer's last run left p. Back while a project is still opening, or Forward while it is closing,
+// turns the motion around from where the box is, instead of jumping it to the far end first (Josh 12/20).
+const progress = new WeakMap<HTMLElement, number>();
+// A box's own place, without the transform a cut-off run left on it.
+const natural = (el: HTMLElement) => { const t = el.style.transform; el.style.transform = ''; const r = box(el); el.style.transform = t; return r; };
+
 // Runs one open or close. p goes 0 to 1 when opening and 1 to 0 when closing.
 function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void) {
     let how = how0;
@@ -76,7 +91,7 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     if (how === 'none' || reduced()) { done(); return () => {}; }
 
     const srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
-    const mb = box(media);
+    const mb = natural(media);
     if (!opening && how === 'morph' && (mb.top + mb.height < NAV() || mb.top > innerHeight)) how = 'fade';
     // Forward to a project whose card is off screen fades in rather than flying in from outside the window.
     const sb = srcMedia && box(srcMedia);
@@ -85,13 +100,13 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     // A fade back shows the card in its place under the fading project.
     if (!opening && !morph) for (const el of [srcMedia, srcTitle]) if (el) el.style.opacity = '';
     if (morph && !opening) bringIntoView(srcMedia!);
-    const a = morph ? box(srcMedia!) : null, b = morph ? box(media) : null;
-    const ta = morph ? box(srcTitle!) : null, tb = morph ? box(title) : null;
+    const a = morph ? box(srcMedia!) : null, b = morph ? natural(media) : null;
+    const ta = morph ? box(srcTitle!) : null, tb = morph ? natural(title) : null;
     // Text scales by its font size on both axes, so a title never stretches.
     const ts = morph ? parseFloat(getComputedStyle(srcTitle!).fontSize) / parseFloat(getComputedStyle(title).fontSize) : 1;
     const o0 = morph ? parseFloat(getComputedStyle(srcMedia!.closest('[data-reveal]') ?? srcMedia!).opacity) : 1;
     // The card or module the box came from is hidden while its moving copy is out, so there is never a second,
-    // ghost copy under the fading ground. It shows again in the same commit that removes the layer. Opacity, not
+    // ghost copy under the fading ground. It shows again once the box has landed exactly on it. Opacity, not
     // visibility: a video under visibility:hidden stops painting and shows an empty box for a frame when it returns.
     if (morph) { srcMedia!.style.opacity = '0'; srcTitle!.style.opacity = '0'; }
 
@@ -110,8 +125,15 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     // The two pages never show at once: the home page goes under the dark ground in the first half, and the project's
     // text comes in during the second half. Closing plays the same in reverse. Only the moving box spans the whole time.
     const half = (x: number) => Math.min(1, Math.max(0, x));
+    // A close or reopen that cuts off a Next Project fade starts with the page part faded (App.tsx), and brings it
+    // back to full over the run instead of snapping it there.
+    const article = layer.querySelector('article')!;
+    const a0 = parseFloat(article.style.opacity || '1');
+    const end = opening ? 1 : 0, p0 = progress.get(layer) ?? 1 - end;
     const apply = (p: number) => {
-        ground.style.opacity = how === 'swap' ? '1' : String(half(2 * p));
+        progress.set(layer, p);
+        if (a0 < 1) article.style.opacity = String(a0 + (1 - a0) * (end === p0 ? 1 : (p - p0) / (end - p0)));
+        ground.style.opacity = String(GROUND * (how === 'swap' ? 1 : half(2 * p)));
         const q = half(2 * p - 1);
         for (const f of fades) { f.style.opacity = String(q); f.style.transform = `translateY(${12 * (1 - q)}px)`; }
         if (morph) {
@@ -124,17 +146,34 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     if (morph) handoff(
         opening ? srcMedia!.querySelector('video') : media.querySelector('video'),
         opening ? media.querySelector('video') : srcMedia!.querySelector('video'));
-    apply(opening ? 0 : 1);
+    apply(p0);
     // A finished close leaves every style in place: the layer unmounts with the box still sitting on the card,
     // so it can never show in its own place for a frame on the way out.
-    const anim = animate(opening ? 0 : 1, opening ? 1 : 0, { duration: how === 'swap' ? DURATION / 2 : DURATION, ease: EASE, onUpdate: apply, onComplete: () => {
+    let settling = () => {};
+    const anim = animate(p0, end, { duration: (how === 'swap' ? DURATION / 2 : DURATION) * Math.abs(end - p0), ease: EASE, onUpdate: apply, onComplete: () => {
         if (opening) {
             for (const el of [media, title, ...fades]) { el.style.transform = ''; el.style.opacity = ''; el.style.transformOrigin = ''; }
-            media.style.borderRadius = '';
+            media.style.borderRadius = ''; article.style.opacity = '';
         }
-        done();
+        if (!morph || opening) { done(); return; }
+        // The card shows again under the box, which sits exactly on it, and the layer goes only once the card's own
+        // video has painted. A video that has not painted while hidden (after Next Project it was never on screen)
+        // shows an empty box for a frame, then a stale frame, when it first appears (Josh 12/20, live site).
+        srcMedia!.style.opacity = ''; srcTitle!.style.opacity = '';
+        settling = painted(srcMedia!.querySelector('video'), done);
     } });
-    return () => anim.stop();
+    return () => { anim.stop(); settling(); };
+}
+
+// Calls done once the video has presented a frame on screen and one more frame has drawn, or after 300 ms.
+// Returns a cancel function.
+function painted(v: HTMLVideoElement | null, done: () => void) {
+    let over = false, raf = 0, id = 0;
+    const finish = () => { if (over) return; over = true; clearTimeout(timer); if (v && id) v.cancelVideoFrameCallback?.(id); raf = requestAnimationFrame(() => { raf = requestAnimationFrame(done); }); };
+    const timer = setTimeout(finish, 300);
+    if (v && 'requestVideoFrameCallback' in v && !v.paused && v.readyState >= 2) id = v.requestVideoFrameCallback(finish);
+    else finish();
+    return () => { over = true; clearTimeout(timer); cancelAnimationFrame(raf); if (v && id) v.cancelVideoFrameCallback?.(id); };
 }
 
 export function useOverlayMotion(slug: string, how: How, phase: Phase, refs: Refs, onClosed: () => void) {
