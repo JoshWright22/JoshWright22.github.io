@@ -1,6 +1,6 @@
 // Data for tools/build-agent-pages.mjs. Only the generated HTML goes to the browser.
 const content = {
-    tagline: "Making things move.",
+    tagline: "AI, Robots, Games and Art",
     about: "My work covers AI, robots, games and art. At UNOMi, I work on motion capture that turns camera footage into 3D animation. Outside work, I train AI agents through self-play and work on motion tracking for humanoid robots. I make games with a team at game jams and animate in 3D by hand, one keyframe at a time. I study computer science at Arizona State University and graduate in May 2027.",
     links: [
         { text: 'YouTube', url: 'https://www.youtube.com/@JoshWrightDev' },
