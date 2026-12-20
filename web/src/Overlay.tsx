@@ -50,12 +50,16 @@ export function handoff(from: HTMLVideoElement | null | undefined, to: HTMLVideo
 
 const sourceOf = (slug: string, part: 'media' | 'title') => document.querySelector<HTMLElement>(`[data-src-${part}="${slug}"]`);
 
-// After a direct visit the page under the layer sits at the top, so the card a project closes into can be off screen.
-// Only then is the page moved, at once and while the layer still covers it, so the card is centered before the morph.
+// After a direct visit, or after Next Project, the card a project closes into can be off screen. Only then is the page
+// moved, at once and while the layer still covers it: a module lands whole under the nav, as a link to it would leave
+// it, and a grid card is centered.
 function bringIntoView(el: HTMLElement) {
     const r = el.getBoundingClientRect();
     if (r.bottom > NAV() && r.top < innerHeight) return;
-    const y = Math.max(0, scrollY + r.top - Math.max(NAV(), (innerHeight - r.height) / 2));
+    let y = scrollY + r.top - Math.max(NAV(), (innerHeight - r.height) / 2);
+    const mod = el.closest('.module');
+    if (mod) { const top = scrollY + mod.getBoundingClientRect().top - NAV(); if (scrollY + r.bottom - top <= innerHeight) y = top; }
+    y = Math.max(0, y);
     document.documentElement.scrollTop = y;
     lenis?.scrollTo(y, { immediate: true, force: true });
     ScrollTrigger.update();
@@ -74,6 +78,9 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     const srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
     const mb = box(media);
     if (!opening && how === 'morph' && (mb.top + mb.height < NAV() || mb.top > innerHeight)) how = 'fade';
+    // Forward to a project whose card is off screen fades in rather than flying in from outside the window.
+    const sb = srcMedia && box(srcMedia);
+    if (opening && how === 'morph' && sb && (sb.top + sb.height < NAV() || sb.top > innerHeight)) how = 'fade';
     const morph = how === 'morph' && srcMedia && srcTitle;
     // A fade back shows the card in its place under the fading project.
     if (!opening && !morph) for (const el of [srcMedia, srcTitle]) if (el) el.style.opacity = '';
@@ -139,6 +146,9 @@ export function useOverlayMotion(slug: string, how: How, phase: Phase, refs: Ref
     useLayoutEffect(() => {
         if (phase !== 'open') return;
         refs.layer.current!.scrollTop = 0;
+        // Focus moves into the project, so Tab and screen readers start there and the link that opened it, now under
+        // the inert page, does not keep it.
+        refs.layer.current!.focus({ preventScroll: true });
         return run(slug, how, 'open', refs, () => {});
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [slug]);

@@ -328,7 +328,7 @@ function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: 
     const refs = { layer: useRef<HTMLDivElement>(null), ground: useRef<HTMLDivElement>(null), media: useRef<HTMLElement>(null), title: useRef<HTMLElement>(null) };
     useOverlayMotion(p.slug, layer.how, layer.phase, refs, onClosed);
     useEffect(() => preload(poster(next.img)), [next.img]);
-    return <div ref={refs.layer} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    return <div ref={refs.layer} tabIndex={-1} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain outline-none" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div ref={refs.ground} className="fixed inset-0 bg-ink" aria-hidden="true" />
         <article className="relative pt-nav">
             <Fade className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href="/" onClick={e => { e.preventDefault(); close(); }}>‹ All Projects</a></Fade>
@@ -375,31 +375,60 @@ export default function App({ route }: { route: Route }) {
     const current = useRef(layer);
     current.current = layer;
 
+    // Next Project fades the old project out before the new one mounts. Only one such fade runs at a time, and a close
+    // that starts during it cancels it, so a late fade can never reopen a project that is already closing.
+    const swap = useRef<{ stop: () => void; article: HTMLElement } | null>(null);
+    const stopSwap = () => { if (swap.current) { swap.current.stop(); swap.current.article.style.opacity = ''; swap.current = null; } };
     const open = useCallback((slug: string) => {
+        stopSwap();
         const was = current.current;
         if (was && was.slug === slug && was.phase === 'open') return;
         const how: How = was && was.phase === 'open' ? 'swap' : 'morph';
-        const article = how === 'swap' ? document.querySelector<HTMLElement>('[role=dialog] article') : null;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const article = how === 'swap' && !reduced ? document.querySelector<HTMLElement>('[role=dialog] article') : null;
         if (!article) { setLayer({ slug, how, phase: 'open' }); return; }
-        animate(1, 0, { duration: DURATION / 2, ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
-            onComplete: () => setLayer({ slug, how, phase: 'open' }) });
+        const anim = animate(1, 0, { duration: DURATION / 2, ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
+            onComplete: () => { swap.current = null; setLayer({ slug, how, phase: 'open' }); } });
+        swap.current = { stop: () => anim.stop(), article };
     }, []);
     const close = useCallback((how: How = 'morph', hash?: string) => {
+        stopSwap();
         const was = current.current;
         if (!was || was.phase === 'closing') return;
         setLayer({ ...was, how: was.how === 'none' && how === 'morph' ? 'morph' : how, phase: 'closing', hash });
     }, []);
     // "‹ All Projects" and Escape step back through the app's own history when there is some, so the browser's back
-    // and forward buttons stay in step; after a direct visit they go home instead.
+    // and forward buttons stay in step; after a direct visit they go home instead. When the steps back end on the
+    // project page the visit started on, that entry becomes the home page, so leaving always reaches home.
+    const leaving = useRef(false);
     const leave = useCallback(() => {
         const s = history.state;
-        if (s?.app && s.doc === LOAD) history.go(-s.app);
+        if (s?.app && s.doc === LOAD) { leaving.current = true; history.go(-s.app); }
         else { history.replaceState(null, '', '/'); close('morph'); }
     }, [close]);
     const onClosed = useCallback(() => {
-        const hash = current.current?.hash;
+        const was = current.current;
         setLayer(null);
+        const hash = was?.hash;
         if (hash && hash.length > 1) requestAnimationFrame(() => scrollToHash(hash));
+        // Focus goes back to the link that opened the project, unless a link outside the layer already holds it.
+        else if (was) requestAnimationFrame(() => {
+            const a = document.activeElement;
+            if (a && a !== document.body && a.isConnected) return;
+            document.querySelector<HTMLElement>(`#main a[href="/projects/${was.slug}/"]`)?.focus({ preventScroll: true });
+        });
+    }, []);
+
+    // The home page never scrolls behind the layer, and a project closes into its card wherever the page is. The
+    // browser's own scroll restoration on Back and Forward would move the page after the app has placed it, so the
+    // app keeps it off while the page is open and hands it back when the page is left, for reloads and other sites.
+    useEffect(() => {
+        const manual = () => { history.scrollRestoration = 'manual'; };
+        const auto = () => { history.scrollRestoration = 'auto'; };
+        manual();
+        addEventListener('pageshow', manual);
+        addEventListener('pagehide', auto);
+        return () => { removeEventListener('pageshow', manual); removeEventListener('pagehide', auto); };
     }, []);
 
     // Page scrolling pauses while a project is open, and the page under it is inert.
@@ -434,6 +463,12 @@ export default function App({ route }: { route: Route }) {
             }
         };
         const pop = () => {
+            if (leaving.current) {
+                leaving.current = false;
+                if (slugOf(location.pathname)) history.replaceState(null, '', '/');
+                close('morph');
+                return;
+            }
             const slug = slugOf(location.pathname);
             if (slug) open(slug); else close('morph');
         };

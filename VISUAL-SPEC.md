@@ -71,6 +71,8 @@ The grid is `repeat(auto-fill, minmax(280px, 1fr))` and all cards are the same h
   - Its video box and title grow from the card or module that was clicked. The card underneath is hidden while its moving copy is out.
   - In the first half, the dark ground covers the home page. In the second half, the project's text fades in and rises 12px.
   - Back, Esc and "All Projects" play the same motion in reverse into the same card at the same scroll position.
+    After Next Project they close into the card of the project on screen, with the page moved to it under the dark ground.
+    A project reached by Forward whose card is off screen fades in. Focus moves into the project and back to its link.
   - The video keeps playing through the handoff.
   - One duration and curve throughout: 450ms on cubic-bezier(0.25, 0.1, 0.25, 1).
 - **Reduced motion:** turns all of it off and swaps instantly.
