@@ -24,7 +24,7 @@ for (const p of content.projects) {
 const projects = content.projects.map(p => ({ ...p, path: `/projects/${p.slug}/` }));
 const featured = projects.filter(p => p.featured);
 const archive = projects.filter(p => !p.featured);
-const lead = 'Josh Wright. AI, Robots, Games and Art. Computer science at Arizona State University, graduating May 2027.';
+const lead = `Josh Wright. ${content.tagline} Computer science at Arizona State University, graduating May 2027.`;
 const person = {
     '@type': 'Person', '@id': SITE + '/#josh', name: 'Josh Wright', alternateName: 'Joshua Wright',
     url: SITE + '/', image: SITE + '/assets/me-hero.jpg', email: 'mailto:' + EMAIL,
