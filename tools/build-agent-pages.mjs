@@ -129,8 +129,23 @@ ${projects.map(p => `- [${p.title}](${SITE}${p.path}) / ${p.summary}`).join('\n'
 - [Full profile](${SITE}/index.md)
 ${elsewhere}`);
 
-const bots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
-write('robots.txt', `# Agents are welcome here. Start with / or /index.md.
+const bots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+write('robots.txt', `# Start with / or /index.md.
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
 User-agent: *
 Allow: /
 
