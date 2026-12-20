@@ -2,7 +2,7 @@
 
 > Josh Wright. AI, Robots, Games and Art. Computer science at Arizona State University, graduating May 2027.
 
-Making things move.
+AI, Robots, Games and Art
 
 [Email Josh](mailto:joshwright0322@gmail.com) / [About](https://joshwright22.github.io/#about)
 
