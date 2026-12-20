@@ -281,8 +281,11 @@ def next_then_all(pw, kind):
     second = page.url
     page.locator("[role=dialog] a", has_text="All Projects").click()
     page.wait_for_timeout(1200)
+    # It closes into the card of the project on screen, Trust No One, so that card must end on screen (Josh 12/20:
+    # "going back to the main screen ... after changing to the next project details the transition isnt smooth").
+    card = "(() => { const r = document.querySelector('[data-src-media=\"trust-no-one\"]').getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })()"
     res = {"url": page.url, "layer": page.evaluate("!!document.querySelector('[role=dialog]')"),
-           "y": page.evaluate("scrollY"), "marker": page.evaluate("window.__marker"),
+           "y": page.evaluate("scrollY"), "card": page.evaluate(card), "marker": page.evaluate("window.__marker"),
            "hidden": page.evaluate("[...document.querySelectorAll('[data-src-media],[data-src-title]')].filter(e => e.style.opacity === '0').length")}
     finish(ctx, browser)
     problems = []
@@ -292,8 +295,8 @@ def next_then_all(pw, kind):
         problems.append(f"All Projects ended at {res['url']} with the layer {'open' if res['layer'] else 'closed'}")
     if res["marker"] != 1:
         problems.append("the page reloaded")
-    if abs(res["y"] - y0) > 1:
-        problems.append(f"scroll {y0:.0f} before, {res['y']:.0f} after")
+    if not res["card"]:
+        problems.append(f"closed with the Trust No One card off screen (scroll {y0:.0f} before, {res['y']:.0f} after)")
     if res["hidden"]:
         problems.append(f"{res['hidden']} cards left hidden")
     return problems
