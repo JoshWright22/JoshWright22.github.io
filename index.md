@@ -2,13 +2,13 @@
 
 > Josh Wright. AI, Robots, Games and Art. Computer science at Arizona State University, graduating May 2027.
 
-AI, Robots, Games and Art
+Making things move.
 
 [Email Josh](mailto:joshwright0322@gmail.com) / [About](https://joshwright22.github.io/#about)
 
 ## About
 
-His work covers AI, robots, games and art. At UNOMi he works on motion capture that turns camera footage into 3D animation, and outside work he trains AI agents by self-play and works on humanoid motion tracking. He still makes games with a team on jam deadlines, keyframes 3D animation by hand and studies computer science at Arizona State University, graduating in May 2027.
+My work covers AI, robots, games and art. At UNOMi, I work on motion capture that turns camera footage into 3D animation. Outside work, I train AI agents through self-play and work on motion tracking for humanoid robots. I make games with a team at game jams and animate in 3D by hand, one keyframe at a time. I study computer science at Arizona State University and graduate in May 2027.
 
 ## Projects
 
