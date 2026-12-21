@@ -76,9 +76,14 @@ function bringIntoView(el: HTMLElement) {
 
 type Refs = { layer: RefObject<HTMLDivElement | null>; ground: RefObject<HTMLDivElement | null>; media: RefObject<HTMLElement | null>; title: RefObject<HTMLElement | null> };
 
-// Where each layer's last run left p. Back while a project is still opening, or Forward while it is closing,
-// turns the motion around from where the box is, instead of jumping it to the far end first (Josh 12/20).
-const progress = new WeakMap<HTMLElement, number>();
+// Where each layer's last run left p, and which kind of motion it was. Back while a project is still opening, or
+// Forward while it is closing, turns the motion around from where everything is, instead of jumping to the far
+// end first (Josh 12/20). A run cut off halfway is carried on in its own kind: a fade turns back as a fade, a box
+// turns back as a box, and a close that cuts off a Next Project swap-in fades out from where the swap-in got to.
+type Kind = 'morph' | 'fade' | 'swap';
+const progress = new WeakMap<HTMLElement, { p: number; kind: Kind }>();
+// True while a layer's motion is partway, so an open does not move a project page the visitor can see.
+const midway = (layer: HTMLElement) => { const s = progress.get(layer); return !!s && s.p > 0; };
 // A box's own place, without the transform a cut-off run left on it.
 const natural = (el: HTMLElement) => { const t = el.style.transform; el.style.transform = ''; const r = box(el); el.style.transform = t; return r; };
 
@@ -91,15 +96,26 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     if (how === 'none' || reduced()) { done(); return () => {}; }
 
     const srcMedia = sourceOf(slug, 'media'), srcTitle = sourceOf(slug, 'title');
+    const prev = progress.get(layer), end = opening ? 1 : 0;
+    const cut = !!prev && prev.p > 0 && prev.p < 1;
+    // The dark ground as it shows now. Only above 0.99 does it hide the home page, so only then may the page move.
+    const g0 = prev ? parseFloat(ground.style.opacity || String(GROUND)) : opening ? 0 : GROUND;
+    const offscreen = (b: Box) => b.top + b.height < NAV() || b.top > innerHeight;
     const mb = natural(media);
-    if (!opening && how === 'morph' && (mb.top + mb.height < NAV() || mb.top > innerHeight)) how = 'fade';
+    if (!opening && how === 'morph' && offscreen(mb)) how = 'fade';
     // Forward to a project whose card is off screen fades in rather than flying in from outside the window.
     const sb = srcMedia && box(srcMedia);
-    if (opening && how === 'morph' && sb && (sb.top + sb.height < NAV() || sb.top > innerHeight)) how = 'fade';
+    if (opening && how === 'morph' && sb && offscreen(sb)) how = 'fade';
+    // Coming back to a card off screen means moving the home page, which is allowed only while it is hidden.
+    if (!opening && how === 'morph' && sb && offscreen(sb) && g0 < 0.99) how = 'fade';
+    if (cut) how = prev!.kind === 'morph' && srcMedia && srcTitle ? 'morph' : 'fade';
     const morph = how === 'morph' && srcMedia && srcTitle;
+    const kind: Kind = morph ? 'morph' : how === 'swap' ? 'swap' : 'fade';
     // A fade back shows the card in its place under the fading project.
     if (!opening && !morph) for (const el of [srcMedia, srcTitle]) if (el) el.style.opacity = '';
-    if (morph && !opening) bringIntoView(srcMedia!);
+    // The home page comes back at the card of the project last shown, moved while the ground still hides it: for a
+    // box flying home, and for a close that cuts off a Next Project swap-in, which fades out from where it got to.
+    if (!opening && g0 >= 0.99 && srcMedia && (morph || prev?.kind === 'swap')) bringIntoView(srcMedia);
     const a = morph ? box(srcMedia!) : null, b = morph ? natural(media) : null;
     const ta = morph ? box(srcTitle!) : null, tb = morph ? natural(title) : null;
     // Text scales by its font size on both axes, so a title never stretches.
@@ -126,22 +142,38 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     // text comes in during the second half. Closing plays the same in reverse. Only the moving box spans the whole time.
     const half = (x: number) => Math.min(1, Math.max(0, x));
     // A close or reopen that cuts off a Next Project fade starts with the page part faded (App.tsx), and brings it
-    // back to full over the run instead of snapping it there.
+    // back to full over the run instead of snapping it there. While that fade runs the page's opacity is its own
+    // (App.tsx marks it data-swap), so this run touches it only when it starts with the page part faded.
     const article = layer.querySelector('article')!;
     const a0 = parseFloat(article.style.opacity || '1');
-    const end = opening ? 1 : 0, p0 = progress.get(layer) ?? 1 - end;
+    const read = (el: HTMLElement, fallback: number) => el.style.opacity === '' ? fallback : parseFloat(el.style.opacity);
+    // A swap-in keeps the ground at full from its first frame, so a close that cuts it off still has the whole ground
+    // to fade (from its own early progress it was a 60 ms drop). It picks up the close where the project is as faded
+    // as it is now: halfway, with only the ground left, when the swap-in had barely begun (no dark screen held).
+    const shown = () => Math.max(read(media, 1), fades[0] ? read(fades[0], 1) : 0);
+    const p0 = prev ? (!opening && prev.kind === 'swap' && prev.p < 1 ? 0.5 + 0.5 * shown() : prev.p) : 1 - end;
+    // Each opacity starts from what shows now and eases into this run's own curve by the end, so a run that takes
+    // over from another kind (a swap-in has the ground at full the whole way) never makes anything pop.
+    const w = (p: number) => end === p0 ? 0 : (p - end) / (p0 - end);
+    const groundAt = (p: number) => GROUND * (how === 'swap' ? 1 : half(2 * p));
+    const boxAt = (p: number) => morph ? o0 + (1 - o0) * half(2 * p) : p;
+    const dg = prev ? g0 - groundAt(p0) : 0;
+    const dm = prev ? read(media, boxAt(p0)) - boxAt(p0) : 0;
+    const dq = prev && fades[0] ? read(fades[0], half(2 * p0 - 1)) - half(2 * p0 - 1) : 0;
+    const clamp = (x: number) => Math.min(1, Math.max(0, x));
+    // Once a run is stopped it writes nothing more: stopping can report one last value past the frame on screen,
+    // and the run that takes over starts from what was really drawn.
+    let stopped = false;
     const apply = (p: number) => {
-        progress.set(layer, p);
-        if (a0 < 1) article.style.opacity = String(a0 + (1 - a0) * (end === p0 ? 1 : (p - p0) / (end - p0)));
-        ground.style.opacity = String(GROUND * (how === 'swap' ? 1 : half(2 * p)));
-        const q = half(2 * p - 1);
+        if (stopped) return;
+        progress.set(layer, { p, kind });
+        if (a0 < 1 && !('swap' in article.dataset)) article.style.opacity = String(a0 + (1 - a0) * (1 - w(p)));
+        ground.style.opacity = String(clamp(groundAt(p) + dg * w(p)));
+        const q = clamp(half(2 * p - 1) + dq * w(p));
         for (const f of fades) { f.style.opacity = String(q); f.style.transform = `translateY(${12 * (1 - q)}px)`; }
-        if (morph) {
-            flip(media, a!, b!, p, true); text(title, ta!, tb!, p);
-            const o = String(o0 + (1 - o0) * half(2 * p));
-            media.style.opacity = o; title.style.opacity = o;
-        }
-        else { media.style.opacity = String(p); title.style.opacity = String(p); }
+        if (morph) { flip(media, a!, b!, p, true); text(title, ta!, tb!, p); }
+        const o = String(clamp(boxAt(p) + dm * w(p)));
+        media.style.opacity = o; title.style.opacity = o;
     };
     if (morph) handoff(
         opening ? srcMedia!.querySelector('video') : media.querySelector('video'),
@@ -153,7 +185,8 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
     const anim = animate(p0, end, { duration: (how === 'swap' ? DURATION / 2 : DURATION) * Math.abs(end - p0), ease: EASE, onUpdate: apply, onComplete: () => {
         if (opening) {
             for (const el of [media, title, ...fades]) { el.style.transform = ''; el.style.opacity = ''; el.style.transformOrigin = ''; }
-            media.style.borderRadius = ''; article.style.opacity = '';
+            media.style.borderRadius = '';
+            if (a0 < 1 && !('swap' in article.dataset)) article.style.opacity = '';
         }
         if (!morph || opening) { done(); return; }
         // The card shows again under the box, which sits exactly on it, and the layer goes only once the card's own
@@ -162,7 +195,7 @@ function run(slug: string, how0: How, phase: Phase, refs: Refs, done: () => void
         srcMedia!.style.opacity = ''; srcTitle!.style.opacity = '';
         settling = painted(srcMedia!.querySelector('video'), done);
     } });
-    return () => { anim.stop(); settling(); };
+    return () => { stopped = true; anim.stop(); settling(); };
 }
 
 // Calls done once the video has presented a frame on screen and one more frame has drawn, or after 300 ms.
@@ -184,7 +217,8 @@ export function useOverlayMotion(slug: string, how: How, phase: Phase, refs: Ref
     // Opening: before the first paint, so the layer never shows in its final place first.
     useLayoutEffect(() => {
         if (phase !== 'open') return;
-        refs.layer.current!.scrollTop = 0;
+        // A fresh open starts at the top of the project; one that turns a close around keeps the visitor's place.
+        if (!midway(refs.layer.current!)) refs.layer.current!.scrollTop = 0;
         // Focus moves into the project, so Tab and screen readers start there and the link that opened it, now under
         // the inert page, does not keep it.
         refs.layer.current!.focus({ preventScroll: true });

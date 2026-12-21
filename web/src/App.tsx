@@ -328,7 +328,11 @@ function Detail({ layer, close, onClosed }: { layer: NonNullable<Layer>; close: 
     const refs = { layer: useRef<HTMLDivElement>(null), ground: useRef<HTMLDivElement>(null), media: useRef<HTMLElement>(null), title: useRef<HTMLElement>(null) };
     useOverlayMotion(p.slug, layer.how, layer.phase, refs, onClosed);
     useEffect(() => preload(poster(next.img)), [next.img]);
-    return <div ref={refs.layer} tabIndex={-1} className="fixed inset-0 z-40 overflow-y-auto overscroll-contain outline-none" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    // A closing layer is on its way out: clicks and the wheel go through it to the home page, and it leaves the
+    // focus order and the accessibility tree, also while it waits, invisible, for the card's video to paint.
+    const closing = layer.phase === 'closing';
+    return <div ref={refs.layer} tabIndex={-1} className={'fixed inset-0 z-40 overflow-y-auto overscroll-contain outline-none' + (closing ? ' pointer-events-none' : '')}
+        inert={closing} data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div ref={refs.ground} className="fixed inset-0 bg-ink" style={{ opacity: GROUND }} aria-hidden="true" />
         <article className="relative pt-nav">
             <Fade className={CONTAINER + ' pt-7 text-sm'}><a className={LINK} href="/" onClick={e => { e.preventDefault(); close(); }}>‹ All Projects</a></Fade>
@@ -381,20 +385,26 @@ export default function App({ route }: { route: Route }) {
     // snapping the page back to full first (Josh 12/20: every route smooth): another Next fades on from there,
     // Back to the same project eases it back in, and a close brings it back up as the box shrinks (Overlay.tsx).
     const swap = useRef<{ stop: () => void; article: HTMLElement } | null>(null);
+    // While a fade runs, the page carries data-swap, so the layer's own motion leaves its opacity alone (Overlay.tsx).
     const stopSwap = () => {
         const s = swap.current;
         if (!s) return null;
-        s.stop(); swap.current = null;
+        s.stop(); swap.current = null; delete s.article.dataset.swap;
         return { article: s.article, o: parseFloat(s.article.style.opacity || '1') };
     };
     const fade = (article: HTMLElement, from: number, to: number, then: () => void) => {
+        article.dataset.swap = '';
         const anim = animate(from, to, { duration: DURATION / 2 * Math.abs(to - from), ease: EASE, onUpdate: v => { article.style.opacity = String(v); },
-            onComplete: () => { swap.current = null; then(); } });
+            onComplete: () => { swap.current = null; delete article.dataset.swap; then(); } });
         swap.current = { stop: () => anim.stop(), article };
     };
+    // A card clicked while another project is still closing opens once that close has landed, from its own card.
+    const pending = useRef<string | null>(null);
     const open = useCallback((slug: string) => {
         const cut = stopSwap();
         const was = current.current;
+        if (was && was.phase === 'closing' && was.slug !== slug) { pending.current = slug; return; }
+        pending.current = null;
         if (was && was.slug === slug && was.phase === 'open') {
             if (cut && cut.article.isConnected) fade(cut.article, cut.o, 1, () => { cut.article.style.opacity = ''; });
             return;
@@ -403,11 +413,13 @@ export default function App({ route }: { route: Route }) {
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const article = how === 'swap' && !reduced ? document.querySelector<HTMLElement>('[role=dialog] article') : null;
         if (!article) { setLayer({ slug, how, phase: 'open' }); return; }
-        fade(article, cut && cut.article === article ? cut.o : 1, 0, () => setLayer({ slug, how, phase: 'open' }));
+        // From the page's opacity as it shows now: a cut-off fade, or a reopen still bringing the page back up.
+        fade(article, parseFloat(article.style.opacity || '1'), 0, () => setLayer({ slug, how, phase: 'open' }));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     const close = useCallback((how: How = 'morph', hash?: string) => {
         stopSwap();
+        pending.current = null;
         const was = current.current;
         if (!was || was.phase === 'closing') return;
         setLayer({ ...was, how: was.how === 'none' && how === 'morph' ? 'morph' : how, phase: 'closing', hash });
@@ -423,6 +435,9 @@ export default function App({ route }: { route: Route }) {
     }, [close]);
     const onClosed = useCallback(() => {
         const was = current.current;
+        const next = pending.current;
+        pending.current = null;
+        if (next) { setLayer({ slug: next, how: 'morph', phase: 'open' }); return; }
         setLayer(null);
         const hash = was?.hash;
         if (hash && hash.length > 1) requestAnimationFrame(() => scrollToHash(hash));

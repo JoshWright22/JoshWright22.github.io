@@ -24,6 +24,9 @@ from. A route fails on:
 - after the last step: the wrong URL, a layer left open, page scrolling still paused, the page left inert, a card left
   hidden, a video on screen not playing, focus left on nothing, history entries the route did not ask for,
   or a page reload
+- a closing layer that is see-through but still takes clicks
+- a step's own check failing, such as a card clicked during a close not opening its project
+- the project page jumping back to its top while it shows
 
     py -3.12 web/tools/routes_test.py [base-url] [WxH ...] [--reduced] [--browser chromium|firefox] [--only name]
 """
@@ -47,7 +50,9 @@ WAIT = 1100
 
 # Samples every frame. `src` is the slug whose card the layer belongs to, read live, since Next Project changes it.
 SAMPLER = """() => { window.__f = []; window.__on = true; window.__last = location.pathname.match(/projects\\/([a-z0-9-]+)/)?.[1] || window.__last;
-  const tick = () => { if (!window.__on) return;
+  // `at` is when the last frame step before this sample started (the motion's step, on its clock, performance.now),
+  // so neither a stall between that step and this sample nor the layout reads below count as time the motion had.
+  const tick = () => { if (!window.__on) return; const at = window.__step ?? performance.now();
     const d = document.querySelector('[role=dialog][aria-labelledby=detail-title]');
     const m = d && d.querySelector('[data-size=detail]'), g = d && d.firstElementChild;
     // The card a close heads for is the one of the project on screen, which mid-swap is not yet the one in the URL.
@@ -56,14 +61,16 @@ SAMPLER = """() => { window.__f = []; window.__on = true; window.__last = locati
     if (slug) window.__last = slug;
     const t = slug && document.querySelector(`[data-src-media="${slug}"]`);
     const r = m && m.getBoundingClientRect(), tr = t && t.getBoundingClientRect();
-    window.__f.push({ at: performance.now(), w: Date.now(), y: scrollY, g: g ? +getComputedStyle(g).opacity : null,
+    // The box's own place in the project, without the motion's transform (set and put back before any paint).
+    let n = null; if (m) { const tf = m.style.transform; m.style.transform = ''; const q = m.getBoundingClientRect(); m.style.transform = tf; n = [q.left, q.top, q.width]; }
+    window.__f.push({ at, w: Date.now(), y: scrollY, g: g ? +getComputedStyle(g).opacity : null,
       m: r ? [r.left, r.top, r.width] : null, mo: m ? +getComputedStyle(m).opacity : null,
       ao: d ? +getComputedStyle(d.querySelector('article')).opacity : null,
       t: tr ? [tr.left, tr.top, tr.width] : null, slug: d ? d.querySelector('#detail-title').textContent : null,
-      to: t ? getComputedStyle(t).opacity : null, ls: d ? d.scrollTop : null, tt: slug ? document.querySelector(`[data-src-title="${slug}"]`)?.textContent : null,
+      to: t ? getComputedStyle(t).opacity : null, ls: d ? d.scrollTop : null, n, pe: d ? getComputedStyle(d).pointerEvents : null, tt: slug ? document.querySelector(`[data-src-title="${slug}"]`)?.textContent : null,
       fo: d ? Math.max(0, ...[...d.querySelectorAll('[data-fade]')].map(e => +getComputedStyle(e).opacity)) : null });
     requestAnimationFrame(tick); };
-  requestAnimationFrame(tick); }"""
+  tick.__sampler = true; requestAnimationFrame(tick); }"""
 
 STATE = """() => { const h = document.documentElement;
   return { url: location.pathname + location.hash, y: Math.round(scrollY), layer: !!document.querySelector('[aria-labelledby=detail-title]'),
@@ -105,17 +112,19 @@ def check_frames(f, step, final_target):
         return out
     rev = step.get("rev")
     # A jump: the box moving further in one frame than the easing curve allows. The curve's steepest point covers
-    # 2.29 times the average speed, about 8.5% of the whole trip per 60 Hz frame; 25% plus 6px leaves room for a
-    # late frame. Judged on one project's box at a time, and not while the visitor or a click scrolls the project.
-    if kind in ("open", "close"):
-        trip = max((max(abs(a - b) for a, b in zip(s["m"], s["t"])) for s in boxed if s["t"]), default=0)
+    # 2.29 times the average speed, about 8.5% of the whole trip per 60 Hz frame; 12% plus 3px leaves room for a
+    # late frame. The trip is from the card to the box's own place in the project, so a transition turned around
+    # halfway is judged on the whole trip. Judged on one project's box at a time, and not while the visitor or a
+    # click scrolls the project.
+    if kind in ("open", "close", "swap"):
+        trip = max((max(abs(a - b) for a, b in zip(s["n"], s["t"])) for s in boxed if s["t"] and s["n"]), default=0)
         for i in range(1, len(boxed)):
             x, y = boxed[i - 1], boxed[i]
             if x["slug"] != y["slug"] or x["mo"] < 0.05 or y["mo"] < 0.05 or x["ls"] != y["ls"]:
                 continue
             frames = max(1.0, (y["at"] - x["at"]) / 16.7)
             step_px = max(abs(a - b) for a, b in zip(x["m"], y["m"]))
-            if step_px > (0.25 * trip + 6) * frames:
+            if step_px > (0.12 * trip + 3) * frames:
                 out.append(f"box jumped {step_px:.0f}px in one frame (whole trip {trip:.0f}px)")
                 break
     if kind == "close" and not rev:
@@ -132,12 +141,35 @@ def check_frames(f, step, final_target):
                     out.append(f"ghost: card showing under the moving box at {[round(v) for v in s['m']]}")
                     break
     if kind == "close":
+        # Once the layer is see-through on its way out (its ground fading), clicks and the wheel must reach the home
+        # page under it.
+        for i in range(1, len(f)):
+            x, y = f[i], f[i - 1]
+            if x["g"] is not None and y["g"] is not None and x["g"] < 0.5 and x["g"] < y["g"] and x["pe"] not in (None, "none"):
+                out.append(f"closing layer still takes clicks (ground {x['g']:.2f})")
+                break
         after = [i for i in range(1, len(f)) if f[i]["m"] is None and f[i - 1]["m"] is not None]
         if after and f[after[0]]["to"] not in (None, "1"):
             out.append(f"card hidden ({f[after[0]]['to']}) on the first frame after the layer went")
         last = boxed[-1]
         if not (last["mo"] is not None and last["mo"] < 0.05) and not near(last["m"], final_target):
             out.append(f"close landed at {[round(v) for v in last['m']]}, card is at {[round(v) for v in final_target] if final_target else None}")
+    # A pop: the moving box, the project text or the dark ground changing opacity by more than 0.45 in one frame.
+    # The fastest designed change is the project text in a Next Project swap-in, about 0.34 a frame.
+    for key, name in (("mo", "box"), ("fo", "project text"), ("g", "dark ground")):
+        for i in range(1, len(f)):
+            x, y = f[i - 1], f[i]
+            if x[key] is None or y[key] is None or x["slug"] != y["slug"]:
+                continue
+            if abs(y[key] - x[key]) > 0.45 * max(1.0, (y["at"] - x["at"]) / 16.7):
+                out.append(f"{name} opacity popped from {x[key]:.2f} to {y[key]:.2f} in one frame")
+                break
+    # The project page jumping back to its top while it shows (Forward during a close of a scrolled-down project).
+    for i in range(1, len(f)):
+        x, y = f[i - 1], f[i]
+        if x["ls"] is not None and y["ls"] is not None and x["slug"] == y["slug"] and x["ls"] - y["ls"] > 40 and (y["g"] or 0) > 0.05:
+            out.append(f"project page jumped from scroll {x['ls']:.0f} to {y['ls']:.0f} while showing")
+            break
     # A project page fading out for Next Project, then interrupted, eases back rather than snapping to full.
     for i in range(1, len(f)):
         a, b = f[i - 1]["ao"], f[i]["ao"]
@@ -275,10 +307,31 @@ def routes():
     add("Back, Forward mid-close", "/", [click_unomi, ("Back, Forward 150 ms in", lambda p: (p.go_back(), p.wait_for_timeout(150), p.go_forward()), "open-rev")], "/projects/unomi/", 1)
     add("Next Project twice fast, All Projects", "/", [click_unomi, ("Next, Next 60 ms later", lambda p: (dialog_link(p, "Next Project").click(), p.wait_for_timeout(60), dialog_link(p, "Next Project").click()), "swap"), all_link], "/", 0)
     add("card click during a close, Esc", "/", [("click FIREFIGHTER card", lambda p: link_of(p, "firefighter", "card").click(), "open", lambda p: home_at(p, "firefighter", "card")),
-                                                ("Esc, click a card on screen 150 ms in", lambda p: (p.keyboard.press("Escape"), p.wait_for_timeout(150), click_visible_card(p)), "open-rev"), esc], "/", 0)
+                                                ("Esc, click a card on screen 150 ms in", lambda p: (p.keyboard.press("Escape"), p.wait_for_timeout(150), click_visible_card(p)), "open-rev", None, opened_clicked), esc], "/", 0)
+    # Turning around between two kinds of motion (review of c3331f0): a Next Project swap-in, a fade close (logo), a
+    # fade open (Forward to a card off screen), and a close that lands and waits for its video.
+    for ms in (260, 300):
+        add(f"Next, Esc {ms} ms later (during the swap-in)", "/", [click_unomi, (f"Next, Esc {ms} ms later", (lambda ms: lambda p: (dialog_link(p, "Next Project").click(), p.wait_for_timeout(ms), p.keyboard.press("Escape")))(ms), "close-rev")], "/", 0)
+    # Esc on the first frame the next project shows, so the swap-in has barely begun but its ground is at full. The key
+    # is sent from inside the page on that frame; a key sent from here would land a few frames later.
+    add("Next, Esc as the next project comes in", "/", [click_unomi, ("Next, Esc on its first frame", lambda p: (dialog_link(p, "Next Project").click(),
+        p.wait_for_function("""() => { const t = document.querySelector('[role=dialog] #detail-title');
+            if (!t || t.textContent === 'UNOMi') return false;
+            dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return true; }""", polling="raf")), "close-rev")], "/", 0)
+    add("logo, Back mid-close", "/", [click_unomi, ("click the logo, Back 150 ms in", lambda p: (p.locator("header a[href='/']").first.click(), p.wait_for_timeout(150), p.go_back()), "open-rev")], "/projects/unomi/", 1)
+    add("card off screen: Forward fades in, Back mid-open", "/", [click_unomi, all_link, ("scroll home to Contact", lambda p: (p.evaluate("scrollTo(0, document.documentElement.scrollHeight)"), p.wait_for_timeout(300)), "scroll"),
+                                                                ("Forward, Back 150 ms in", lambda p: (p.go_forward(), p.wait_for_timeout(150), p.go_back()), "close-rev")], "/", 0)
+    add("Forward, Forward during the open, Esc", "/", [click_unomi, nxt, all_link, ("Forward, Forward 330 ms later", lambda p: (p.go_forward(), p.wait_for_timeout(330), p.go_forward()), "swap"), esc], "/", 0)
+    add("Next, Esc, Forward, Next in quick steps", "/", [click_unomi, ("Next, Esc, Forward, Next", lambda p: (dialog_link(p, "Next Project").click(), p.wait_for_timeout(80), p.keyboard.press("Escape"), p.wait_for_timeout(150),
+                                                                                                         p.go_forward(), p.wait_for_timeout(120), dialog_link(p, "Next Project").click()), "swap"), esc], "/", 0)
+    add("scrolled project, Back, Forward mid-close", "/", [click_unomi, ("scroll the project down", lambda p: (p.mouse.move(200, 400), [p.mouse.wheel(0, 500) or p.wait_for_timeout(120) for _ in range(8)]), "none"),
+                                                           ("Back, Forward 150 ms in", lambda p: (p.go_back(), p.wait_for_timeout(150), p.go_forward()), "open-rev")], "/projects/unomi/", 1)
     add("resize while open, All Projects", "/", [click_unomi, ("resize the window", lambda p: (p.set_viewport_size({"width": max(375, p.viewport_size["width"] // 2), "height": p.viewport_size["height"]}), p.wait_for_timeout(300)), "none"), all_link], "/", 0)
     add("skill tooltip link from far down, Esc", "/", [("open a project from a Skills tooltip", lambda p: p.locator("#skills a[href^='/projects/']").first.click(), "open", skill_link), esc], "/", 0)
     return R
+
+
+CLICKED = {}
 
 
 def click_visible_card(page):
@@ -289,7 +342,16 @@ def click_visible_card(page):
             return r.top > 60 && r.bottom < innerHeight ? [r.left + r.width / 2, r.top + r.height / 2] : null; }})()""")
         if r:
             page.mouse.click(*r)
+            CLICKED["slug"] = slug
             return
+    raise RuntimeError("no grid card on screen to click during the close")
+
+
+def opened_clicked(page):
+    """After a card click during a close: that card's project must be open."""
+    want = page.evaluate(f"document.querySelector('[data-src-title=\"{CLICKED['slug']}\"]').textContent")
+    got = page.evaluate("document.querySelector('[aria-labelledby=detail-title] #detail-title')?.textContent || null")
+    return None if got == want and "/projects/" + CLICKED["slug"] + "/" == page.evaluate("location.pathname") else f"clicked {want} during the close, open project is {got}"
 
 
 def skill_link(page):
@@ -322,6 +384,11 @@ def run_route(pw, route, size):
     # Layout shift over the whole route, from the browser's own layout-shift entries (Chromium only).
     ctx.add_init_script("""window.__cls = 0; try { new PerformanceObserver(l => { for (const e of l.getEntries())
         if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}""")
+    # The time each page frame callback started (the motion's frame step among them), so a sample is timed by the
+    # step it shows and a stall between that step and the sample is not read as a jump. Set before the app loads,
+    # since the motion library keeps its own reference to requestAnimationFrame.
+    ctx.add_init_script("""(() => { const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = cb => raf(t => { if (!cb.__sampler) window.__step = performance.now(); return cb(t); }); })()""")
     page = ctx.new_page()
     page.goto(BASE + route["start"], wait_until="load")
     page.wait_for_timeout(1200)
@@ -342,7 +409,7 @@ def run_route(pw, route, size):
         cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 70, "everyNthFrame": 1})
     for step in route["steps"]:
         label, act, kind = step[:3]
-        if len(step) > 3:
+        if len(step) > 3 and step[3]:
             step[3](page)
         page.evaluate(SAMPLER)
         shots.clear()
@@ -356,12 +423,17 @@ def run_route(pw, route, size):
         # A close that then glides to a section is judged on its frames up to the layer going away.
         if kind == "close-scroll":
             f = f[:next((i for i, s in enumerate(f) if s["m"] is None and i > 0), len(f))]
+        # A step may also say what must be true after it, beyond smooth frames.
+        if len(step) > 4:
+            want = step[4](page)
+            if want:
+                problems.append(f"{label}: {want}")
         for p in check_frames(f, {"kind": kind.split("-")[0], "scrolls": kind == "scroll", "rev": kind.endswith("-rev")}, target):
             problems.append(f"{label}: {p}")
         if "--dump" in sys.argv:
             print(f"--- {label} (target {target})")
             for x in f:
-                print(round(x["at"] - f[0]["at"]), {k: x[k] for k in ("y", "g", "m", "mo", "ao", "fo", "to", "slug")})
+                print(round(x["at"] - f[0]["at"]), {k: x[k] for k in ("y", "g", "m", "mo", "ao", "fo", "to", "ls", "slug")})
         if kind == "reload":
             # A reload is a new page load: the browser puts the home page back at its old scroll under the open
             # project, and the hero's font load shifts it there, unseen. Layout shift is counted from here on.
@@ -401,6 +473,10 @@ def run_route(pw, route, size):
     s = page.evaluate(STATE)
     playing = page.evaluate(PLAYING)
     if not REDUCED and playing and not all(playing):
+        # A clip that just came on screen may still be fetching its first frames; it gets one more look.
+        page.wait_for_timeout(1000)
+        playing = page.evaluate(PLAYING)
+    if not REDUCED and playing and not all(playing):
         who = page.evaluate(PLAYING.replace(".map(v => !v.paused && v.currentTime > 0)", ".filter(v => v.paused || !v.currentTime)"
                                             ".map(v => [v.dataset.clip, v.readyState, v.paused, +v.currentTime.toFixed(2), v.preload])"))
         problems.append(f"videos on screen not playing {who}")
@@ -438,8 +514,13 @@ def run_route(pw, route, size):
     return problems, s
 
 
+# Failures judged on the time between two frames. The project page's own scroll jump and page-opacity pop (review
+# findings 3 and 5) are not here: they are judged on values alone and are never rerun.
+TIMING = ("box jumped", "opacity popped from", "blank screen:")
+
+
 def main():
-    failed = 0
+    failed = onceoff = 0
     results = {}
     with sync_playwright() as pw:
         for size in SIZES:
@@ -448,10 +529,22 @@ def main():
                     continue
                 problems, s = run_route(pw, r, size)
                 key = f"{BROWSER} {size[0]}x{size[1]}{' reduced' if REDUCED else ''} | {r['name']}"
-                results[key] = {"problems": problems, "end": s}
+                # A per-frame timing failure (jump, pop, blank) on its own is run twice more: a glitch in the site's
+                # code shows on every run, while a stall from other work on this shared machine shows once. Every
+                # glitch the review of c3331f0 found failed every run. It fails only if a rerun fails too.
+                once = None
+                if problems and all(any(w in p for w in TIMING) for p in problems):
+                    reruns = [run_route(pw, r, size)[0] for _ in range(2)]
+                    if not any(reruns):
+                        once, problems = problems, []
+                    else:
+                        problems = problems + [f"rerun: {'; '.join(x)}" for x in reruns if x]
+                results[key] = {"problems": problems, "once": once, "end": s}
                 failed += bool(problems)
-                print(f"{'ok  ' if not problems else 'FAIL'} {key}: {'; '.join(problems) or 'clean'}", flush=True)
-    print("all clean" if not failed else f"{failed} failed")
+                onceoff += bool(once)
+                note = f" (one run of three: {'; '.join(once)})" if once else ""
+                print(f"{'ok  ' if not problems else 'FAIL'} {key}: {'; '.join(problems) or 'clean'}{note}", flush=True)
+    print(("all clean" if not failed else f"{failed} failed") + (f"; {onceoff} timing failure(s) seen once and not on two reruns" if onceoff else ""))
     out = Path(__file__).parent / "__pycache__" / "routes-log.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(results, indent=1))
